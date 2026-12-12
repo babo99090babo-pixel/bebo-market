@@ -52,6 +52,19 @@
 
   buttons.forEach(button => button.addEventListener('click', install));
 
+  document.getElementById('shareSite')?.addEventListener('click', async () => {
+    const shareData = {
+      title: 'ببو ماركت — دنقلا',
+      text: 'ببو ماركت في دنقلا 🛺 اطلب من المطاعم والبقالات والصيدليات، ويوصلك طلبك لباب بيتك:',
+      url: 'https://babo-market.web.app/',
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); return; }
+      catch { /* User cancelled or share failed: fall through to WhatsApp. */ }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${shareData.text} ${shareData.url}`)}`, '_blank', 'noopener');
+  });
+
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', async () => {
     try {

@@ -21,6 +21,25 @@ let request = null;
 let saved = null;
 let submitting = false;
 let toastTimer;
+const CUSTOMER_KEY = 'bebo-market-customer';
+function rememberCustomer() {
+  try {
+    localStorage.setItem(CUSTOMER_KEY, JSON.stringify({
+      name: $('customerName').value.trim(),
+      phone: $('customerPhone').value.trim(),
+      address: $('customerAddress').value.trim(),
+    }));
+  } catch { /* Private browsing may block storage; ordering still works. */ }
+}
+function restoreCustomer() {
+  try {
+    const savedCustomer = JSON.parse(localStorage.getItem(CUSTOMER_KEY) || 'null');
+    if (!savedCustomer) return;
+    if (!$('customerName').value) $('customerName').value = savedCustomer.name || '';
+    if (!$('customerPhone').value) $('customerPhone').value = savedCustomer.phone || '';
+    if (!$('customerAddress').value) $('customerAddress').value = savedCustomer.address || '';
+  } catch { /* Ignore unreadable saved data. */ }
+}
 
 function locked() { return submitting || Boolean(request); }
 function canSend() { return isConfigured() && catalog.source === 'firebase' && !catalog.settings.demoMode && navigator.onLine !== false; }
@@ -187,7 +206,7 @@ function resetDraft() {
   $('productRequestForm').reset(); showPhoto(); text('photoStatus',''); text('productError','');
   for (const id of ['customerName','customerPhone','customerAddress','orderNotes']) $(id).value = '';
   text('orderError',''); $('orderResult').hidden = true; $('orderResult').replaceChildren();
-  fieldErrors(); renderCart(); closeDialog();
+  fieldErrors(); restoreCustomer(); renderCart(); closeDialog();
 }
 function renderResult() {
   const panel = $('orderResult'); panel.hidden = false;
@@ -211,7 +230,7 @@ async function submitOrder() {
   try {
     const result = await createCustomOrder(request);
     if (!result?.order?.id) throw new Error('تعذّر تأكيد حفظ الطلب. أعد المحاولة بنفس التفاصيل.');
-    saved = result; renderResult(); toast('حُفظ الطلب للمراجعة. افتح واتساب وأرسل رسالة المتابعة إذا رغبت.');
+    saved = result; rememberCustomer(); renderResult(); toast('حُفظ الطلب للمراجعة. افتح واتساب وأرسل رسالة المتابعة إذا رغبت.');
   } catch (error) {
     text('orderError', error.message || 'تعذّر تأكيد الحفظ. أعد المحاولة بنفس الطلب للتحقق.');
     const panel = $('orderResult'); panel.hidden = false; panel.dataset.state = 'retry';
@@ -221,6 +240,7 @@ async function submitOrder() {
 }
 function init() {
   initNavigation();
+  restoreCustomer();
   for (const id of ['storeModal','cartSidebar','confirmModal']) $(id).inert = true;
   $('productRequestForm').addEventListener('submit',saveProduct);
   $('productPhoto').addEventListener('change',() => void choosePhoto());

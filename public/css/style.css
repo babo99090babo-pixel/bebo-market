@@ -127,6 +127,19 @@ img {
     box-shadow: 0 6px 20px rgba(44, 62, 80, 0.45);
 }
 
+.btn-share {
+    background: transparent;
+    color: var(--secondary);
+    border: 2px solid var(--secondary);
+    flex: 1 1 100%;
+    justify-content: center;
+}
+
+.btn-share:hover {
+    transform: translateY(-2px);
+    background: rgba(44, 62, 80, 0.06);
+}
+
 .install-hint {
     flex: 1 1 100%;
     margin: 0;
