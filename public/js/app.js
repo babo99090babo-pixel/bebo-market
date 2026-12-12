@@ -187,7 +187,7 @@ function updateControls() {
   const button = document.querySelector('[data-action="prepare-order"]');
   button.disabled = submitting || !items.length || !canSend() || Boolean(saved);
   button.setAttribute('aria-busy', String(submitting));
-  button.textContent = submitting ? 'جارٍ حفظ الطلب والصور…' : saved ? 'الطلب محفوظ للمراجعة' : request ? 'إعادة المحاولة للتحقق من نفس الطلب' : 'تسجيل الطلب للمراجعة';
+  button.textContent = submitting ? 'جارٍ إرسال طلبك…' : saved ? 'وصلنا طلبك ✅' : request ? 'حاول مرة أخرى' : 'أرسل طلبك الآن ✅';
 }
 function renderCart() {
   text('cartCount', items.length.toLocaleString('ar-SD'));
@@ -215,7 +215,7 @@ function renderResult() {
   const panel = $('orderResult'); panel.hidden = false;
   panel.setAttribute('tabindex','-1'); panel.dataset.state = 'saved';
   const url = safeWhatsAppUrl(saved.whatsappUrl, catalog.settings.whatsappNumber);
-  panel.innerHTML = `<h4>سُجّل طلبك للمراجعة</h4><p>رقم الطلب: <bdi>${html(saved.order.id)}</bdi></p><p>سنراجع التفاصيل والصور ونؤكد معك التوفّر والسعر ورسوم التوصيل قبل التنفيذ.</p>${items.some(item => item.dataUrl) ? '<p>الصور محفوظة مع الطلب ويطلع عليها المسؤول. رابط واتساب يجهّز رسالة المتابعة النصية.</p>' : ''}${url ? `<a class="btn btn-whatsapp btn-block" href="${html(url)}" target="_blank" rel="noopener noreferrer">متابعة الطلب في واتساب</a>` : ''}<a class="btn btn-outline btn-block" href="tel:${catalog.settings.phone}">اتصل بنا</a><p class="field-hint">لبدء طلب آخر يمكنك تفريغ هذه التفاصيل؛ الطلب المحفوظ يبقى لدى المسؤول.</p>`;
+  panel.innerHTML = `<h4>وصلنا طلبك ✅</h4><p>رقم الطلب: <bdi>${html(saved.order.id)}</bdi></p><p>سنتصل بك قريباً للتأكيد على السعر ورسوم التوصيل، والدفع عند الاستلام 💵</p>${items.some(item => item.dataUrl) ? '<p>الصور محفوظة مع الطلب ويطلع عليها المسؤول. رابط واتساب يجهّز رسالة المتابعة النصية.</p>' : ''}${url ? `<a class="btn btn-whatsapp btn-block" href="${html(url)}" target="_blank" rel="noopener noreferrer">متابعة الطلب في واتساب</a>` : ''}<a class="btn btn-outline btn-block" href="tel:${catalog.settings.phone}">اتصل بنا</a><p class="field-hint">لبدء طلب آخر يمكنك تفريغ هذه التفاصيل؛ الطلب المحفوظ يبقى لدى المسؤول.</p>`;
   updateControls(); panel.focus();
 }
 async function submitOrder() {
