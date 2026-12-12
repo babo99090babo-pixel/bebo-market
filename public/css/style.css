@@ -291,7 +291,7 @@ body { padding-bottom: 112px; }
     justify-content: center;
     padding: 6px 16px 20px;
 }
-.footer-share .btn-share { min-width: min(420px, 100%); justify-content: center; }
+.footer-share .btn-share { min-width: min(420px, 100%); justify-content: center; background: white; color: var(--secondary); }
 
 .install-hint {
     flex: 1 1 100%;
