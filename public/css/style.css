@@ -286,6 +286,13 @@ html { font-size: 17px; }
 }
 body { padding-bottom: 112px; }
 
+.footer-share {
+    display: flex;
+    justify-content: center;
+    padding: 6px 16px 20px;
+}
+.footer-share .btn-share { min-width: min(420px, 100%); justify-content: center; }
+
 .install-hint {
     flex: 1 1 100%;
     margin: 0;

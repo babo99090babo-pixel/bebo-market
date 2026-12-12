@@ -81,16 +81,10 @@
                 <p>اختر ما تحتاجه وراجع التفاصيل؛ نؤكد معك التوفر والسعر ورسوم التوصيل قبل التنفيذ.</p>
                 <div class="hero-buttons">
                     <button type="button" data-action="start-request" class="btn btn-primary btn-lg"><span aria-hidden="true">📷</span> اطلب بالوصف أو الصورة</button>
-                    <a href="https://wa.me/249991974489" data-contact="whatsapp" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer">
-                        <span>💬</span> اسألنا على واتساب
-                    </a>
                     <button type="button" id="installAppHero" class="btn btn-install btn-lg">
                         <span aria-hidden="true">📲</span> ثبّت التطبيق مباشرة
                     </button>
                     <p id="installHint" class="install-hint" hidden></p>
-                    <button type="button" id="shareSite" class="btn btn-share btn-lg">
-                        <span aria-hidden="true">🔗</span> شارك ببو ماركت مع أهلك وأصحابك
-                    </button>
                     <a href="https://wa.me/249991974489?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D8%A8%D9%88%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%D8%8C%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B7%D9%84%D8%A8%D9%8A%20%D8%A8%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D8%B5%D9%88%D8%AA%D9%8A%D8%A9" data-contact="whatsapp" class="btn btn-voice btn-lg" target="_blank" rel="noopener noreferrer">
                         <span aria-hidden="true">🎙️</span> اطلب بصوتك عبر واتساب
                     </a>
@@ -400,6 +394,11 @@
                     <a href="admin/index.html">دخول الإدارة</a>
                 </div>
             </div>
+            <div class="footer-share">
+                <button type="button" id="shareSite" class="btn btn-share btn-lg">
+                    <span aria-hidden="true">🔗</span> شارك ببو ماركت مع أهلك وأصحابك
+                </button>
+            </div>
             <div class="footer-bottom">
                 <p>© 2026 ببو ماركت - محمد ناصر شوقي. جميع الحقوق محفوظة 🇸🇩</p>
             </div>
@@ -416,11 +415,6 @@
             <span class="bottom-bar-icon" aria-hidden="true">💬</span>
             <span class="bottom-bar-label">واتساب</span>
         </a>
-        <button type="button" class="bottom-bar-item bottom-bar-order" data-action="toggle-cart">
-            <span class="bottom-bar-icon" aria-hidden="true">🛒</span>
-            <span class="bottom-bar-label">طلبك</span>
-            <span id="cartCountBar" class="bottom-bar-count">0</span>
-        </button>
     </nav>
 
     <script src="js/firebase-config.js"></script>
