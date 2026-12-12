@@ -91,6 +91,9 @@
                     <button type="button" id="shareSite" class="btn btn-share btn-lg">
                         <span aria-hidden="true">🔗</span> شارك ببو ماركت مع أهلك وأصحابك
                     </button>
+                    <a href="https://wa.me/249991974489?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D8%A8%D9%88%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%D8%8C%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B7%D9%84%D8%A8%D9%8A%20%D8%A8%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D8%B5%D9%88%D8%AA%D9%8A%D8%A9" data-contact="whatsapp" class="btn btn-voice btn-lg" target="_blank" rel="noopener noreferrer">
+                        <span aria-hidden="true">🎙️</span> اطلب بصوتك عبر واتساب
+                    </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
@@ -280,8 +283,21 @@
                     <label for="customerPhone">رقم الهاتف</label>
                     <input type="tel" id="customerPhone" placeholder="0123456789 أو 0991974489" required maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr">
                     <small class="field-hint">10 أرقام تبدأ بـ 0، ويمكنك استخدام مفتاح السودان +249.</small>
-                    <label for="customerAddress">العنوان والحي</label>
-                    <input type="text" id="customerAddress" placeholder="الحي، الشارع وأقرب علامة" required minlength="5" maxlength="300" autocomplete="street-address">
+                    <label for="customerArea">الحي</label>
+                    <select id="customerArea" required>
+                        <option value="">اختر حيّك</option>
+                        <option>السوق</option>
+                        <option>التالتة</option>
+                        <option>الجبل</option>
+                        <option>المستشفى</option>
+                        <option>المزلقان</option>
+                        <option>المنطقة</option>
+                        <option>الجوازات</option>
+                        <option>الميناء البري</option>
+                        <option>حي آخر</option>
+                    </select>
+                    <label for="customerAddress">أقرب علامة لبيتك (اختياري)</label>
+                    <input type="text" id="customerAddress" placeholder="مثال: جنب الجامع، شارع المدرسة" maxlength="300" autocomplete="street-address">
                     <small class="field-hint">تُحفظ بياناتك على جهازك فقط، لتسهيل طلبك القادم.</small>
                 </div>
                 <p class="field-hint">نستخدم بياناتك لتنسيق طلبك وتوصيله، وتظهر لمسؤول الموقع فقط. يُؤكد التوفر والمبلغ النهائي قبل التنفيذ.</p>
@@ -443,6 +459,19 @@
     <a href="https://wa.me/249991974489?text=مرحباً، أريد الطلب من ببو ماركت" data-contact="whatsapp" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا على واتساب">
         💬
     </a>
+
+    <!-- Bottom action bar: call / WhatsApp / your order -->
+    <nav class="bottom-bar" aria-label="إجراءات سريعة">
+        <a href="tel:+249991974489" data-contact="phone" class="bottom-bar-item">
+            <span aria-hidden="true">📞</span> اتصال
+        </a>
+        <a href="https://wa.me/249991974489?text=مرحباً، أريد الطلب من ببو ماركت" data-contact="whatsapp" class="bottom-bar-item bottom-bar-whatsapp" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">💬</span> واتساب
+        </a>
+        <button type="button" class="bottom-bar-item" data-action="toggle-cart">
+            <span aria-hidden="true">🛒</span> طلبك <span id="cartCountBar" class="bottom-bar-count">0</span>
+        </button>
+    </nav>
 
     <script src="js/firebase-config.js"></script>
     <script type="module" src="js/app.js"></script>

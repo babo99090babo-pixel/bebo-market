@@ -27,6 +27,7 @@ function rememberCustomer() {
     localStorage.setItem(CUSTOMER_KEY, JSON.stringify({
       name: $('customerName').value.trim(),
       phone: $('customerPhone').value.trim(),
+      area: $('customerArea').value,
       address: $('customerAddress').value.trim(),
     }));
   } catch { /* Private browsing may block storage; ordering still works. */ }
@@ -37,6 +38,7 @@ function restoreCustomer() {
     if (!savedCustomer) return;
     if (!$('customerName').value) $('customerName').value = savedCustomer.name || '';
     if (!$('customerPhone').value) $('customerPhone').value = savedCustomer.phone || '';
+    if (!$('customerArea').value) $('customerArea').value = savedCustomer.area || '';
     if (!$('customerAddress').value) $('customerAddress').value = savedCustomer.address || '';
   } catch { /* Ignore unreadable saved data. */ }
 }
@@ -179,7 +181,7 @@ async function loadCatalog(fresh = false) {
 }
 function updateControls() {
   const waiting = locked();
-  ['customerName','customerPhone','customerAddress','orderNotes'].forEach(id => { $(id).disabled = waiting; });
+  ['customerName','customerPhone','customerArea','customerAddress','orderNotes'].forEach(id => { $(id).disabled = waiting; });
   $('addAnotherProduct').disabled = waiting || items.length >= MAX_ITEMS;
   document.querySelectorAll('[data-action="clear-cart"]').forEach(button => { button.disabled = submitting || Boolean(request && !saved); });
   const button = document.querySelector('[data-action="prepare-order"]');
@@ -189,6 +191,7 @@ function updateControls() {
 }
 function renderCart() {
   text('cartCount', items.length.toLocaleString('ar-SD'));
+  text('cartCountBar', items.length.toLocaleString('ar-SD'));
   $('cartBtn').setAttribute('aria-label', `تفاصيل طلبك، ${items.length} منتجات`);
   $('cartItems').innerHTML = items.length ? items.map((item,index) => `<article class="request-line"><div><h4>${html(item.description || 'منتج موضّح بالصورة')}</h4><p>الكمية: ${html(item.quantity)}</p>${item.storeName ? `<p>المتجر المفضّل: ${html(item.storeName)}</p>` : ''}${item.dataUrl ? `<img src="${item.dataUrl}" alt="صورة توضيحية للمنتج رقم ${index+1}">` : ''}</div><div class="request-line-actions"><button type="button" data-action="edit-request-item" data-index="${index}" ${locked() ? 'disabled' : ''}>تعديل</button><button type="button" data-action="remove-request-item" data-index="${index}" ${locked() ? 'disabled' : ''}>حذف</button></div></article>`).join('') : '<div class="cart-empty"><span class="cart-empty-icon" aria-hidden="true">📷</span><p>ابدأ بتفاصيل المنتج أو صورته</p><small>يمكنك إضافة خمسة منتجات إلى الطلب.</small></div>';
   $('cartFooter').style.display = items.length ? 'block' : 'none';
@@ -204,7 +207,7 @@ function fieldErrors(errors = {}) {
 function resetDraft() {
   items = []; request = null; saved = null; editorPhoto = ''; photoGeneration += 1;
   $('productRequestForm').reset(); showPhoto(); text('photoStatus',''); text('productError','');
-  for (const id of ['customerName','customerPhone','customerAddress','orderNotes']) $(id).value = '';
+  for (const id of ['customerName','customerPhone','customerArea','customerAddress','orderNotes']) $(id).value = '';
   text('orderError',''); $('orderResult').hidden = true; $('orderResult').replaceChildren();
   fieldErrors(); restoreCustomer(); renderCart(); closeDialog();
 }
@@ -219,9 +222,11 @@ async function submitOrder() {
   if (submitting || saved || !items.length) return;
   if (!canSend()) { toast('تسجيل الطلب يحتاج اتصالًا والموقع خارج وضع المعاينة. تواصل معنا للاستفسار.'); return; }
   if (!request) {
-    const checked = validateCustomer({name:$('customerName').value,phone:$('customerPhone').value,address:$('customerAddress').value,notes:$('orderNotes').value});
+    const area = $('customerArea').value;
+    const landmark = $('customerAddress').value.trim();
+    const checked = validateCustomer({name:$('customerName').value,phone:$('customerPhone').value,address:area ? (landmark ? `${area} - ${landmark}` : area) : landmark,notes:$('orderNotes').value});
     fieldErrors(checked.errors);
-    if (!checked.valid) { const id = {name:'customerName',phone:'customerPhone',address:'customerAddress',notes:'orderNotes'}[Object.keys(checked.errors)[0]]; $(id)?.focus(); return; }
+    if (!checked.valid) { const id = {name:'customerName',phone:'customerPhone',address:'customerArea',notes:'orderNotes'}[Object.keys(checked.errors)[0]]; $(id)?.focus(); return; }
     const photos = {};
     const lines = items.map((item,index) => { const photoId = item.dataUrl ? `photo-${index}` : ''; if (photoId) photos[photoId] = item.dataUrl; return {description:item.description,quantity:item.quantity,storeName:item.storeName,photoId}; });
     request = {requestId:crypto.randomUUID(),customer:checked.customer,notes:checked.notes,items:lines,photos};
@@ -245,7 +250,7 @@ function init() {
   $('productRequestForm').addEventListener('submit',saveProduct);
   $('productPhoto').addEventListener('change',() => void choosePhoto());
   $('searchInput').addEventListener('input',renderStores);
-  for (const id of ['customerName','customerPhone','customerAddress','orderNotes']) $(id).addEventListener('input', () => { if (!request) { fieldErrors(); text('orderError',''); } });
+  for (const id of ['customerName','customerPhone','customerArea','customerAddress','orderNotes']) $(id).addEventListener('input', () => { if (!request) { fieldErrors(); text('orderError',''); } });
   document.addEventListener('click',event => {
     if (!(event.target instanceof Element)) return;
     if (event.target === $('storeModal')) return closeEditor();

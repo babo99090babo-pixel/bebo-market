@@ -47,7 +47,7 @@ export function validateCustomer(input = {}) {
   const errors = {};
   if (name.length < 2 || name.length > 100) errors.name = 'اكتب اسمًا من حرفين إلى 100 حرف.';
   if (!phone) errors.phone = 'اكتب رقمًا سودانيًا من 10 أرقام يبدأ بـ 0، أو بصيغته الدولية +249.';
-  if (address.length < 5 || address.length > 300) errors.address = 'اكتب الحي والعنوان بوضوح، من 5 إلى 300 حرف.';
+  if (address.length < 2 || address.length > 300) errors.address = 'اختر حيّك من القائمة.';
   if (notes.length > 1000) errors.notes = 'الملاحظات لا تزيد عن 1000 حرف.';
   return {customer: {name, phone: phone || '', address}, notes, errors, valid: Object.keys(errors).length === 0};
 }

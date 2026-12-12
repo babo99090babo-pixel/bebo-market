@@ -31,7 +31,7 @@ test('customer validation trims text and rejects missing or oversized values', (
   assert.deepEqual(good.errors, {});
   assert.equal(good.customer.name, 'محمد علي');
   assert.equal(good.customer.phone, '+249991974489');
-  const bad = validateCustomer({name: 'م', phone: '123', address: 'بيت', notes: 'x'.repeat(1001)});
+  const bad = validateCustomer({name: 'م', phone: '123', address: '', notes: 'x'.repeat(1001)});
   assert.deepEqual(Object.keys(bad.errors).sort(), ['address', 'name', 'notes', 'phone']);
 });
 
