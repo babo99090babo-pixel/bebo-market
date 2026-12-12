@@ -506,9 +506,9 @@ function normalizePhone(value) {
     .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 0x6f0))
     .replace(/[\s()-]/g, '');
   if (phone.startsWith('00')) phone = `+${phone.slice(2)}`;
-  if (/^0[19]\d{8}$/.test(phone)) phone = `+249${phone.slice(1)}`;
-  if (/^249[19]\d{8}$/.test(phone)) phone = `+${phone}`;
-  if (!/^\+249[19]\d{8}$/.test(phone)) throw fail('أدخل رقمًا سودانيًا من 10 أرقام يبدأ بـ 01 أو 09، أو بصيغته الدولية +249.');
+  if (/^0\d{9}$/.test(phone)) phone = `+249${phone.slice(1)}`;
+  if (/^249\d{9}$/.test(phone)) phone = `+${phone}`;
+  if (!/^\+249\d{9}$/.test(phone)) throw fail('أدخل رقمًا سودانيًا من 10 أرقام يبدأ بـ 0، أو بصيغته الدولية +249.');
   return phone;
 }
 

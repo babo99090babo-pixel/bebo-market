@@ -42,7 +42,7 @@ test('01 numbers accept exactly ten local digits and their international and Ara
     assert.equal(result.valid, true, value);
     assert.equal(result.customer.phone, '+249123456789');
   }
-  for (const value of ['012345678', '01234567890', '123456789', '0812345678', '+2490123456789', '+24912345678', '+2491234567890', '+20123456789', '01abcdefgh']) {
+  for (const value of ['012345678', '01234567890', '123456789', '+2490123456789', '+24912345678', '+2491234567890', '+20123456789', '01abcdefgh']) {
     assert.equal(normalizeSudanPhone(value), null, value);
     assert.equal(validateCustomer({name: 'عميل الاختبار', phone: value, address: 'دنقلا حي السوق'}).valid, false, value);
   }

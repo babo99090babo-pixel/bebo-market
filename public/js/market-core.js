@@ -33,10 +33,10 @@ export function normalizeSudanPhone(value) {
     .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
     .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
     .replace(/[\s()-]/g, '');
-  if (/^0[19]\d{8}$/.test(normalized)) normalized = `+249${normalized.slice(1)}`;
-  else if (/^249[19]\d{8}$/.test(normalized)) normalized = `+${normalized}`;
-  else if (/^00249[19]\d{8}$/.test(normalized)) normalized = `+${normalized.slice(2)}`;
-  return /^\+249[19]\d{8}$/.test(normalized) ? normalized : null;
+  if (/^0\d{9}$/.test(normalized)) normalized = `+249${normalized.slice(1)}`;
+  else if (/^249\d{9}$/.test(normalized)) normalized = `+${normalized}`;
+  else if (/^00249\d{9}$/.test(normalized)) normalized = `+${normalized.slice(2)}`;
+  return /^\+249\d{9}$/.test(normalized) ? normalized : null;
 }
 
 export function validateCustomer(input = {}) {
@@ -46,7 +46,7 @@ export function validateCustomer(input = {}) {
   const phone = normalizeSudanPhone(input.phone);
   const errors = {};
   if (name.length < 2 || name.length > 100) errors.name = 'اكتب اسمًا من حرفين إلى 100 حرف.';
-  if (!phone) errors.phone = 'اكتب رقمًا سودانيًا من 10 أرقام يبدأ بـ 01 أو 09، أو بصيغته الدولية +249.';
+  if (!phone) errors.phone = 'اكتب رقمًا سودانيًا من 10 أرقام يبدأ بـ 0، أو بصيغته الدولية +249.';
   if (address.length < 5 || address.length > 300) errors.address = 'اكتب الحي والعنوان بوضوح، من 5 إلى 300 حرف.';
   if (notes.length > 1000) errors.notes = 'الملاحظات لا تزيد عن 1000 حرف.';
   return {customer: {name, phone: phone || '', address}, notes, errors, valid: Object.keys(errors).length === 0};
@@ -197,7 +197,7 @@ export function safeWhatsAppUrl(value, expectedNumber = CONTACT.whatsappNumber) 
   try {
     const url = new URL(value);
     return url.protocol === 'https:' && url.hostname === 'wa.me' && !url.port && !url.username && !url.password
-      && /^249[19]\d{8}$/.test(expectedNumber) && url.pathname === `/${expectedNumber}` ? url.href : null;
+      && /^249\d{9}$/.test(expectedNumber) && url.pathname === `/${expectedNumber}` ? url.href : null;
   } catch {
     return null;
   }

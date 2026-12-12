@@ -456,7 +456,7 @@ async function saveSettings(event) {
     for (const key of ['siteName', 'city', 'phone', 'facebookUrl', 'currency', 'deliveryNote', 'availabilityNote']) next.settings[key] = String(form.get(key) || '').trim();
     next.settings.phone = `+${safePhone(next.settings.phone)}`;
     next.settings.whatsappNumber = safePhone(form.get('whatsappNumber'));
-    if (next.settings.phone === '+' || !next.settings.whatsappNumber) throw new Error('أدخل رقم الهاتف وواتساب من 10 أرقام يبدأ بـ 01 أو 09، أو بصيغته الدولية +249.');
+    if (next.settings.phone === '+' || !next.settings.whatsappNumber) throw new Error('أدخل رقم الهاتف وواتساب من 10 أرقام يبدأ بـ 0، أو بصيغته الدولية +249.');
     if (!/^https:\/\/(www\.)?facebook\.com\/[^\s]+$/i.test(next.settings.facebookUrl)) throw new Error('أدخل رابط Facebook صحيحًا يبدأ بـ https://www.facebook.com/');
     next.settings.deliveryFee = Number(form.get('deliveryFee'));
     if (!Number.isSafeInteger(next.settings.deliveryFee) || next.settings.deliveryFee < 0 || next.settings.deliveryFee > 1000000000) throw new Error('أدخل رسوم توصيل صحيحة من صفر إلى مليار.');

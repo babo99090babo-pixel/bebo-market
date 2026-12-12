@@ -41,8 +41,8 @@ service cloud.firestore {
         && settings.keys().hasOnly(['siteName', 'city', 'phone', 'whatsappNumber',
           'facebookUrl', 'deliveryFee', 'currency', 'deliveryNote', 'availabilityNote', 'demoMode'])
         && text(settings.siteName, 1, 100) && text(settings.city, 1, 100)
-        && settings.phone is string && settings.phone.matches('^\\+249[19][0-9]{8}$')
-        && settings.whatsappNumber is string && settings.whatsappNumber.matches('^249[19][0-9]{8}$')
+        && settings.phone is string && settings.phone.matches('^\\+249[0-9]{9}$')
+        && settings.whatsappNumber is string && settings.whatsappNumber.matches('^249[0-9]{9}$')
         && text(settings.facebookUrl, 1, 500)
         && settings.facebookUrl.matches('^https://(www\\.)?facebook\\.com/[^\\s]+$')
         && settings.deliveryFee is int && settings.deliveryFee >= 0 && settings.deliveryFee <= 1000000000
@@ -98,7 +98,7 @@ service cloud.firestore {
         && data.status == 'pending'
         && data.customer is map && data.customer.keys().hasOnly(['name', 'phone', 'address'])
         && text(data.customer.name, 2, 100) && text(data.customer.address, 5, 300)
-        && data.customer.phone is string && data.customer.phone.matches('^\\+249[19][0-9]{8}$')
+        && data.customer.phone is string && data.customer.phone.matches('^\\+249[0-9]{9}$')
         && text(data.notes, 0, 1000)
         && catalog.settings.demoMode == false && data.catalogVersion == catalog.version
         && data.deliveryFee == catalog.settings.deliveryFee
@@ -143,7 +143,7 @@ service cloud.firestore {
         && data.status == 'pending'
         && data.customer is map && data.customer.keys().hasOnly(['name', 'phone', 'address'])
         && text(data.customer.name, 2, 100) && text(data.customer.address, 5, 300)
-        && data.customer.phone is string && data.customer.phone.matches('^\\+249[19][0-9]{8}$')
+        && data.customer.phone is string && data.customer.phone.matches('^\\+249[0-9]{9}$')
         && text(data.notes, 0, 1000)
         && catalog.settings.demoMode == false
         && throttle.orderId == id && throttle.createdAt == request.time
