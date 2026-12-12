@@ -1,17 +1,57 @@
 (() => {
-  const button = document.getElementById('installApp');
+  const heroButton = document.getElementById('installAppHero');
+  const footerButton = document.getElementById('installApp');
+  const hint = document.getElementById('installHint');
+  const buttons = [heroButton, footerButton].filter(Boolean);
   let installation = null;
+
+  const standalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+  if (standalone) {
+    // Already running as the installed app: no install offer needed.
+    buttons.forEach(button => { button.hidden = true; });
+  }
+
+  const showHint = message => {
+    if (!hint) return;
+    hint.textContent = message;
+    hint.hidden = false;
+  };
+
   window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault(); installation = event;
-    if (button) button.hidden = false;
+    event.preventDefault();
+    installation = event;
+    if (!standalone) buttons.forEach(button => { button.hidden = false; });
+    if (hint) hint.hidden = true;
   });
-  button?.addEventListener('click', async () => {
-    if (!installation) return;
-    await installation.prompt();
-    const result = await installation.userChoice;
-    if (result.outcome === 'accepted') button.hidden = true;
+
+  window.addEventListener('appinstalled', () => {
     installation = null;
+    buttons.forEach(button => { button.hidden = true; });
+    showHint('تم تثبيت تطبيق ببو ماركت على جهازك بنجاح 🎉');
   });
+
+  const install = async () => {
+    if (installation) {
+      // One tap opens the browser's own install dialog directly.
+      const promptEvent = installation;
+      installation = null;
+      await promptEvent.prompt();
+      const result = await promptEvent.userChoice;
+      if (result.outcome === 'accepted') {
+        buttons.forEach(button => { button.hidden = true; });
+      }
+      return;
+    }
+    // No direct install prompt on this browser/device: guide the user.
+    const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    showHint(isIOS
+      ? 'لتثبيت التطبيق: اضغط زر المشاركة في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية».'
+      : 'لتثبيت التطبيق: افتح قائمة المتصفح (⋮) ثم اختر «التثبيت وإنشاء اختصار» أو «تثبيت التطبيق». وإن كان التطبيق مثبّتاً على جهازك فستجده في شاشتك الرئيسية.');
+  };
+
+  buttons.forEach(button => button.addEventListener('click', install));
+
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', async () => {
     try {

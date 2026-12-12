@@ -1,5 +1,5 @@
 /* Only public same-origin assets are cached. Firebase data and admin screens are never cached here. */
-const CACHE = 'bebo-market-public-v6-couriers-phones-20261116';
+const CACHE = 'bebo-market-public-v7-install-button-20261212';
 const BASE = new URL('.', self.location.href);
 const ASSETS = ['./', './index.html', './css/style.css', './css/fonts.css', './css/tabs.css', './css/branding.css', './css/requests.css', './css/partners.css', './images/babo-market-logo.webp', './images/favicon.png', './images/apple-touch-icon.png', './images/icon-192.png', './images/icon-512.png', './images/icon-maskable-512.png', './js/app.js', './js/product-photos.js', './js/navigation.js', './js/backend.js', './js/firebase-init.js', './js/firebase-config.js', './js/market-core.js', './js/pwa.js', './manifest.json', './fonts/cairo-variable.woff2', './data/default-catalog.json'];
 self.addEventListener('install', event => {

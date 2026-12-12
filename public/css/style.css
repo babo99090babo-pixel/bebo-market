@@ -114,6 +114,28 @@ img {
     box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
 }
 
+.btn-install {
+    background: linear-gradient(135deg, var(--secondary), #1a252f);
+    color: white;
+    box-shadow: 0 4px 15px rgba(44, 62, 80, 0.35);
+    flex: 1 1 100%;
+    justify-content: center;
+}
+
+.btn-install:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(44, 62, 80, 0.45);
+}
+
+.install-hint {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
 .btn-outline {
     background: transparent;
     color: var(--text-light);
