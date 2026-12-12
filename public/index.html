@@ -41,7 +41,6 @@
                 <div class="pill-box" id="navPillBox">
                     <div class="pill-box-items">
                         <a href="#home" class="pill-item nav-tab-link active" aria-current="location"><span aria-hidden="true">🏠</span> الرئيسية</a>
-                        <a href="#categories" class="pill-item nav-tab-link"><span aria-hidden="true">📂</span> الأقسام <span class="pill-badge">6</span></a>
                         <a href="#stores" class="pill-item nav-tab-link"><span aria-hidden="true">🏪</span> المتاجر <span class="pill-badge" data-count-stores>—</span></a>
                         <a href="#how-it-works" class="pill-item nav-tab-link"><span aria-hidden="true">📋</span> كيف يعمل</a>
                         <a href="#partner" class="pill-item nav-tab-link"><span aria-hidden="true">🤝</span> انضم إلينا</a>
@@ -130,54 +129,6 @@
         </div>
     </section>
 
-    <!-- Categories Section -->
-    <section class="categories page-section active-section" id="categories">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">📂 الأقسام</span>
-                <h2>اختر القسم اللي تحتاجه</h2>
-                <p>كل ما تحتاجه في مكان واحد</p>
-            </div>
-            <div class="categories-grid">
-                <button type="button" class="category-card" data-category="restaurants">
-                    <div class="category-icon">🍽️</div>
-                    <h3>المطاعم</h3>
-                    <p>فول، فلافل، شاورما، بيتزا وأكثر</p>
-                    <span class="category-count" data-category-count="restaurants">—</span>
-                </button>
-                <button type="button" class="category-card" data-category="grocery">
-                    <div class="category-icon">🏪</div>
-                    <h3>البقالات</h3>
-                    <p>مواد غذائية، مشروبات، حلويات</p>
-                    <span class="category-count" data-category-count="grocery">—</span>
-                </button>
-                <button type="button" class="category-card" data-category="pharmacy">
-                    <div class="category-icon">💊</div>
-                    <h3>الصيدليات</h3>
-                    <p>أدوية، مستلزمات طبية</p>
-                    <span class="category-count" data-category-count="pharmacy">—</span>
-                </button>
-                <button type="button" class="category-card" data-category="butcher">
-                    <div class="category-icon">🥩</div>
-                    <h3>الملاحم</h3>
-                    <p>لحوم طازجة، دجاج</p>
-                    <span class="category-count" data-category-count="butcher">—</span>
-                </button>
-                <button type="button" class="category-card" data-category="vegetables">
-                    <div class="category-icon">🥬</div>
-                    <h3>خضار وفواكه</h3>
-                    <p>خضروات وفواكه طازجة يومياً</p>
-                    <span class="category-count" data-category-count="vegetables">—</span>
-                </button>
-                <button type="button" class="category-card" data-category="other">
-                    <div class="category-icon">📦</div>
-                    <h3>أخرى</h3>
-                    <p>مستلزمات منزلية، كهربائيات</p>
-                    <span class="category-count" data-category-count="other">—</span>
-                </button>
-            </div>
-        </div>
-    </section>
 
     <!-- Stores Section -->
     <section class="stores page-section active-section" id="stores">
@@ -442,7 +393,6 @@
                 </div>
                 <div class="footer-links">
                     <a href="#home">الرئيسية</a>
-                    <a href="#categories">الأقسام</a>
                     <a href="#stores">المتاجر</a>
                     <a href="#partner">انضم إلينا</a>
                     <a href="#contact">تواصل معنا</a>
@@ -456,21 +406,20 @@
         </div>
     </footer>
 
-    <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/249991974489?text=مرحباً، أريد الطلب من ببو ماركت" data-contact="whatsapp" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا على واتساب">
-        💬
-    </a>
-
     <!-- Bottom action bar: call / WhatsApp / your order -->
-    <nav class="bottom-bar" aria-label="إجراءات سريعة">
-        <a href="tel:+249991974489" data-contact="phone" class="bottom-bar-item">
-            <span aria-hidden="true">📞</span> اتصال
+    <nav class="bottom-bar" aria-label="إجراءات سريعى">
+        <a href="tel:+249991974489" data-contact="phone" class="bottom-bar-item bottom-bar-call">
+            <span class="bottom-bar-icon" aria-hidden="true">📞</span>
+            <span class="bottom-bar-label">اتصال</span>
         </a>
         <a href="https://wa.me/249991974489?text=مرحباً، أريد الطلب من ببو ماركت" data-contact="whatsapp" class="bottom-bar-item bottom-bar-whatsapp" target="_blank" rel="noopener noreferrer">
-            <span aria-hidden="true">💬</span> واتساب
+            <span class="bottom-bar-icon" aria-hidden="true">💬</span>
+            <span class="bottom-bar-label">واتساب</span>
         </a>
-        <button type="button" class="bottom-bar-item" data-action="toggle-cart">
-            <span aria-hidden="true">🛒</span> طلبك <span id="cartCountBar" class="bottom-bar-count">0</span>
+        <button type="button" class="bottom-bar-item bottom-bar-order" data-action="toggle-cart">
+            <span class="bottom-bar-icon" aria-hidden="true">🛒</span>
+            <span class="bottom-bar-label">طلبك</span>
+            <span id="cartCountBar" class="bottom-bar-count">0</span>
         </button>
     </nav>
 
