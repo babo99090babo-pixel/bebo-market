@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ببو ماركت في دنقلا: تصفّح المنتجات، راجع طلبك وتواصل معنا على واتساب لتأكيد التوفر والتوصيل.">
+    <meta name="theme-color" content="#bd5000">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_SD">
+    <meta property="og:title" content="ببو ماركت | طلبات وتوصيل في دنقلا">
+    <meta property="og:description" content="تصفح المنتجات وراجع طلبك، وتواصل معنا على واتساب لتأكيد التوفر والتوصيل.">
+    <meta property="og:image" content="https://babo-market.web.app/images/icon-512.png">
+    <meta property="og:image:alt" content="شعار Babo Market — ببو ماركت">
+    <link rel="manifest" href="manifest.json">
+    <title>ببو ماركت | توصيل دنقلا</title>
+    <link rel="preload" href="fonts/cairo-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tabs.css">
+    <link rel="stylesheet" href="css/branding.css">
+    <link rel="stylesheet" href="css/requests.css">
+    <link rel="stylesheet" href="css/partners.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+</head>
+<body>
+    <a class="skip-link" href="#stores">تخطَّ إلى المتاجر</a>
+    <div id="connectionNotice" class="connection-notice" role="status" hidden></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-group">
+                <a href="#home" class="logo official-brand">
+                    <img class="brand-image" src="images/babo-market-logo.webp" width="640" height="381" alt="Babo Market" decoding="async" fetchpriority="high">
+                    <span class="brand-site-name" data-site-name>ببو ماركت</span>
+                </a>
+                <span class="city-pill"><span class="live-dot" aria-hidden="true"></span><span data-city>دنقلا</span></span>
+            </div>
+            <div class="nav-pill-wrapper" id="navLinks">
+                <div class="pill-box" id="navPillBox">
+                    <div class="pill-box-items">
+                        <a href="#home" class="pill-item nav-tab-link active" aria-current="location"><span aria-hidden="true">🏠</span> الرئيسية</a>
+                        <a href="#categories" class="pill-item nav-tab-link"><span aria-hidden="true">📂</span> الأقسام <span class="pill-badge">6</span></a>
+                        <a href="#stores" class="pill-item nav-tab-link"><span aria-hidden="true">🏪</span> المتاجر <span class="pill-badge" data-count-stores>—</span></a>
+                        <a href="#how-it-works" class="pill-item nav-tab-link"><span aria-hidden="true">📋</span> كيف يعمل</a>
+                        <a href="#partner" class="pill-item nav-tab-link"><span aria-hidden="true">🤝</span> انضم إلينا</a>
+                        <a href="#contact" class="pill-item nav-tab-link"><span aria-hidden="true">📞</span> تواصل معنا</a>
+                    </div>
+                    <div class="sliding-pill-layer" id="navPillLayer" aria-hidden="true"></div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button type="button" class="view-mode-btn" id="viewModeBtn" data-nav-action="toggle-view" aria-pressed="false" aria-label="تفعيل عرض قسم واحد">
+                    <span aria-hidden="true">🗂️</span><span class="mode-label">وضع التطبيق</span>
+                </button>
+                <button class="cart-btn" id="cartBtn" type="button" data-action="toggle-cart" aria-label="فتح سلة التسوق" aria-controls="cartSidebar" aria-expanded="false">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" type="button" data-action="toggle-menu" aria-label="فتح القائمة" aria-controls="navLinks" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Hero Section -->
+    <section class="hero page-section active-section" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">🛺 طلبات وتوصيل في دنقلا</span>
+                <h1>طلبك <span class="highlight">يوصلك</span><br>لباب بيتك</h1>
+                <p>اختر ما تحتاجه وراجع التفاصيل؛ نؤكد معك التوفر والسعر ورسوم التوصيل قبل التنفيذ.</p>
+                <div class="hero-buttons">
+                    <button type="button" data-action="start-request" class="btn btn-primary btn-lg"><span aria-hidden="true">📷</span> اطلب بالوصف أو الصورة</button>
+                    <a href="https://wa.me/249991974489" data-contact="whatsapp" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer">
+                        <span>💬</span> اسألنا على واتساب
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">📞 تأكيد مباشر</span>
+                        <span class="stat-label">نراجع التفاصيل معك</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">🏪 <span id="storeCount">—</span></span>
+                        <span class="stat-label">حسب الكتالوج المعروض</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">💰 رسوم واضحة</span>
+                        <span class="stat-label">تظهر قبل تأكيد الطلب</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="app-preview">
+                            <div class="app-header-preview"><img class="brand-image" src="images/babo-market-logo.webp" width="640" height="381" alt="Babo Market — ببو ماركت" decoding="async"></div>
+                            <div id="phonePreviewStores"><p class="store-note">جارٍ تحميل المتاجر…</p></div>
+                            <button type="button" data-action="start-request" class="app-btn-preview">أضف منتجك الآن ←</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,64 C480,120 960,0 1440,64 L1440,120 L0,120 Z" fill="#f8f9fa"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories page-section active-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📂 الأقسام</span>
+                <h2>اختر القسم اللي تحتاجه</h2>
+                <p>كل ما تحتاجه في مكان واحد</p>
+            </div>
+            <div class="categories-grid">
+                <button type="button" class="category-card" data-category="restaurants">
+                    <div class="category-icon">🍽️</div>
+                    <h3>المطاعم</h3>
+                    <p>فول، فلافل، شاورما، بيتزا وأكثر</p>
+                    <span class="category-count" data-category-count="restaurants">—</span>
+                </button>
+                <button type="button" class="category-card" data-category="grocery">
+                    <div class="category-icon">🏪</div>
+                    <h3>البقالات</h3>
+                    <p>مواد غذائية، مشروبات، حلويات</p>
+                    <span class="category-count" data-category-count="grocery">—</span>
+                </button>
+                <button type="button" class="category-card" data-category="pharmacy">
+                    <div class="category-icon">💊</div>
+                    <h3>الصيدليات</h3>
+                    <p>أدوية، مستلزمات طبية</p>
+                    <span class="category-count" data-category-count="pharmacy">—</span>
+                </button>
+                <button type="button" class="category-card" data-category="butcher">
+                    <div class="category-icon">🥩</div>
+                    <h3>الملاحم</h3>
+                    <p>لحوم طازجة، دجاج</p>
+                    <span class="category-count" data-category-count="butcher">—</span>
+                </button>
+                <button type="button" class="category-card" data-category="vegetables">
+                    <div class="category-icon">🥬</div>
+                    <h3>خضار وفواكه</h3>
+                    <p>خضروات وفواكه طازجة يومياً</p>
+                    <span class="category-count" data-category-count="vegetables">—</span>
+                </button>
+                <button type="button" class="category-card" data-category="other">
+                    <div class="category-icon">📦</div>
+                    <h3>أخرى</h3>
+                    <p>مستلزمات منزلية، كهربائيات</p>
+                    <span class="category-count" data-category-count="other">—</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stores Section -->
+    <section class="stores page-section active-section" id="stores">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🏪 المتاجر</span>
+                <h2>المتاجر المتاحة</h2>
+                <p id="availabilityNote">نؤكد توفر المنتجات والسعر النهائي معك قبل تنفيذ الطلب.</p>
+                <p id="catalogNotice" class="notice notice-warning" role="status">جارٍ تحميل الكتالوج…</p>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="search" id="searchInput" aria-label="البحث عن متجر" placeholder="ابحث عن متجر...">
+                </div>
+                <div class="filter-pills-wrap">
+                    <div class="pill-box" id="filterPillBox">
+                        <div class="pill-box-items filter-pills">
+                            <button type="button" class="pill-item filter-pill-btn pill active" data-filter="all" aria-pressed="true">الكل <span class="pill-badge" data-count-stores>—</span></button>
+                            <button type="button" class="pill-item filter-pill-btn pill" data-filter="restaurants" aria-pressed="false">🍽️ مطاعم <span class="pill-badge" data-count-category="restaurants">—</span></button>
+                            <button type="button" class="pill-item filter-pill-btn pill" data-filter="grocery" aria-pressed="false">🏪 بقالات <span class="pill-badge" data-count-category="grocery">—</span></button>
+                            <button type="button" class="pill-item filter-pill-btn pill" data-filter="pharmacy" aria-pressed="false">💊 صيدليات <span class="pill-badge" data-count-category="pharmacy">—</span></button>
+                            <button type="button" class="pill-item filter-pill-btn pill" data-filter="butcher" aria-pressed="false">🥩 ملاحم <span class="pill-badge" data-count-category="butcher">—</span></button>
+                            <button type="button" class="pill-item filter-pill-btn pill" data-filter="vegetables" aria-pressed="false">🥬 خضار وفواكه <span class="pill-badge" data-count-category="vegetables">—</span></button>
+                            <button type="button" class="pill-item filter-pill-btn pill" data-filter="other" aria-pressed="false">📦 أخرى <span class="pill-badge" data-count-category="other">—</span></button>
+                        </div>
+                        <div class="sliding-pill-layer" id="filterPillLayer" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stores Grid -->
+            <div class="stores-grid" id="storesGrid">
+                <!-- Stores will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product details and optional photo -->
+    <div class="modal-overlay" id="storeModal" role="dialog" aria-modal="true" aria-labelledby="modalStoreName" aria-hidden="true" tabindex="-1">
+        <div class="modal request-modal">
+            <div class="modal-header"><h2 id="modalStoreName">تفاصيل المنتج</h2><button class="modal-close" type="button" data-action="close-modal" aria-label="إغلاق تفاصيل المنتج">✕</button></div>
+            <form id="productRequestForm" novalidate>
+                <div class="modal-body request-fields">
+                    <p class="request-intro">اكتب التفاصيل أو أرفق صورة توضّح المنتج الذي تحتاجه. نراجع معك التوفّر والسعر قبل الشراء.</p>
+                    <label for="productDescription">تفاصيل المنتج</label>
+                    <textarea id="productDescription" maxlength="1000" rows="3" placeholder="الاسم أو النوع، العلامة التجارية، الحجم أو المقاس…" aria-describedby="productDescriptionHint"></textarea>
+                    <small id="productDescriptionHint" class="field-hint">يمكنك الاكتفاء بصورة إذا لم تستطع وصف المنتج.</small>
+                    <label for="productQuantity">الكمية أو الحجم المطلوب</label>
+                    <input id="productQuantity" type="text" maxlength="80" value="1" placeholder="مثال: عبوتان أو كيلو واحد" required>
+                    <label for="productStore">المتجر المفضّل (اختياري)</label>
+                    <input id="productStore" type="text" maxlength="100" list="storeSuggestions" placeholder="اتركه فارغًا لنختار متجرًا مناسبًا">
+                    <datalist id="storeSuggestions"></datalist>
+                    <label for="productPhoto">📷 صورة المنتج (اختياري)</label>
+                    <input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="productPhotoHint">
+                    <small id="productPhotoHint" class="field-hint">اختر صورة من هاتفك أو الكاميرا. نقبل JPG وPNG وWebP، وتُجهّز الصورة تلقائيًا للإرسال.</small>
+                    <p id="photoStatus" class="field-hint" role="status" aria-live="polite"></p>
+                    <div id="productPhotoPreview" class="product-photo-preview" hidden><img id="productPhotoImage" alt="معاينة صورة المنتج المرفقة"><button type="button" class="btn btn-outline" data-action="remove-photo">حذف الصورة</button></div>
+                    <p id="productError" class="field-error" role="alert"></p>
+                    <p class="field-hint">حتى خمسة منتجات، وصورة واحدة لكل منتج. الصور تُحفظ مع الطلب وتظهر لك ولمسؤول الطلب.</p>
+                </div>
+                <div class="modal-footer"><button id="saveProductButton" class="btn btn-primary btn-block" type="submit">إضافة إلى الطلب</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmCartTitle" aria-describedby="confirmCartDescription" aria-hidden="true" tabindex="-1">
+        <div class="confirm-modal-card">
+            <div class="confirm-cart-icon" aria-hidden="true">🗑️</div>
+            <h3 id="confirmCartTitle">تفريغ سلة التسوق</h3>
+            <p id="confirmCartDescription">هل تريد إزالة جميع المنتجات من السلة؟</p>
+            <div class="confirm-modal-actions">
+                <button type="button" class="btn btn-outline" data-action="cancel-clear-cart">إلغاء والعودة للسلة</button>
+                <button type="button" class="btn btn-primary" data-action="confirm-clear-cart">نعم، فرّغ السلة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" data-action="toggle-cart" aria-hidden="true"></div>
+    <div class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1">
+        <div class="cart-header">
+            <h3 id="cartTitle">📝 تفاصيل طلبك</h3>
+            <button class="cart-close" type="button" data-action="toggle-cart" aria-label="إغلاق السلة">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <span class="cart-empty-icon">🛒</span>
+                <p>السلة فارغة</p>
+                <small>أضف تفاصيل منتج أو صورته لبدء طلبك.</small>
+            </div>
+        </div>
+        <button type="button" id="addAnotherProduct" class="btn btn-outline add-request-item" data-action="start-request">＋ إضافة منتج</button>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <p class="request-pricing-note">نؤكد معك قيمة المشتريات ورسوم التوصيل بعد مراجعة الوصف والصور؛ لا توجد قيمة مستحقة عند تسجيل الطلب.</p>
+            <div class="cart-actions">
+                <label for="orderNotes">ملاحظات اختيارية</label>
+                <textarea id="orderNotes" maxlength="1000" placeholder="ملاحظات على الطلب (اختياري)..." rows="2"></textarea>
+                <div class="delivery-info">
+                    <label for="customerName">الاسم</label>
+                    <input type="text" id="customerName" placeholder="اسمك" required minlength="2" maxlength="100" autocomplete="name">
+                    <label for="customerPhone">رقم الهاتف</label>
+                    <input type="tel" id="customerPhone" placeholder="0123456789 أو 0991974489" required maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr">
+                    <small class="field-hint">10 أرقام تبدأ بـ 01 أو 09، ويمكنك استخدام مفتاح السودان +249.</small>
+                    <label for="customerAddress">العنوان والحي</label>
+                    <input type="text" id="customerAddress" placeholder="الحي، الشارع وأقرب علامة" required minlength="5" maxlength="300" autocomplete="street-address">
+                </div>
+                <p class="field-hint">نستخدم بياناتك لتنسيق طلبك وتوصيله، وتظهر لمسؤول الموقع فقط. يُؤكد التوفر والمبلغ النهائي قبل التنفيذ.</p>
+                <p id="orderError" class="field-error" role="alert"></p>
+                <button class="btn btn-whatsapp btn-block" type="button" data-action="prepare-order">
+                    تسجيل الطلب للمراجعة
+                </button>
+                <button class="btn btn-outline btn-block" type="button" data-action="clear-cart">
+                    🗑️ تفريغ السلة
+                </button>
+            </div>
+            <div id="orderResult" class="order-result" role="status" aria-live="polite" hidden></div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="how-it-works page-section active-section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📋 كيف يعمل</span>
+                <h2>اطلب في 3 خطوات بسيطة</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">🏪</div>
+                    <h3>صف المنتج أو أرفق صورته</h3>
+                    <p>حدّد ما تحتاجه والكمية، ويمكنك اختيار متجر مفضّل.</p>
+                </div>
+                <div class="step-arrow">←</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📝</div>
+                    <h3>سجّل تفاصيل التوصيل</h3>
+                    <p>أضف اسمك ورقمك والعنوان، ثم سجّل الطلب للمراجعة.</p>
+                </div>
+                <div class="step-arrow">←</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🛵</div>
+                    <h3>أكّد الطلب معنا</h3>
+                    <p>أرسل رسالة واتساب؛ نؤكد التوفر والمبلغ والوقت المناسب للتوصيل.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Partner -->
+    <section class="partner-section page-section active-section" id="partner" aria-labelledby="partnerTitle">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🤝 انضم إلينا</span>
+                <h2 id="partnerTitle">نكبر مع أهل دنقلا</h2>
+                <p>تعاون مع ببو ماركت كصاحب متجر أو مندوب توصيل.</p>
+            </div>
+            <div class="partner-grid">
+            <article class="partner-card partner-card--courier" aria-labelledby="courierTitle">
+                <div class="partner-text">
+                    <span class="partner-icon" aria-hidden="true">🛺</span>
+                    <h3 id="courierTitle">انضم كمندوب توصيل</h3>
+                    <p>عندك وسيلة توصيل مناسبة والتزام بالمواعيد؟ تواصل معنا للتعرّف على فرص التعاون في دنقلا.</p>
+                    <ul class="partner-benefits">
+                        <li>عرّفنا باسمك ووسيلة التوصيل التي تستخدمها.</li>
+                        <li>حدّد الأحياء التي تعرفها وأوقات تفرغك.</li>
+                        <li>نتفق معك على أجرة التوصيل وطريقة تسليم المبالغ.</li>
+                    </ul>
+                </div>
+                <div class="partner-action">
+                    <p id="courier-approval" class="partner-approval">نراجع طلبك ونتواصل معك حسب حاجة الطلبات. يبدأ العمل بعد موافقة إدارة السوق والاتفاق معك.</p>
+                    <a id="courierWhatsApp" href="https://wa.me/249991974489?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D9%83%D9%85%D9%86%D8%AF%D9%88%D8%A8%20%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D9%84%D8%AF%D9%89%20%D8%A8%D8%A8%D9%88%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%20%D9%81%D9%8A%20%D8%AF%D9%86%D9%82%D9%84%D8%A7.%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D9%88%D8%B3%D9%8A%D9%84%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20(%D8%AA%D9%83%D8%AA%D9%83%20%2F%20%D8%AF%D8%B1%D8%A7%D8%AC%D8%A9%20%D9%86%D8%A7%D8%B1%D9%8A%D8%A9%20%2F%20%D8%BA%D9%8A%D8%B1%D9%87%D8%A7)%3A%0A%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AA%D9%8A%20%D8%A3%D8%B3%D8%AA%D8%B7%D9%8A%D8%B9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84%20%D8%A5%D9%84%D9%8A%D9%87%D8%A7%3A%0A%D8%A3%D9%8A%D8%A7%D9%85%20%D9%88%D8%A3%D9%88%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%81%D8%B1%D8%BA%3A%0A%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82%20%D8%B9%D9%84%D9%89%20%D8%A3%D8%AC%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84." data-contact="whatsapp" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener noreferrer" aria-describedby="courier-message-hint courier-approval">
+                        <span aria-hidden="true">💬</span> انضم كمندوب توصيل
+                    </a>
+                    <p id="courier-message-hint" class="partner-message-hint">يفتح واتساب برسالة جاهزة؛ أكمل بياناتك ثم اضغط إرسال.</p>
+                </div>
+            </article>
+            <article class="partner-card" aria-labelledby="merchantTitle">
+                <div class="partner-text">
+                    <span class="partner-icon" aria-hidden="true">🏪</span>
+                    <h3 id="merchantTitle">عندك محل في دنقلا؟</h3>
+                    <p>عندك متجر أو مطعم؟ تواصل معنا لمراجعة بياناته وأسعاره وشروط التوصيل قبل إضافته.</p>
+                    <ul class="partner-benefits">
+                        <li>✅ عرض المنتجات والأسعار بوضوح</li>
+                        <li>✅ تنسيق الطلبات مباشرة</li>
+                        <li>✅ الاتفاق على وقت ورسوم التوصيل</li>
+                        <li>✅ تأكيد طريقة الدفع مع العميل</li>
+                    </ul>
+                </div>
+                <div class="partner-action">
+                    <a href="https://wa.me/249991974489?text=أريد تسجيل محلي في ببو ماركت" data-contact="whatsapp" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+                        تواصل لإضافة متجرك 🏪
+                    </a>
+                </div>
+            </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact page-section active-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📞 تواصل</span>
+                <h2>تواصل معنا</h2>
+                <p>نحن هنا لخدمتك</p>
+            </div>
+            <div class="contact-grid">
+                <a href="https://wa.me/249991974489" data-contact="whatsapp" class="contact-card" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-icon">💬</span>
+                    <h3>واتساب</h3>
+                    <p>+249991974489</p>
+                </a>
+                <a href="tel:+249991974489" data-contact="phone" class="contact-card">
+                    <span class="contact-icon">📞</span>
+                    <h3>اتصل بنا</h3>
+                    <p>+249991974489</p>
+                </a>
+                <a href="https://www.facebook.com/Babo0Nasir" data-contact="facebook" class="contact-card" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-icon">📘</span>
+                    <h3>فيسبوك</h3>
+                    <p>@Babo0Nasir</p>
+                </a>
+                <div class="contact-card">
+                    <span class="contact-icon">📍</span>
+                    <h3>الموقع</h3>
+                    <p>دنقلا، السودان 🇸🇩</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#home" class="official-brand footer-logo">
+                        <img class="brand-image" src="images/babo-market-logo.webp" width="640" height="381" alt="Babo Market" loading="lazy" decoding="async">
+                        <span class="brand-site-name" data-site-name>ببو ماركت</span>
+                    </a>
+                    <p>طلبات وتوصيل في دنقلا</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">الرئيسية</a>
+                    <a href="#categories">الأقسام</a>
+                    <a href="#stores">المتاجر</a>
+                    <a href="#partner">انضم إلينا</a>
+                    <a href="#contact">تواصل معنا</a>
+                    <button type="button" id="installApp" class="link-button" hidden>تثبيت ببو ماركت</button>
+                    <a href="admin/index.html">دخول الإدارة</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ببو ماركت - محمد ناصر شوقي. جميع الحقوق محفوظة 🇸🇩</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/249991974489?text=مرحباً، أريد الطلب من ببو ماركت" data-contact="whatsapp" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا على واتساب">
+        💬
+    </a>
+
+    <script src="js/firebase-config.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script src="js/pwa.js" defer></script>
+</body>
+</html>

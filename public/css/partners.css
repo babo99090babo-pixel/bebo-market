@@ -1,0 +1,44 @@
+/* Merchant and courier enquiries share the owner's existing WhatsApp contact. */
+.partner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+.partner-grid .partner-card {
+    min-width: 0;
+    padding: 30px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    text-align: start;
+}
+.partner-card--courier {
+    background: linear-gradient(135deg, #eff9f2, #f8fcf9);
+    border-color: #c4ddcb;
+}
+.partner-icon { display: block; font-size: 2.3rem; margin-bottom: 10px; }
+.partner-grid .partner-text h3 { font-size: 1.5rem; margin-bottom: 12px; }
+.partner-grid .partner-text p { font-size: 1rem; margin-bottom: 16px; }
+.partner-grid .partner-benefits { padding-inline-start: 0; list-style: none; }
+.partner-card--courier .partner-benefits { padding-inline-start: 20px; list-style: disc; }
+.partner-grid .partner-action { margin-top: auto; text-align: start; }
+.partner-grid .partner-action .btn { width: 100%; white-space: normal; }
+.partner-approval {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border-inline-start: 3px solid #137b3c;
+    border-radius: 8px;
+    background: #fff;
+    color: #355343;
+    font-size: .9rem;
+    line-height: 1.9;
+}
+.partner-message-hint { margin-top: 10px; color: #53645c; font-size: .83rem; line-height: 1.8; }
+@media (max-width: 900px) {
+    .partner-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .partner-grid .partner-card { padding: 22px 18px; gap: 18px; }
+    .partner-grid .partner-text h3 { font-size: 1.3rem; }
+    .partner-grid .partner-action .btn { padding-inline: 12px; font-size: 1rem; }
+}

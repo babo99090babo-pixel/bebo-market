@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "ببو ماركت — دنقلا",
+  "short_name": "ببو ماركت",
+  "description": "تصفح المنتجات وراجع طلبك وتواصل معنا لتأكيد التوفر والتوصيل في دنقلا",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#bd5000",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

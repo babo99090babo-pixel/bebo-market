@@ -1,0 +1,25 @@
+{
+  "name": "bebo-market",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ببو ماركت — واجهة عربية خفيفة مع إدارة وطلبات Firebase",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "firebase emulators:start --config firebase.emulator.json --project demo-bebo-market --only auth,firestore,hosting",
+    "build": "node tools/build.mjs",
+    "check": "node tools/check-site.mjs",
+    "test:unit": "node --test tests/market-core.test.mjs tests/config.test.mjs",
+    "test:rules": "firebase emulators:exec --config firebase.emulator.json --project demo-bebo-market --only firestore \"node --test tests/firebase-rules.test.mjs tests/custom-order-rules.test.mjs\"",
+    "test": "npm run test:unit && npm run check && npm run test:rules",
+    "configure": "node tools/configure-firebase.mjs",
+    "deploy": "node tools/deploy.mjs",
+    "seed:emulator": "node tools/seed-emulator.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "5.0.2",
+    "firebase": "12.19.0",
+    "firebase-admin": "14.5.0",
+    "firebase-tools": "15.32.1"
+  }
+}

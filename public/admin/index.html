@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#e67e22">
+  <title>ببو ماركت | الإدارة</title>
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/branding.css">
+  <link rel="icon" type="image/png" sizes="64x64" href="../images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+  <script src="../js/firebase-config.js" defer></script>
+  <script src="../js/admin.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطَّ إلى المحتوى</a>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <main id="access-screen" class="access-screen">
+    <section class="access-card" aria-labelledby="access-title">
+      <a href="../index.html" class="brand official-brand"><img class="brand-image" src="../images/babo-market-logo.webp" width="640" height="381" alt="Babo Market — ببو ماركت" decoding="async" fetchpriority="high"></a>
+      <p class="eyebrow">مساحة إدارة المتجر</p>
+      <h1 id="access-title">جارٍ التحقق من الدخول…</h1>
+      <p id="access-description" class="muted">تُعرض بيانات الطلبات بعد التأكد من حسابك وصلاحيتك.</p>
+      <div id="config-help" class="callout" hidden>
+        <p>إعداد Firebase غير مكتمل. شغّل <bdi>setup-firebase.bat</bdi> داخل مجلد المشروع واتبع دليل التشغيل. أو أدخل إعدادات مشروع ببو ماركت في <bdi>firebase.config.json</bdi> ثم شغّل <bdi>npm run build</bdi>.</p>
+        <p>فعّل طرق تسجيل الدخول وانشر قواعد Firestore قبل استخدام الإدارة.</p>
+        <p>ستبقى لوحة الإدارة مغلقة حتى اكتمال الربط.</p>
+      </div>
+      <div id="login-panel" hidden>
+        <button id="google-login" class="button google-button" type="button">الدخول بحساب Google</button>
+        <div class="divider"><span>أو بالبريد وكلمة مرور الموقع</span></div>
+        <form id="login-form">
+          <label for="login-email">البريد الإلكتروني</label>
+          <input id="login-email" name="email" type="email" dir="ltr" autocomplete="email" required maxlength="254">
+          <label for="login-password">كلمة مرور الموقع</label>
+          <input id="login-password" name="password" type="password" dir="ltr" autocomplete="current-password" required minlength="6" maxlength="128">
+          <button class="button primary full-width" type="submit">تسجيل الدخول</button>
+        </form>
+        <div class="access-actions">
+          <button id="register-account" class="text-button" type="button">إنشاء حساب بهذا البريد</button>
+          <button id="reset-password" class="text-button" type="button">نسيت كلمة المرور</button>
+        </div>
+        <p class="small muted">إنشاء الحساب لا يمنح صلاحية الإدارة. يجب إضافة بريدك إلى قائمة الإداريين في Firebase بواسطة مالك المشروع.</p>
+      </div>
+      <div id="verification-panel" hidden>
+        <p class="callout">افتح رابط تأكيد بريدك الإلكتروني ثم ارجع إلى هنا. يمكنك إعادة إرسال الرابط عند الحاجة.</p>
+        <div class="button-row">
+          <button id="reload-user" class="button primary" type="button">تحققت من البريد</button>
+          <button id="send-verification" class="button secondary" type="button">إعادة إرسال الرابط</button>
+        </div>
+      </div>
+      <div id="denied-panel" class="callout" hidden>
+        <p id="denied-description">هذا الحساب غير مدرج في قائمة الإداريين. يضيف مالك المشروع البريد الموثّق إلى <bdi>adminAccess/roster</bdi> من Firebase Console.</p>
+        <button id="retry-access" class="button secondary" type="button">إعادة التحقق من الصلاحية</button>
+      </div>
+      <button id="gate-signout" class="text-button" type="button" hidden>تسجيل الخروج واستخدام حساب آخر</button>
+      <a href="../index.html" class="back-link">العودة إلى الموقع ←</a>
+    </section>
+  </main>
+  <div id="admin-shell" class="admin-shell" hidden>
+    <aside class="sidebar" aria-label="التنقل الإداري">
+      <a href="../index.html" class="brand official-brand"><img class="brand-image" src="../images/babo-market-logo.webp" width="640" height="381" alt="Babo Market — ببو ماركت" decoding="async"></a>
+      <p class="sidebar-caption">إدارة الطلبات والمحتوى</p>
+      <nav class="navigation">
+        <button class="nav-button active" data-page="dashboard" type="button" aria-current="page">نظرة عامة</button>
+        <button class="nav-button" data-page="orders" type="button">الطلبات</button>
+        <button class="nav-button" data-page="stores" type="button">المتاجر والمنتجات</button>
+        <button class="nav-button" data-page="settings" type="button">إعدادات الموقع</button>
+      </nav>
+      <div class="account-info"><span>الحساب الحالي</span><bdi id="account-email"></bdi></div>
+      <a class="sidebar-link" href="../index.html" target="_blank" rel="noopener">عرض الموقع ↗</a>
+      <button id="logout" class="button sidebar-logout" type="button">تسجيل الخروج</button>
+    </aside>
+    <main id="main-content" class="main-content" tabindex="-1">
+      <header class="page-header">
+        <div><p class="eyebrow">لوحة الإدارة</p><h1 id="page-title">نظرة عامة</h1></div>
+        <button id="refresh-data" class="button secondary" type="button">تحديث البيانات</button>
+      </header>
+      <div id="data-status" class="data-status" role="status"></div>
+      <section id="catalog-banner" class="callout warning" hidden aria-label="حالة الكتالوج">
+        <h2 id="catalog-banner-title"></h2>
+        <p id="catalog-banner-description"></p>
+        <button id="publish-catalog" class="button primary" type="button" hidden>نشر الكتالوج الأولي</button>
+      </section>
+      <section id="page-dashboard" class="page" aria-label="نظرة عامة">
+        <p class="muted">الأرقام محسوبة من آخر 200 طلب محمّل. الإيراد من الطلبات المكتملة المسعّرة فقط، ولا يشمل الطلبات الخاصة التي تنتظر مراجعة السعر والتوصيل.</p>
+        <div id="stats" class="stats-grid"></div>
+        <section class="panel">
+          <div class="section-heading"><h2>أحدث الطلبات</h2><button class="text-button" data-open-page="orders" type="button">كل الطلبات ←</button></div>
+          <div id="recent-orders"></div>
+        </section>
+        <section class="panel helper-panel"><h2>خطوات العمل اليومية</h2><p>راجع الطلب الجديد واتصل بالعميل لتأكيد التوفّر والسعر ورسوم التوصيل، ثم حدّث حالته. أغلق المتجر أو أوقف المنتج عند عدم توفّره.</p></section>
+      </section>
+      <section id="page-orders" class="page" hidden aria-label="الطلبات">
+        <div class="toolbar">
+          <div class="field grow"><label for="order-search">البحث في الطلبات</label><input id="order-search" type="search" placeholder="رقم الطلب، اسم العميل أو الهاتف" maxlength="150"></div>
+          <div class="field"><label for="order-status-filter">الحالة</label><select id="order-status-filter"><option value="all">كل الحالات</option><option value="pending">جديد</option><option value="confirmed">تم التأكيد</option><option value="delivering">قيد التوصيل</option><option value="completed">مكتمل</option><option value="cancelled">ملغي</option></select></div>
+        </div>
+        <p id="orders-count" class="small muted"></p><div id="orders-list" class="orders-list"></div>
+      </section>
+      <section id="page-stores" class="page" hidden aria-label="المتاجر والمنتجات">
+        <div class="section-heading"><p class="muted">حدّث الأسعار والتوفّر لتظهر التغييرات للزوار بعد حفظها.</p><button id="add-store" class="button primary" type="button">+ إضافة متجر</button></div>
+        <div id="stores-list" class="stores-grid"></div>
+      </section>
+      <section id="page-settings" class="page" hidden aria-label="إعدادات الموقع">
+        <form id="settings-form" class="panel settings-form">
+          <h2>معلومات الموقع والتواصل</h2>
+          <div class="form-grid">
+            <div class="field"><label for="setting-name">اسم الموقع</label><input id="setting-name" name="siteName" required maxlength="80"></div>
+            <div class="field"><label for="setting-city">المدينة</label><input id="setting-city" name="city" required maxlength="100"></div>
+            <div class="field"><label for="setting-phone">رقم المكالمات</label><input id="setting-phone" name="phone" type="tel" dir="ltr" required maxlength="20" placeholder="0123456789 أو 0991974489"><small>10 أرقام تبدأ بـ 01 أو 09، أو الرقم الدولي +249.</small></div>
+            <div class="field"><label for="setting-whatsapp">رقم واتساب</label><input id="setting-whatsapp" name="whatsappNumber" type="tel" dir="ltr" required maxlength="20" placeholder="0123456789 أو 0991974489"><small>10 أرقام تبدأ بـ 01 أو 09، أو الرقم الدولي +249.</small></div>
+            <div class="field full-span"><label for="setting-facebook">رابط صفحة Facebook</label><input id="setting-facebook" name="facebookUrl" type="url" dir="ltr" required maxlength="300" placeholder="https://www.facebook.com/Babo0Nasir"></div>
+            <div class="field"><label for="setting-fee">رسوم التوصيل الأساسية</label><input id="setting-fee" name="deliveryFee" type="number" min="0" max="1000000000" step="1" required></div>
+            <div class="field"><label for="setting-currency">اسم العملة</label><input id="setting-currency" name="currency" required maxlength="30"></div>
+            <div class="field full-span"><label for="setting-delivery-note">توضيح رسوم التوصيل</label><textarea id="setting-delivery-note" name="deliveryNote" maxlength="500" rows="2" required></textarea></div>
+            <div class="field full-span"><label for="setting-availability-note">توضيح تأكيد التوفّر والأسعار</label><textarea id="setting-availability-note" name="availabilityNote" maxlength="500" rows="2" required></textarea></div>
+          </div>
+          <label class="checkbox-row" for="setting-demo"><input id="setting-demo" name="demoMode" type="checkbox"><span>وضع المعاينة: إيقاف استقبال الطلبات وعرض تنبيه أن الكتالوج تجريبي</span></label>
+          <p class="small muted">أبقِ وضع المعاينة مفعّلًا حتى تستبدل المتاجر والأسعار النموذجية ببيانات حقيقية وتراجعها.</p>
+          <button id="save-settings" class="button primary" type="submit">حفظ الإعدادات</button>
+        </form>
+        <section class="panel backup-panel"><h2>نسخة من البيانات</h2><p>تنزيل الكتالوج وتفاصيل آخر 200 طلب بصيغة JSON دون ملفات الصور المرفقة. تتضمن النسخة بيانات العملاء؛ احفظها في مكان خاص.</p><button id="export-backup" class="button secondary" type="button">تنزيل نسخة احتياطية دون الصور</button></section>
+      </section>
+    </main>
+  </div>
+  <dialog id="store-dialog" class="editor-dialog" aria-labelledby="store-dialog-title">
+    <form id="store-form">
+      <div class="dialog-heading"><h2 id="store-dialog-title">إضافة متجر</h2><button class="icon-button" type="button" data-close-dialog="store-dialog" aria-label="إغلاق محرر المتجر">×</button></div>
+      <div class="form-grid">
+        <div class="field"><label for="store-name">اسم المتجر</label><input id="store-name" name="name" required maxlength="100"></div>
+        <div class="field"><label for="store-category">القسم</label><select id="store-category" name="category"><option value="restaurants">مطاعم</option><option value="grocery">بقالات</option><option value="pharmacy">صيدليات</option><option value="butcher">ملاحم</option><option value="vegetables">خضار وفواكه</option><option value="other">أخرى</option></select></div>
+        <div class="field"><label for="store-icon">رمز المتجر</label><input id="store-icon" name="icon" maxlength="20" placeholder="🛍️"></div>
+        <div class="field"><label for="store-delivery">ملاحظة وقت التوصيل</label><input id="store-delivery" name="deliveryTime" maxlength="80" placeholder="يحدد بعد التأكيد"></div>
+        <div class="field full-span"><label for="store-description">وصف قصير</label><textarea id="store-description" name="description" rows="2" maxlength="500"></textarea></div>
+      </div>
+      <label class="checkbox-row" for="store-open"><input id="store-open" name="isOpen" type="checkbox"><span>المتجر متاح لاستقبال الطلبات</span></label>
+      <div class="section-heading"><h3>منتجات المتجر</h3><button id="add-product" class="button secondary" type="button">+ إضافة منتج</button></div>
+      <p class="small muted">احتفظ بالمنتج وألغِ «متاح» عندما ينفد، لتسهيل إعادته لاحقًا.</p><div id="product-editor"></div>
+      <p id="store-form-error" class="form-error" role="alert" hidden></p>
+      <footer class="dialog-footer"><button id="save-store" class="button primary" type="submit">حفظ المتجر ومنتجاته</button><button class="button secondary" type="button" data-close-dialog="store-dialog">إلغاء</button></footer>
+    </form>
+  </dialog>
+  <dialog id="order-dialog" aria-labelledby="order-dialog-title">
+    <div class="dialog-heading"><h2 id="order-dialog-title">تفاصيل الطلب</h2><button class="icon-button" type="button" data-close-dialog="order-dialog" aria-label="إغلاق تفاصيل الطلب">×</button></div>
+    <div id="order-details"></div><footer class="dialog-footer"><button class="button secondary" type="button" data-close-dialog="order-dialog">إغلاق</button></footer>
+  </dialog>
+  <dialog id="order-photo-dialog" class="photo-viewer-dialog" aria-labelledby="order-photo-dialog-title">
+    <div class="dialog-heading"><h2 id="order-photo-dialog-title">صورة المنتج</h2><button class="icon-button" type="button" data-close-dialog="order-photo-dialog" aria-label="إغلاق صورة المنتج">×</button></div>
+    <div id="order-photo-viewer-content" class="photo-viewer-content"></div>
+    <footer class="dialog-footer"><button class="button secondary" type="button" data-close-dialog="order-photo-dialog">إغلاق الصورة</button></footer>
+  </dialog>
+</body>
+</html>

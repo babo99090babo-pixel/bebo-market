@@ -1,0 +1,229 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Bootstrap this private document in the Firebase Console. No public role
+    // field, custom claim, or client-supplied email grants administration.
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '') is string
+        && request.auth.token.email.lower()
+          in get(/databases/$(database)/documents/adminAccess/roster).data.emails;
+    }
+
+    function validEmail(email) {
+      return email is string && email.size() <= 254
+        && email == email.lower()
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function validRoster(data) {
+      return data.keys().hasOnly(['emails', 'updatedAt', 'updatedBy'])
+        && data.emails is list && data.emails.size() >= 1 && data.emails.size() <= 3
+        && data.emails.toSet().size() == data.emails.size()
+        && validEmail(data.emails[0])
+        && (data.emails.size() < 2 || validEmail(data.emails[1]))
+        && (data.emails.size() < 3 || validEmail(data.emails[2]))
+        && request.auth.token.email.lower() in data.emails
+        && data.updatedAt == request.time && data.updatedBy == request.auth.uid;
+    }
+
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    function validSettings(settings) {
+      return settings is map
+        && settings.keys().hasOnly(['siteName', 'city', 'phone', 'whatsappNumber',
+          'facebookUrl', 'deliveryFee', 'currency', 'deliveryNote', 'availabilityNote', 'demoMode'])
+        && text(settings.siteName, 1, 100) && text(settings.city, 1, 100)
+        && settings.phone is string && settings.phone.matches('^\\+249[19][0-9]{8}$')
+        && settings.whatsappNumber is string && settings.whatsappNumber.matches('^249[19][0-9]{8}$')
+        && text(settings.facebookUrl, 1, 500)
+        && settings.facebookUrl.matches('^https://(www\\.)?facebook\\.com/[^\\s]+$')
+        && settings.deliveryFee is int && settings.deliveryFee >= 0 && settings.deliveryFee <= 1000000000
+        && text(settings.currency, 1, 20)
+        && text(settings.deliveryNote, 0, 500) && text(settings.availabilityNote, 0, 500)
+        && settings.demoMode is bool;
+    }
+
+    function validCatalog(data) {
+      return data.keys().hasOnly(['version', 'settings', 'stores', 'products', 'updatedAt', 'updatedBy'])
+        && data.version is int && data.version >= 1
+        && validSettings(data.settings)
+        && data.stores is list && data.stores.size() <= 100
+        && data.products is map && data.products.size() <= 1000
+        && data.updatedAt == request.time && data.updatedBy == request.auth.uid;
+    }
+
+    function validItem(item, products) {
+      let product = products[item.key];
+      // Whole-map equality checks the exact six keys and all canonical values
+      // with fewer expressions than separate repeated map lookups.
+      return item == {
+          'key': item.key, 'qty': item.qty, 'unitPrice': product.price,
+          'name': product.name, 'storeName': product.storeName, 'emoji': product.emoji
+        }
+        && item.qty is int && item.qty >= 1 && item.qty <= 99
+        && product.available == true && product.storeOpen == true;
+    }
+
+    // Explicit slots bound rule evaluation and validate every accepted line.
+    function validItems(items, products) {
+      let count = items.size();
+      return items is list && count >= 1 && count <= 10
+        && validItem(items[0], products)
+        && (count < 2 || validItem(items[1], products))
+        && (count < 3 || validItem(items[2], products))
+        && (count < 4 || validItem(items[3], products))
+        && (count < 5 || validItem(items[4], products))
+        && (count < 6 || validItem(items[5], products))
+        && (count < 7 || validItem(items[6], products))
+        && (count < 8 || validItem(items[7], products))
+        && (count < 9 || validItem(items[8], products))
+        && (count < 10 || validItem(items[9], products));
+    }
+
+    function validOrder(data, id) {
+      let catalog = get(/databases/$(database)/documents/catalog/current).data;
+      let throttle = getAfter(/databases/$(database)/documents/orderThrottle/$(request.auth.uid)).data;
+      return data.keys().hasOnly(['customer', 'notes', 'items', 'deliveryFee', 'catalogVersion',
+          'createdAt', 'createdBy', 'status', 'requestId'])
+        && id.matches('^[A-Za-z0-9_-]{16,80}$') && data.requestId == id
+        && data.createdBy == request.auth.uid && data.createdAt == request.time
+        && data.status == 'pending'
+        && data.customer is map && data.customer.keys().hasOnly(['name', 'phone', 'address'])
+        && text(data.customer.name, 2, 100) && text(data.customer.address, 5, 300)
+        && data.customer.phone is string && data.customer.phone.matches('^\\+249[19][0-9]{8}$')
+        && text(data.notes, 0, 1000)
+        && catalog.settings.demoMode == false && data.catalogVersion == catalog.version
+        && data.deliveryFee == catalog.settings.deliveryFee
+        && throttle.orderId == id && throttle.createdAt == request.time
+        && validItems(data.items, catalog.products);
+    }
+
+    function validCustomPhotoReference(orderId, photoId) {
+      let photo = getAfter(/databases/$(database)/documents/orders/$(orderId)/attachments/$(photoId)).data;
+      return photo.createdBy == request.auth.uid && photo.createdAt == request.time;
+    }
+
+    function validCustomItem(item, orderId, photoId) {
+      // Whole-map equality excludes pricing, catalog fields and arbitrary extras.
+      return item == {
+          'description': item.description, 'quantity': item.quantity,
+          'storeName': item.storeName, 'photoId': item.photoId
+        }
+        && text(item.description, 0, 1000) && text(item.quantity, 1, 80)
+        && text(item.storeName, 0, 100)
+        && (item.photoId == '' || (item.photoId == photoId && validCustomPhotoReference(orderId, photoId)))
+        && (item.description.size() >= 2 || item.photoId == photoId);
+    }
+
+    function validCustomItems(items, orderId) {
+      let count = items.size();
+      return items is list && count >= 1 && count <= 5
+        && validCustomItem(items[0], orderId, 'photo-0')
+        && (count < 2 || validCustomItem(items[1], orderId, 'photo-1'))
+        && (count < 3 || validCustomItem(items[2], orderId, 'photo-2'))
+        && (count < 4 || validCustomItem(items[3], orderId, 'photo-3'))
+        && (count < 5 || validCustomItem(items[4], orderId, 'photo-4'));
+    }
+
+    function validCustomOrder(data, id) {
+      let catalog = get(/databases/$(database)/documents/catalog/current).data;
+      let throttle = getAfter(/databases/$(database)/documents/orderThrottle/$(request.auth.uid)).data;
+      return data.keys().hasOnly(['kind', 'customer', 'notes', 'items', 'createdAt', 'createdBy', 'status', 'requestId'])
+        && data.kind == 'custom'
+        && id.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$')
+        && data.requestId == id && data.createdBy == request.auth.uid && data.createdAt == request.time
+        && data.status == 'pending'
+        && data.customer is map && data.customer.keys().hasOnly(['name', 'phone', 'address'])
+        && text(data.customer.name, 2, 100) && text(data.customer.address, 5, 300)
+        && data.customer.phone is string && data.customer.phone.matches('^\\+249[19][0-9]{8}$')
+        && text(data.notes, 0, 1000)
+        && catalog.settings.demoMode == false
+        && throttle.orderId == id && throttle.createdAt == request.time
+        && validCustomItems(data.items, id);
+    }
+
+    function customPhotoSlot(order, photoId) {
+      let count = order.items.size();
+      return (photoId == 'photo-0' && count >= 1 && order.items[0].photoId == photoId)
+        || (photoId == 'photo-1' && count >= 2 && order.items[1].photoId == photoId)
+        || (photoId == 'photo-2' && count >= 3 && order.items[2].photoId == photoId)
+        || (photoId == 'photo-3' && count >= 4 && order.items[3].photoId == photoId)
+        || (photoId == 'photo-4' && count >= 5 && order.items[4].photoId == photoId);
+    }
+
+    function validCustomPhoto(data, orderId, photoId) {
+      let order = getAfter(/databases/$(database)/documents/orders/$(orderId)).data;
+      return data.keys().hasOnly(['dataUrl', 'createdAt', 'createdBy'])
+        && data.createdBy == request.auth.uid && data.createdAt == request.time
+        && data.dataUrl is string && data.dataUrl.size() <= 180000
+        // /9j/ is the JPEG start marker. Complete base64 quartets/padding only.
+        && data.dataUrl.matches('^data:image/jpeg;base64,/9j/([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$')
+        && order.kind == 'custom' && order.createdBy == request.auth.uid && order.createdAt == request.time
+        && customPhotoSlot(order, photoId);
+    }
+
+    function validThrottle(data, uid) {
+      let order = getAfter(/databases/$(database)/documents/orders/$(data.orderId)).data;
+      return data.keys().hasOnly(['orderId', 'createdAt'])
+        && data.orderId is string && data.orderId.matches('^[A-Za-z0-9_-]{16,80}$')
+        && data.createdAt == request.time
+        && order.createdBy == uid && order.createdAt == request.time && order.requestId == data.orderId;
+    }
+
+    match /adminAccess/roster {
+      allow get: if isAdmin();
+      allow list, create, delete: if false;
+      allow update: if isAdmin() && validRoster(request.resource.data);
+    }
+
+    match /catalog/current {
+      allow read: if true;
+      allow create: if isAdmin() && validCatalog(request.resource.data) && request.resource.data.version == 1;
+      allow update: if isAdmin() && validCatalog(request.resource.data)
+        && request.resource.data.version == resource.data.version + 1;
+      allow delete: if false;
+    }
+
+    match /orders/{id} {
+      // The missing-document case permits safe read-before-create retries.
+      allow get: if signedIn() && (resource == null || resource.data.createdBy == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && (request.resource.data.get('kind', '') == 'custom'
+          ? validCustomOrder(request.resource.data, id)
+          : (!request.resource.data.keys().hasAny(['kind']) && validOrder(request.resource.data, id)));
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'updatedBy'])
+        && request.resource.data.status in ['pending', 'confirmed', 'delivering', 'completed', 'cancelled']
+        && request.resource.data.updatedAt == request.time && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if false;
+
+      match /attachments/{photoId} {
+        allow get: if signedIn() && (resource.data.createdBy == request.auth.uid || isAdmin());
+        allow list, update, delete: if false;
+        allow create: if signedIn() && validCustomPhoto(request.resource.data, id, photoId);
+      }
+    }
+
+    match /orderThrottle/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, delete: if false;
+      allow create: if signedIn() && request.auth.uid == uid && validThrottle(request.resource.data, uid);
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.time >= resource.data.createdAt + duration.value(30, 's')
+        && validThrottle(request.resource.data, uid);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

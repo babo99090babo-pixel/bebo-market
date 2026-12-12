@@ -1,0 +1,19 @@
+{
+    "name": "ببو ماركت",
+    "short_name": "ببو ماركت",
+    "description": "منصة التوصيل الأولى في دنقلا - اطلب من المطاعم والبقالات والصيدليات",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#ffffff",
+    "theme_color": "#e67e22",
+    "lang": "ar",
+    "dir": "rtl",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

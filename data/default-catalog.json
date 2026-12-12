@@ -1,0 +1,561 @@
+{
+  "version": 1,
+  "settings": {
+    "siteName": "ببو ماركت",
+    "city": "دنقلا، السودان",
+    "phone": "+249991974489",
+    "whatsappNumber": "249991974489",
+    "facebookUrl": "https://www.facebook.com/Babo0Nasir",
+    "deliveryFee": 500,
+    "currency": "جنيه",
+    "deliveryNote": "رسوم توصيل أساسية؛ نؤكد المبلغ النهائي حسب الحي وتوفّر المنتجات قبل التنفيذ.",
+    "availabilityNote": "نؤكد توفّر المتجر والمنتجات والسعر النهائي معك قبل تنفيذ الطلب.",
+    "demoMode": true
+  },
+  "stores": [
+    {
+      "id": 1,
+      "name": "مطعم الشعبي",
+      "category": "restaurants",
+      "icon": "🍔",
+      "description": "فول، فلافل، سندوتشات، وجبات شعبية",
+      "deliveryTime": "20-30 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 101,
+          "name": "فول مدمس",
+          "price": 500,
+          "emoji": "🫘",
+          "available": true
+        },
+        {
+          "id": 102,
+          "name": "فلافل (5 حبات)",
+          "price": 400,
+          "emoji": "🧆",
+          "available": true
+        },
+        {
+          "id": 103,
+          "name": "سندوتش فول",
+          "price": 600,
+          "emoji": "🌯",
+          "available": true
+        },
+        {
+          "id": 104,
+          "name": "سندوتش فلافل",
+          "price": 700,
+          "emoji": "🌯",
+          "available": true
+        },
+        {
+          "id": 105,
+          "name": "فول بالزيت والجبنة",
+          "price": 800,
+          "emoji": "🫘",
+          "available": true
+        },
+        {
+          "id": 106,
+          "name": "شاي",
+          "price": 200,
+          "emoji": "🍵",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "مطعم النيل",
+      "category": "restaurants",
+      "icon": "🍽️",
+      "description": "وجبات رئيسية، أرز، لحوم مشوية",
+      "deliveryTime": "30-45 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 201,
+          "name": "وجبة أرز باللحم",
+          "price": 3000,
+          "emoji": "🍛",
+          "available": true
+        },
+        {
+          "id": 202,
+          "name": "دجاج مشوي",
+          "price": 3500,
+          "emoji": "🍗",
+          "available": true
+        },
+        {
+          "id": 203,
+          "name": "كباب مشوي",
+          "price": 4000,
+          "emoji": "🥩",
+          "available": true
+        },
+        {
+          "id": 204,
+          "name": "سلطة خضراء",
+          "price": 800,
+          "emoji": "🥗",
+          "available": true
+        },
+        {
+          "id": 205,
+          "name": "عصير ليمون",
+          "price": 500,
+          "emoji": "🍋",
+          "available": true
+        },
+        {
+          "id": 206,
+          "name": "شوربة عدس",
+          "price": 1000,
+          "emoji": "🍲",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "بيتزا دنقلا",
+      "category": "restaurants",
+      "icon": "🍕",
+      "description": "بيتزا، شاورما، وجبات سريعة",
+      "deliveryTime": "25-35 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 301,
+          "name": "بيتزا مارغريتا (صغيرة)",
+          "price": 2500,
+          "emoji": "🍕",
+          "available": true
+        },
+        {
+          "id": 302,
+          "name": "بيتزا مارغريتا (كبيرة)",
+          "price": 4000,
+          "emoji": "🍕",
+          "available": true
+        },
+        {
+          "id": 303,
+          "name": "شاورما لحم",
+          "price": 1500,
+          "emoji": "🌯",
+          "available": true
+        },
+        {
+          "id": 304,
+          "name": "شاورما دجاج",
+          "price": 1200,
+          "emoji": "🌯",
+          "available": true
+        },
+        {
+          "id": 305,
+          "name": "بطاطس مقلية",
+          "price": 800,
+          "emoji": "🍟",
+          "available": true
+        },
+        {
+          "id": 306,
+          "name": "مشروب غازي",
+          "price": 400,
+          "emoji": "🥤",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "بقالة النيل",
+      "category": "grocery",
+      "icon": "🏪",
+      "description": "مواد غذائية، مشروبات، حلويات، منظفات",
+      "deliveryTime": "15-25 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 401,
+          "name": "سكر (1 كيلو)",
+          "price": 1200,
+          "emoji": "🍬",
+          "available": true
+        },
+        {
+          "id": 402,
+          "name": "زيت طبخ (1 لتر)",
+          "price": 2500,
+          "emoji": "🫒",
+          "available": true
+        },
+        {
+          "id": 403,
+          "name": "أرز (1 كيلو)",
+          "price": 1500,
+          "emoji": "🍚",
+          "available": true
+        },
+        {
+          "id": 404,
+          "name": "شاي (250 جرام)",
+          "price": 1000,
+          "emoji": "🍵",
+          "available": true
+        },
+        {
+          "id": 405,
+          "name": "حليب بودرة",
+          "price": 2000,
+          "emoji": "🥛",
+          "available": true
+        },
+        {
+          "id": 406,
+          "name": "بيض (كرتونة)",
+          "price": 1800,
+          "emoji": "🥚",
+          "available": true
+        },
+        {
+          "id": 407,
+          "name": "دقيق (1 كيلو)",
+          "price": 800,
+          "emoji": "🌾",
+          "available": true
+        },
+        {
+          "id": 408,
+          "name": "مكرونة",
+          "price": 600,
+          "emoji": "🍝",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "بقالة السلام",
+      "category": "grocery",
+      "icon": "🛒",
+      "description": "جملة وقطاعي، أسعار مناسبة",
+      "deliveryTime": "20-30 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 501,
+          "name": "صابون غسيل",
+          "price": 500,
+          "emoji": "🧼",
+          "available": true
+        },
+        {
+          "id": 502,
+          "name": "معجون أسنان",
+          "price": 800,
+          "emoji": "🪥",
+          "available": true
+        },
+        {
+          "id": 503,
+          "name": "شامبو",
+          "price": 1200,
+          "emoji": "🧴",
+          "available": true
+        },
+        {
+          "id": 504,
+          "name": "مناديل",
+          "price": 400,
+          "emoji": "🧻",
+          "available": true
+        },
+        {
+          "id": 505,
+          "name": "بسكويت",
+          "price": 300,
+          "emoji": "🍪",
+          "available": true
+        },
+        {
+          "id": 506,
+          "name": "عصير (1 لتر)",
+          "price": 1000,
+          "emoji": "🧃",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "صيدلية الشفاء",
+      "category": "pharmacy",
+      "icon": "💊",
+      "description": "أدوية، مستلزمات طبية، فيتامينات",
+      "deliveryTime": "15-20 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 601,
+          "name": "بنادول (شريط)",
+          "price": 500,
+          "emoji": "💊",
+          "available": true
+        },
+        {
+          "id": 602,
+          "name": "فيتامين سي",
+          "price": 1500,
+          "emoji": "💊",
+          "available": true
+        },
+        {
+          "id": 603,
+          "name": "كمامات (10 حبات)",
+          "price": 800,
+          "emoji": "😷",
+          "available": true
+        },
+        {
+          "id": 604,
+          "name": "ديتول معقم",
+          "price": 1200,
+          "emoji": "🧴",
+          "available": true
+        },
+        {
+          "id": 605,
+          "name": "لاصق طبي",
+          "price": 300,
+          "emoji": "🩹",
+          "available": true
+        },
+        {
+          "id": 606,
+          "name": "ميزان حرارة",
+          "price": 2000,
+          "emoji": "🌡️",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "صيدلية الأمل",
+      "category": "pharmacy",
+      "icon": "🏥",
+      "description": "صيدلية 24 ساعة، توصيل سريع",
+      "deliveryTime": "10-20 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 701,
+          "name": "أسبرين",
+          "price": 400,
+          "emoji": "💊",
+          "available": true
+        },
+        {
+          "id": 702,
+          "name": "شراب سعال",
+          "price": 1800,
+          "emoji": "🍯",
+          "available": true
+        },
+        {
+          "id": 703,
+          "name": "مرهم حروق",
+          "price": 1200,
+          "emoji": "🧴",
+          "available": true
+        },
+        {
+          "id": 704,
+          "name": "قطرة عيون",
+          "price": 1500,
+          "emoji": "👁️",
+          "available": true
+        },
+        {
+          "id": 705,
+          "name": "حفاضات أطفال (10)",
+          "price": 3000,
+          "emoji": "👶",
+          "available": true
+        },
+        {
+          "id": 706,
+          "name": "حليب أطفال",
+          "price": 4000,
+          "emoji": "🍼",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "ملحمة دنقلا",
+      "category": "butcher",
+      "icon": "🥩",
+      "description": "لحوم طازجة، دجاج، أسماك",
+      "deliveryTime": "20-30 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 801,
+          "name": "لحم بقري (1 كيلو)",
+          "price": 5000,
+          "emoji": "🥩",
+          "available": true
+        },
+        {
+          "id": 802,
+          "name": "لحم ضأن (1 كيلو)",
+          "price": 6000,
+          "emoji": "🐑",
+          "available": true
+        },
+        {
+          "id": 803,
+          "name": "دجاج كامل",
+          "price": 4000,
+          "emoji": "🐔",
+          "available": true
+        },
+        {
+          "id": 804,
+          "name": "كبدة (1 كيلو)",
+          "price": 3500,
+          "emoji": "🥩",
+          "available": true
+        },
+        {
+          "id": 805,
+          "name": "لحم مفروم (1 كيلو)",
+          "price": 4500,
+          "emoji": "🥩",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "خضار أبو نور",
+      "category": "vegetables",
+      "icon": "🥬",
+      "description": "خضروات وفواكه طازجة يومياً",
+      "deliveryTime": "15-25 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 901,
+          "name": "طماطم (1 كيلو)",
+          "price": 500,
+          "emoji": "🍅",
+          "available": true
+        },
+        {
+          "id": 902,
+          "name": "بصل (1 كيلو)",
+          "price": 400,
+          "emoji": "🧅",
+          "available": true
+        },
+        {
+          "id": 903,
+          "name": "بطاطس (1 كيلو)",
+          "price": 600,
+          "emoji": "🥔",
+          "available": true
+        },
+        {
+          "id": 904,
+          "name": "خيار (1 كيلو)",
+          "price": 500,
+          "emoji": "🥒",
+          "available": true
+        },
+        {
+          "id": 905,
+          "name": "موز (1 كيلو)",
+          "price": 800,
+          "emoji": "🍌",
+          "available": true
+        },
+        {
+          "id": 906,
+          "name": "برتقال (1 كيلو)",
+          "price": 700,
+          "emoji": "🍊",
+          "available": true
+        },
+        {
+          "id": 907,
+          "name": "ليمون (1 كيلو)",
+          "price": 600,
+          "emoji": "🍋",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "محل النور للكهربائيات",
+      "category": "other",
+      "icon": "💡",
+      "description": "كهربائيات، بطاريات، شواحن، طاقة شمسية",
+      "deliveryTime": "25-40 دقيقة",
+      "isOpen": true,
+      "products": [
+        {
+          "id": 1001,
+          "name": "لمبة LED",
+          "price": 1500,
+          "emoji": "💡",
+          "available": true
+        },
+        {
+          "id": 1002,
+          "name": "شاحن موبايل",
+          "price": 2000,
+          "emoji": "🔌",
+          "available": true
+        },
+        {
+          "id": 1003,
+          "name": "بطارية AA (4 حبات)",
+          "price": 800,
+          "emoji": "🔋",
+          "available": true
+        },
+        {
+          "id": 1004,
+          "name": "كشاف يدوي",
+          "price": 2500,
+          "emoji": "🔦",
+          "available": true
+        },
+        {
+          "id": 1005,
+          "name": "لمبة طاقة شمسية",
+          "price": 5000,
+          "emoji": "☀️",
+          "available": true
+        },
+        {
+          "id": 1006,
+          "name": "مروحة صغيرة USB",
+          "price": 3000,
+          "emoji": "🌀",
+          "available": true
+        }
+      ]
+    }
+  ]
+}
