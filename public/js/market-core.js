@@ -8,7 +8,7 @@ export const CONTACT = Object.freeze({
 });
 export const CATEGORY_NAMES = Object.freeze({
   restaurants: 'مطاعم', grocery: 'بقالات', pharmacy: 'صيدليات',
-  butcher: 'ملاحم', vegetables: 'خضار وفواكه', other: 'أخرى',
+  butcher: 'ملاحم', vegetables: 'خضار وفواكه', clothing: 'ملابس', other: 'أخرى',
 });
 
 const plainObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -72,7 +72,7 @@ export function sanitizeCatalog(input) {
       totalProducts += 1;
     }
     stores.push({id: row.id, name: text(row.name, 150) || 'متجر', description: text(row.description, 500),
-      category: Object.hasOwn(CATEGORY_NAMES, row.category) ? row.category : ({'مطاعم':'restaurant','بقالات':'grocery','صيدليات':'pharmacy','ملاحم':'butcher','خضار وفواكه':'vegetables','ملابس':'clothing','أخرى':'other'})[String(row.category ?? '').trim()] || 'other', image: typeof row.image === 'string' && /^images\/[a-z0-9][a-z0-9._-]*$/i.test(row.image) ? row.image : '', icon: text(row.icon, 16),
+      category: Object.hasOwn(CATEGORY_NAMES, row.category) ? row.category : ({'مطاعم':'restaurants','بقالات':'grocery','صيدليات':'pharmacy','ملاحم':'butcher','خضار وفواكه':'vegetables','ملابس':'clothing','أخرى':'other'})[String(row.category ?? '').trim()] || 'other', image: typeof row.image === 'string' && /^images\/[a-z0-9][a-z0-9._-]*$/i.test(row.image) ? row.image : '', icon: text(row.icon, 16),
       deliveryTime: text(row.deliveryTime, 80), isOpen: row.isOpen === true,
       enabled: row.enabled !== false, products});
   }
