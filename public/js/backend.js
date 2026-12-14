@@ -116,7 +116,7 @@ function normalizeCatalog(value) {
     const store = {
       id,
       name: text(input.name, 'اسم المتجر', 1, 100),
-      category: text(input.category, 'تصنيف المتجر', 1, 50),
+      category: ({ 'مطاعم': 'restaurants', 'بقالات': 'grocery', 'صيدليات': 'pharmacy', 'ملاحم': 'butcher', 'خضار وفواكه': 'vegetables', 'ملابس': 'clothing', 'أخرى': 'other' })[String(input.category || '').trim()] || text(input.category, 'تصنيف المتجر', 1, 50),
       icon: text(input.icon || '🛍️', 'رمز المتجر', 1, 40),
       image: /^images\/[\w.-]+$/.test(String(input.image || '')) ? String(input.image) : '',
       description: text(input.description || '', 'وصف المتجر', 0, 500),
