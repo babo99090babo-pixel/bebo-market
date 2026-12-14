@@ -1197,6 +1197,8 @@ body.tabbed-mode section.hero.page-section.active-section {
 .store-card-image.pharmacy { background: linear-gradient(135deg, #f0f4ff, #d4e0ed); }
 .store-card-image.butcher { background: linear-gradient(135deg, #fff5f0, #edd4d4); }
 .store-card-image.vegetables { background: linear-gradient(135deg, #f0fff0, #d4edd4); }
+.store-card-image.clothing { background: linear-gradient(135deg, #eef6ff, #cfe4f7); }
+.store-card-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
 .store-card-image.other { background: linear-gradient(135deg, #f5f0ff, #e0d4ed); }
 
 .store-status {

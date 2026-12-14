@@ -118,6 +118,7 @@ function normalizeCatalog(value) {
       name: text(input.name, 'اسم المتجر', 1, 100),
       category: text(input.category, 'تصنيف المتجر', 1, 50),
       icon: text(input.icon || '🛍️', 'رمز المتجر', 1, 40),
+      image: /^images\/[\w.-]+$/.test(String(input.image || '')) ? String(input.image) : '',
       description: text(input.description || '', 'وصف المتجر', 0, 500),
       deliveryTime: text(input.deliveryTime || '', 'مدة التوصيل', 0, 100),
       isOpen: input.isOpen === true,

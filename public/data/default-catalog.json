@@ -556,6 +556,17 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": 11,
+      "name": "مارادونا للملبوسات",
+      "category": "clothing",
+      "icon": "👕",
+      "image": "images/maradona-sport-kits.jpg",
+      "description": "ملابس رياضية رجالية — حي الرملة، جوار برج سوداني",
+      "deliveryTime": "",
+      "isOpen": true,
+      "products": []
     }
   ]
 }

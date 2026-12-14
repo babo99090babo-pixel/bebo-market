@@ -131,8 +131,9 @@
       <div class="dialog-heading"><h2 id="store-dialog-title">إضافة متجر</h2><button class="icon-button" type="button" data-close-dialog="store-dialog" aria-label="إغلاق محرر المتجر">×</button></div>
       <div class="form-grid">
         <div class="field"><label for="store-name">اسم المتجر</label><input id="store-name" name="name" required maxlength="100"></div>
-        <div class="field"><label for="store-category">القسم</label><select id="store-category" name="category"><option value="restaurants">مطاعم</option><option value="grocery">بقالات</option><option value="pharmacy">صيدليات</option><option value="butcher">ملاحم</option><option value="vegetables">خضار وفواكه</option><option value="other">أخرى</option></select></div>
+        <div class="field"><label for="store-category">القسم</label><select id="store-category" name="category"><option value="restaurants">مطاعم</option><option value="grocery">بقالات</option><option value="pharmacy">صيدليات</option><option value="butcher">ملاحم</option><option value="vegetables">خضار وفواكه</option><option value="clothing">ملابس</option><option value="other">أخرى</option></select></div>
         <div class="field"><label for="store-icon">رمز المتجر</label><input id="store-icon" name="icon" maxlength="20" placeholder="🛍️"></div>
+        <div class="field"><label for="store-image">صورة المتجر (مسار داخل الموقع)</label><input id="store-image" name="image" maxlength="200" placeholder="images/store.jpg"></div>
         <div class="field"><label for="store-delivery">ملاحظة وقت التوصيل</label><input id="store-delivery" name="deliveryTime" maxlength="80" placeholder="يحدد بعد التأكيد"></div>
         <div class="field full-span"><label for="store-description">وصف قصير</label><textarea id="store-description" name="description" rows="2" maxlength="500"></textarea></div>
       </div>

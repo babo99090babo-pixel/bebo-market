@@ -10,7 +10,7 @@ const clone = value => JSON.parse(JSON.stringify(value));
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const statusLabels = { pending: 'جديد', confirmed: 'تم التأكيد', delivering: 'قيد التوصيل', completed: 'مكتمل', cancelled: 'ملغي' };
 const pageLabels = { dashboard: 'نظرة عامة', orders: 'الطلبات', stores: 'المتاجر والمنتجات', settings: 'إعدادات الموقع' };
-const categoryLabels = { restaurants: 'مطاعم', grocery: 'بقالات', pharmacy: 'صيدليات', butcher: 'ملاحم', vegetables: 'خضار وفواكه', other: 'أخرى' };
+const categoryLabels = { restaurants: 'مطاعم', grocery: 'بقالات', pharmacy: 'صيدليات', butcher: 'ملاحم', vegetables: 'خضار وفواكه', clothing: 'ملابس', other: 'أخرى' };
 const numberFormat = new Intl.NumberFormat('ar-SD', { maximumFractionDigits: 2 });
 const dateFormat = new Intl.DateTimeFormat('ar-SD', { dateStyle: 'medium', timeStyle: 'short' });
 const unquotedLabel = 'السعر والتوصيل بعد المراجعة';
@@ -378,7 +378,7 @@ function showStore(id = null) {
   if (id == null && state.catalog.stores.length >= 100) { notify('الحد الأقصى 100 متجر في الكتالوج.', true); return; }
   const original = id == null ? null : state.catalog.stores.find(store => String(store.id) === String(id));
   if (id != null && !original) return;
-  state.storeDraft = original ? clone(original) : { id: nextNumericId(state.catalog.stores.map(store => store.id)), name: '', category: 'restaurants', icon: '🛍️', description: '', deliveryTime: '', isOpen: true, products: [] };
+  state.storeDraft = original ? clone(original) : { id: nextNumericId(state.catalog.stores.map(store => store.id)), name: '', category: 'restaurants', icon: '🛍️', image: '', description: '', deliveryTime: '', isOpen: true, products: [] };
   const form = $('store-form');
   form.reset();
   for (const [key, value] of Object.entries(state.storeDraft)) {
@@ -417,7 +417,7 @@ async function saveStore(event) {
     if (!state.storeDraft) return;
     collectProducts();
     const form = new FormData($('store-form'));
-    const store = { ...state.storeDraft, name: String(form.get('name')).trim(), category: String(form.get('category')), icon: String(form.get('icon')).trim() || '🛍️', description: String(form.get('description')).trim(), deliveryTime: String(form.get('deliveryTime')).trim(), isOpen: form.has('isOpen') };
+    const store = { ...state.storeDraft, name: String(form.get('name')).trim(), category: String(form.get('category')), icon: String(form.get('icon')).trim() || '🛍️', image: String(form.get('image') || '').trim(), description: String(form.get('description')).trim(), deliveryTime: String(form.get('deliveryTime')).trim(), isOpen: form.has('isOpen') };
     if (!store.name || store.products.some(product => !product.name || !Number.isSafeInteger(product.price) || product.price < 0 || product.price > 1000000000)) throw new Error('راجع اسم المتجر وأسماء المنتجات، وأدخل الأسعار أعدادًا صحيحة من صفر إلى مليار.');
     const next = clone(state.catalog);
     const index = next.stores.findIndex(item => String(item.id) === String(store.id));
