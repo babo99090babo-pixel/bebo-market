@@ -566,7 +566,151 @@
       "description": "ملابس رياضية رجالية — حي الرملة، جوار برج سوداني",
       "deliveryTime": "",
       "isOpen": true,
-      "products": []
+      "products": [
+        {
+          "id": "maradona-1",
+          "name": "قميص ريال مدريد",
+          "price": 45000,
+          "emoji": "👕",
+          "available": true,
+          "image": "images/maradona-real-madrid-blue.webp",
+          "color": "#2563eb",
+          "colorName": "أزرق",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-2",
+          "name": "قميص سانتوس",
+          "price": 45000,
+          "emoji": "👕",
+          "available": true,
+          "image": "images/maradona-santos-white.webp",
+          "color": "#334155",
+          "colorName": "أبيض",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-3",
+          "name": "قميص مزخرف أفريقي",
+          "price": 45000,
+          "emoji": "👕",
+          "available": true,
+          "image": "images/maradona-patterned-white.webp",
+          "color": "#b45309",
+          "colorName": "أبيض مزخرف",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-4",
+          "name": "قميص نيجيريا",
+          "price": 45000,
+          "emoji": "👕",
+          "available": true,
+          "image": "images/maradona-nigeria.webp",
+          "color": "#16a34a",
+          "colorName": "أبيض وأخضر",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-5",
+          "name": "قميص ريال مدريد كلاسيكي",
+          "price": 45000,
+          "emoji": "👕",
+          "available": true,
+          "image": "images/maradona-real-madrid-classic.webp",
+          "color": "#475569",
+          "colorName": "أبيض",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-6",
+          "name": "قميص البرازيل رقم 9",
+          "price": 45000,
+          "emoji": "👕",
+          "available": true,
+          "image": "images/maradona-brazil-yellow.webp",
+          "color": "#ca8a04",
+          "colorName": "أصفر",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-7",
+          "name": "بلوفر الأرجنتين",
+          "price": 55000,
+          "emoji": "🧥",
+          "available": true,
+          "image": "images/maradona-argentina-pullover.webp",
+          "color": "#0284c7",
+          "colorName": "بيج وسماوي",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-8",
+          "name": "بلوفر ألمانيا",
+          "price": 55000,
+          "emoji": "🧥",
+          "available": true,
+          "image": "images/maradona-germany-pullover.webp",
+          "color": "#6d28d9",
+          "colorName": "أبيض وأسود",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-9",
+          "name": "ترينق أديداس",
+          "price": 45000,
+          "emoji": "👖",
+          "available": true,
+          "image": "images/maradona-adidas-track.webp",
+          "color": "#4b5563",
+          "colorName": "رمادي وألوان أخرى",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-10",
+          "name": "ترينق نايكي",
+          "price": 45000,
+          "emoji": "👖",
+          "available": true,
+          "image": "images/maradona-nike-track.webp",
+          "color": "#1d4ed8",
+          "colorName": "أزرق وألوان أخرى",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-11",
+          "name": "شرابات نص",
+          "price": 15000,
+          "emoji": "🧦",
+          "available": true,
+          "image": "images/maradona-half-socks.webp",
+          "color": "#0891b2",
+          "colorName": "ألوان متعددة",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-12",
+          "name": "شبشب رياضي",
+          "price": 45000,
+          "emoji": "🩴",
+          "available": true,
+          "image": "images/maradona-sports-slide.webp",
+          "color": "#1e3a5f",
+          "colorName": "كحلي",
+          "sizes": ""
+        },
+        {
+          "id": "maradona-13",
+          "name": "شنطة تمارين تشيلسي",
+          "price": 35000,
+          "emoji": "🎒",
+          "available": true,
+          "image": "images/maradona-chelsea-bag.webp",
+          "color": "#92400e",
+          "colorName": "أسود وذهبي",
+          "sizes": ""
+        }
+      ]
     }
   ]
 }
