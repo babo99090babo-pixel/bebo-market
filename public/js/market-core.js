@@ -68,7 +68,10 @@ export function sanitizeCatalog(input) {
       if (!plainObject(product) || !validId(product.id) || !money(product.price) || productIds.has(String(product.id))) continue;
       productIds.add(String(product.id));
       products.push({id: product.id, name: text(product.name, 150) || 'منتج', price: product.price,
-        emoji: text(product.emoji, 16), available: product.available !== false, enabled: product.enabled !== false});
+        emoji: text(product.emoji, 16), available: product.available !== false, enabled: product.enabled !== false,
+        image: typeof product.image === 'string' && /^images\/[a-z0-9][a-z0-9._-]*$/i.test(product.image) ? product.image : '',
+        color: typeof product.color === 'string' && /^#[0-9a-f]{6}$/i.test(product.color) ? product.color : '',
+        colorName: text(product.colorName, 40), sizes: text(product.sizes, 80)});
       totalProducts += 1;
     }
     stores.push({id: row.id, name: text(row.name, 150) || 'متجر', description: text(row.description, 500),

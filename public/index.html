@@ -192,6 +192,27 @@
         </div>
     </div>
 
+    <div class="modal-overlay" id="clothingModal" role="dialog" aria-modal="true" aria-labelledby="clothingStoreName" aria-hidden="true" tabindex="-1">
+        <div class="clothing-showcase" id="clothingStage">
+            <button type="button" class="clothing-close" data-action="close-clothing" aria-label="إغلاق">✕</button>
+            <div class="clothing-bg-name" id="clothingBgName" aria-hidden="true"></div>
+            <h3 class="clothing-store" id="clothingStoreName"></h3>
+            <div class="clothing-visual" id="clothingVisual"></div>
+            <div class="clothing-info">
+                <h4 id="clothingProductName"></h4>
+                <p class="clothing-price" id="clothingPrice"></p>
+                <div class="clothing-sizes" id="clothingSizes" role="group" aria-label="المقاسات"></div>
+                <div class="clothing-dots" id="clothingDots" role="group" aria-label="الألوان والمنتجات"></div>
+                <div class="clothing-nav">
+                    <button type="button" data-action="clothing-prev" aria-label="السابق">‹</button>
+                    <button type="button" class="btn clothing-order" data-action="clothing-order">اطلب هذه القطعة</button>
+                    <button type="button" data-action="clothing-next" aria-label="التالي">›</button>
+                </div>
+                <button type="button" class="clothing-write" data-action="clothing-write">أو اكتب طلبك بالوصف أو الصورة</button>
+            </div>
+        </div>
+    </div>
+
     <div class="modal-overlay" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmCartTitle" aria-describedby="confirmCartDescription" aria-hidden="true" tabindex="-1">
         <div class="confirm-modal-card">
             <div class="confirm-cart-icon" aria-hidden="true">🗑️</div>

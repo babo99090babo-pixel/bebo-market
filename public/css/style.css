@@ -2099,3 +2099,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .contact-card[data-contact] p { direction: ltr; unicode-bidi: isolate; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 5000; width: max-content; max-width: min(90vw, 540px); padding: 12px 18px; border-radius: 14px; background: #243645; color: #fff; font-size: .93rem; line-height: 1.8; text-align: center; box-shadow: 0 5px 25px #0003; pointer-events: none; }
 .toast[hidden] { display: none; }
+
+/* Animated clothing showcase (clothing stores only) */
+.clothing-showcase{position:relative;width:min(560px,94vw);max-height:92vh;overflow:auto;border-radius:26px;color:#fff;padding:22px 20px 26px;text-align:center;transition:background .6s ease;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.clothing-close{position:absolute;inset-inline-end:14px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.1rem;cursor:pointer;z-index:3}
+.clothing-bg-name{position:absolute;inset-inline:0;top:16%;font-size:clamp(3rem,14vw,5.5rem);font-weight:900;opacity:.16;line-height:1.1;pointer-events:none;overflow:hidden;white-space:nowrap}
+.clothing-store{position:relative;z-index:2;margin:4px 0 0;font-size:1.25rem}
+.clothing-visual{position:relative;z-index:2;min-height:240px;display:flex;align-items:center;justify-content:center;padding:18px 0 6px}
+.clothing-visual img{max-width:min(320px,80%);max-height:320px;object-fit:contain;border-radius:20px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
+.clothing-emoji{font-size:9rem;line-height:1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
+.clothing-pop{animation:clothingPop .55s ease}
+@keyframes clothingPop{0%{transform:translateY(26px) scale(.92);opacity:0}60%{transform:translateY(-6px) scale(1.02);opacity:1}100%{transform:none;opacity:1}}
+.clothing-info{position:relative;z-index:2}
+.clothing-info h4{margin:6px 0 2px;font-size:1.5rem}
+.clothing-price{margin:2px 0 12px;font-size:1.2rem;font-weight:800}
+.clothing-sizes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.clothing-sizes button{min-width:52px;min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer}
+.clothing-sizes button.active{background:#fff;color:#111827}
+.clothing-dots{display:flex;gap:12px;justify-content:center;margin-bottom:18px}
+.clothing-dots button{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.65);cursor:pointer;padding:0}
+.clothing-dots button.active{border-color:#fff;transform:scale(1.22);box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.clothing-nav{display:flex;align-items:center;justify-content:center;gap:14px}
+.clothing-nav>button:not(.clothing-order){width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.7rem;cursor:pointer}
+.clothing-order{background:#fff;color:#111827;font-weight:900;font-size:1.1rem;border-radius:16px;min-height:56px;padding:0 26px;border:0;cursor:pointer}
+.clothing-write{display:block;margin:14px auto 0;background:none;border:0;color:#fff;text-decoration:underline;font-size:1rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.clothing-pop{animation:none}.clothing-showcase{transition:none}}

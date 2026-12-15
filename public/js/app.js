@@ -20,6 +20,9 @@ let inertElements = [];
 let request = null;
 let saved = null;
 let submitting = false;
+let clothingStore = null;
+let clothingIndex = 0;
+let clothingSize = '';
 let toastTimer;
 const CUSTOMER_KEY = 'bebo-market-customer';
 function rememberCustomer() {
@@ -134,6 +137,51 @@ function saveProduct(event) {
   closeDialog({restore: false}); renderCart(); openDialog('cartSidebar', {cartOpener: true});
   toast(editing >= 0 ? 'حُفظت تفاصيل المنتج.' : 'أُضيف المنتج إلى طلبك.');
 }
+function clothingProducts(store) { return (store?.products || []).filter(p => p.available && p.enabled); }
+function openClothing(store) {
+  clothingStore = store; clothingIndex = 0; clothingSize = '';
+  renderClothing(); openDialog('clothingModal');
+}
+function renderClothing() {
+  const products = clothingProducts(clothingStore);
+  const product = products[clothingIndex]; if (!product) return;
+  const stage = $('clothingStage');
+  stage.style.background = product.color
+    ? `linear-gradient(160deg, ${product.color}, ${product.color}cc 55%, #111827)`
+    : 'linear-gradient(160deg, #0a2a5e, #123a7a 55%, #111827)';
+  text('clothingStoreName', clothingStore.name);
+  text('clothingBgName', product.name);
+  $('clothingVisual').innerHTML = product.image
+    ? `<img src="${html(product.image)}" alt="${html(product.name)}">`
+    : `<span class="clothing-emoji" aria-hidden="true">${html(product.emoji || '👕')}</span>`;
+  $('clothingVisual').classList.remove('clothing-pop'); void $('clothingVisual').offsetWidth;
+  $('clothingVisual').classList.add('clothing-pop');
+  text('clothingProductName', product.colorName ? `${product.name} — ${product.colorName}` : product.name);
+  text('clothingPrice', product.price > 0
+    ? `${product.price.toLocaleString('ar-SD')} ${catalog.settings.currency}`
+    : 'السعر يُؤكَّد معك قبل الشراء');
+  const sizes = (product.sizes || '').split(/[,،\s]+/).filter(Boolean);
+  if (!sizes.includes(clothingSize)) clothingSize = sizes[0] || '';
+  $('clothingSizes').innerHTML = sizes.map(size =>
+    `<button type="button" data-action="clothing-size" data-size="${html(size)}" class="${size === clothingSize ? 'active' : ''}" aria-pressed="${size === clothingSize}">${html(size)}</button>`).join('');
+  $('clothingDots').innerHTML = products.map((item, index) =>
+    `<button type="button" data-action="clothing-dot" data-index="${index}" class="${index === clothingIndex ? 'active' : ''}" style="background:${html(item.color || '#0a2a5e')}" aria-label="${html(item.name)}${item.colorName ? ' ' + html(item.colorName) : ''}" aria-pressed="${index === clothingIndex}"></button>`).join('');
+}
+function moveClothing(step) {
+  const count = clothingProducts(clothingStore).length; if (!count) return;
+  clothingIndex = (clothingIndex + step + count) % count; clothingSize = ''; renderClothing();
+}
+function orderClothing() {
+  const product = clothingProducts(clothingStore)[clothingIndex]; if (!product) return;
+  if (items.length >= MAX_ITEMS) { toast('الطلب الواحد يتسع إلى خمسة منتجات. عدّل أحد المنتجات أو احذفه لإضافة غيره.'); return; }
+  const parts = [product.name];
+  if (product.colorName) parts.push(`اللون: ${product.colorName}`);
+  if (clothingSize) parts.push(`المقاس: ${clothingSize}`);
+  if (product.price > 0) parts.push(`السعر المعروض: ${product.price.toLocaleString('ar-SD')} ${catalog.settings.currency}`);
+  items.push({description: parts.join(' — '), quantity: '1', storeName: clothingStore.name, dataUrl: ''});
+  closeDialog({restore: false}); renderCart(); openDialog('cartSidebar', {cartOpener: true});
+  toast('أُضيفت القطعة إلى طلبك.');
+}
 function renderStores() {
   const query = ($('searchInput').value || '').trim().toLocaleLowerCase('ar');
   const stores = catalog.stores.filter(store => store.enabled && (filter === 'all' || store.category === filter)
@@ -246,7 +294,14 @@ async function submitOrder() {
 function init() {
   initNavigation();
   restoreCustomer();
-  for (const id of ['storeModal','cartSidebar','confirmModal']) $(id).inert = true;
+  for (const id of ['storeModal','cartSidebar','confirmModal','clothingModal']) $(id).inert = true;
+  let touchX = null;
+  $('clothingStage').addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, {passive: true});
+  $('clothingStage').addEventListener('touchend', event => {
+    if (touchX === null) return;
+    const dx = event.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) > 45) moveClothing(dx < 0 ? 1 : -1);
+  }, {passive: true});
   $('productRequestForm').addEventListener('submit',saveProduct);
   $('productPhoto').addEventListener('change',() => void choosePhoto());
   $('searchInput').addEventListener('input',renderStores);
@@ -254,7 +309,7 @@ function init() {
   document.addEventListener('click',event => {
     if (!(event.target instanceof Element)) return;
     if (event.target === $('storeModal')) return closeEditor();
-    if (event.target === $('confirmModal')) return closeDialog();
+    if (event.target === $('confirmModal') || event.target === $('clothingModal')) return closeDialog();
     if (event.target.closest('#navLinks a')) menu(false);
     const category = event.target.closest('[data-filter],[data-category]');
     if (category) return setFilter(category.dataset.filter || category.dataset.category, Boolean(category.dataset.category),event.detail===0);
@@ -263,7 +318,14 @@ function init() {
     if (action==='toggle-menu') menu(!$('navLinks').classList.contains('active'));
     if (action==='toggle-cart') dialog?.id==='cartSidebar' ? closeDialog() : openDialog('cartSidebar',{cartOpener:true});
     if (action==='start-request') openEditor();
-    if (action==='open-store') { const store=catalog.stores.find(item=>String(item.id)===control.dataset.storeId); if (store) openEditor(store.name); }
+    if (action==='open-store') { const store=catalog.stores.find(item=>String(item.id)===control.dataset.storeId); if (store) { if (store.category === 'clothing' && clothingProducts(store).length) openClothing(store); else openEditor(store.name); } }
+    if (action==='close-clothing') closeDialog();
+    if (action==='clothing-prev') moveClothing(-1);
+    if (action==='clothing-next') moveClothing(1);
+    if (action==='clothing-dot') { clothingIndex = Number(control.dataset.index) || 0; clothingSize = ''; renderClothing(); }
+    if (action==='clothing-size') { clothingSize = control.dataset.size || ''; renderClothing(); }
+    if (action==='clothing-order') orderClothing();
+    if (action==='clothing-write' && clothingStore) { const name = clothingStore.name; closeDialog({restore: false}); openEditor(name); }
     if (action==='close-modal') closeEditor();
     if (action==='remove-photo' && !locked()) { photoGeneration+=1; preparingPhoto=false; editorPhoto=''; $('productPhoto').value=''; $('saveProductButton').disabled=false; text('photoStatus',''); text('productError',''); showPhoto(); }
     if (action==='edit-request-item') openEditor('',Number(control.dataset.index));
@@ -275,6 +337,8 @@ function init() {
   });
   document.addEventListener('keydown',event => {
     if (event.key==='Escape') { if (dialog?.id==='storeModal') closeEditor(); else closeDialog(); menu(false); return; }
+    if (dialog?.id==='clothingModal' && event.key==='ArrowLeft') { moveClothing(1); return; }
+    if (dialog?.id==='clothingModal' && event.key==='ArrowRight') { moveClothing(-1); return; }
     if (event.key!=='Tab' || !dialog) return;
     const nodes=focusable(dialog), first=nodes[0],last=nodes.at(-1);
     if (!nodes.length) { event.preventDefault();dialog.focus(); }

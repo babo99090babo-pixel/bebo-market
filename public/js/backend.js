@@ -134,7 +134,11 @@ function normalizeCatalog(value) {
         emoji: text(item.emoji || '🛍️', 'رمز المنتج', 1, 40),
         price: money(item.price, 'السعر'),
         available: item.available !== false,
-        enabled: item.enabled !== false
+        enabled: item.enabled !== false,
+        image: /^images\/[\w.-]+$/.test(String(item.image || '')) ? String(item.image) : '',
+        color: /^#[0-9a-f]{6}$/i.test(String(item.color || '')) ? String(item.color) : '',
+        colorName: text(item.colorName || '', 'اسم اللون', 0, 40),
+        sizes: text(item.sizes || '', 'المقاسات', 0, 80)
       };
       if (productIds.has(String(product.id))) throw fail('يوجد منتج مكرر داخل المتجر.', 'BEBO_BAD_CATALOG');
       productIds.add(String(product.id));
