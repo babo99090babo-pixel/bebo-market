@@ -164,8 +164,6 @@ function renderClothing() {
   if (!sizes.includes(clothingSize)) clothingSize = sizes[0] || '';
   $('clothingSizes').innerHTML = sizes.map(size =>
     `<button type="button" data-action="clothing-size" data-size="${html(size)}" class="${size === clothingSize ? 'active' : ''}" aria-pressed="${size === clothingSize}">${html(size)}</button>`).join('');
-  $('clothingDots').innerHTML = products.map((item, index) =>
-    `<button type="button" data-action="clothing-dot" data-index="${index}" class="${index === clothingIndex ? 'active' : ''}" style="background:${html(item.color || '#0a2a5e')}" aria-label="${html(item.name)}${item.colorName ? ' ' + html(item.colorName) : ''}" aria-pressed="${index === clothingIndex}"></button>`).join('');
 }
 function moveClothing(step) {
   const count = clothingProducts(clothingStore).length; if (!count) return;
@@ -295,13 +293,27 @@ function init() {
   initNavigation();
   restoreCustomer();
   for (const id of ['storeModal','cartSidebar','confirmModal','clothingModal']) $(id).inert = true;
-  let touchX = null;
-  $('clothingStage').addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, {passive: true});
-  $('clothingStage').addEventListener('touchend', event => {
-    if (touchX === null) return;
-    const dx = event.changedTouches[0].clientX - touchX; touchX = null;
-    if (Math.abs(dx) > 45) moveClothing(dx < 0 ? 1 : -1);
-  }, {passive: true});
+  let dragX = null;
+  const stageEl = $('clothingStage'), visualEl = $('clothingVisual');
+  stageEl.addEventListener('pointerdown', event => {
+    if (event.target.closest('button')) return;
+    dragX = event.clientX; visualEl.classList.add('clothing-dragging');
+    stageEl.setPointerCapture(event.pointerId);
+  });
+  stageEl.addEventListener('pointermove', event => {
+    if (dragX === null) return;
+    const dx = event.clientX - dragX;
+    visualEl.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
+  });
+  const endDrag = event => {
+    if (dragX === null) return;
+    const dx = event.clientX - dragX; dragX = null;
+    visualEl.classList.remove('clothing-dragging');
+    visualEl.style.transform = '';
+    if (Math.abs(dx) > stageEl.clientWidth * 0.28) moveClothing(dx < 0 ? 1 : -1);
+  };
+  stageEl.addEventListener('pointerup', endDrag);
+  stageEl.addEventListener('pointercancel', endDrag);
   $('productRequestForm').addEventListener('submit',saveProduct);
   $('productPhoto').addEventListener('change',() => void choosePhoto());
   $('searchInput').addEventListener('input',renderStores);
@@ -322,7 +334,6 @@ function init() {
     if (action==='close-clothing') closeDialog();
     if (action==='clothing-prev') moveClothing(-1);
     if (action==='clothing-next') moveClothing(1);
-    if (action==='clothing-dot') { clothingIndex = Number(control.dataset.index) || 0; clothingSize = ''; renderClothing(); }
     if (action==='clothing-size') { clothingSize = control.dataset.size || ''; renderClothing(); }
     if (action==='clothing-order') orderClothing();
     if (action==='clothing-write' && clothingStore) { const name = clothingStore.name; closeDialog({restore: false}); openEditor(name); }
