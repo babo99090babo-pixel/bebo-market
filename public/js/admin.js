@@ -436,11 +436,23 @@ async function saveStore(event) {
   });
 }
 
+
+function askConfirm(message) {
+  return new Promise(resolve => {
+    const dialog = document.createElement('dialog');
+    dialog.innerHTML = `<form method="dialog" style="max-width:420px;padding:8px"><p style="font-size:1.05rem;line-height:1.8"></p><div style="display:flex;gap:10px;justify-content:flex-start;margin-top:16px"><button value="yes" class="btn btn-primary" style="min-height:48px;padding:0 22px">نعم، احذف</button><button value="no" class="btn" style="min-height:48px;padding:0 22px">إلغاء</button></div></form>`;
+    dialog.querySelector('p').textContent = message;
+    dialog.addEventListener('close', () => { const ok = dialog.returnValue === 'yes'; dialog.remove(); resolve(ok); });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
 async function deleteStore(button) {
   await run(button, async () => {
     editable();
     const store = state.catalog.stores.find(item => String(item.id) === button.dataset.deleteStore);
-    if (!store || !window.confirm(`حذف «${store.name}» وجميع منتجاته من الكتالوج؟ ستبقى الطلبات السابقة محفوظة.`)) return;
+    if (!store || !(await askConfirm(`حذف «${store.name}» وجميع منتجاته من الكتالوج؟ ستبقى الطلبات السابقة محفوظة.`))) return;
     const next = clone(state.catalog);
     next.stores = next.stores.filter(item => String(item.id) !== String(store.id));
     await commitCatalog(next, 'حُذف المتجر من الكتالوج.');
