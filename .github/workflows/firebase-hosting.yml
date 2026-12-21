@@ -1,0 +1,34 @@
+name: نشر ببو ماركت على Firebase
+
+# ينشر الموقع الحي تلقائياً كل ما يتغير مجلد public في main،
+# ويمكن تشغيله يدوياً من تبويب Actions في أي وقت.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/**"
+      - "firebase.json"
+      - ".github/workflows/firebase-hosting.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: جلب الكود
+        uses: actions/checkout@v4
+
+      - name: النشر على Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BABO_MARKET }}
+          projectId: babo-market
+          channelId: live
