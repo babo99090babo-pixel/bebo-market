@@ -1,34 +1,77 @@
-/* Only public same-origin assets are cached. Firebase data and admin screens are never cached here. */
-const CACHE = 'bebo-market-public-v23-maradona-only-20261219';
-const BASE = new URL('.', self.location.href);
-const ASSETS = ['./', './index.html', './css/style.css', './css/fonts.css', './css/tabs.css', './css/branding.css', './css/requests.css', './css/partners.css', './images/babo-market-logo.webp', './images/maradona-sport-kits.jpg', './images/maradona-real-madrid-blue.webp', './images/maradona-santos-white.webp', './images/maradona-patterned-white.webp', './images/maradona-nigeria.webp', './images/maradona-real-madrid-classic.webp', './images/maradona-brazil-yellow.webp', './images/maradona-argentina-pullover.webp', './images/maradona-germany-pullover.webp', './images/maradona-adidas-track.webp', './images/maradona-nike-track.webp', './images/maradona-half-socks.webp', './images/maradona-sports-slide.webp', './images/maradona-chelsea-bag.webp', './images/favicon.png', './images/apple-touch-icon.png', './images/icon-192.png', './images/icon-512.png', './images/icon-maskable-512.png', './js/app.js', './js/product-photos.js', './js/navigation.js', './js/backend.js', './js/firebase-init.js', './js/firebase-config.js', './js/market-core.js', './js/pwa.js', './manifest.json', './fonts/cairo-variable.woff2', './data/default-catalog.json'];
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path => new URL(path, BASE).href))));
-  self.skipWaiting();
+/* عامل خدمة ببو ماركت — بسيط وآمن.
+   الهدف: التثبيت كتطبيق + صفحة تفتح لو النت قطع.
+   الشبكة أولاً دائماً للصفحات والسكربتات، عشان الزبون ما يتحبس
+   في نسخة قديمة بعد أي نشر جديد. الكاش احتياطي بس. */
+var VERSION = "babo-market-v2";
+var CORE = ["/", "/index.html", "/app.js", "/pwa.js", "/logo-navy-orange.png", "/manifest.webmanifest",
+            "/icons/icon-192.png", "/icons/icon-512.png"];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(
+    caches.open(VERSION)
+      .then(function (c) { return Promise.allSettled(CORE.map(function (u) { return c.add(u); })); })
+      .then(function () { return self.skipWaiting(); })
+  );
 });
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('bebo-market-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== VERSION; })
+                             .map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
 });
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== BASE.origin || !url.pathname.startsWith(BASE.pathname) || url.pathname.startsWith(new URL('admin/', BASE).pathname)) return;
-  event.respondWith((async () => {
-    try {
-      const response = await fetch(request);
-      if (response.ok && response.type === 'basic') {
-        const cache = await caches.open(CACHE);
-        await cache.put(request, response.clone());
-      }
-      return response;
-    } catch (error) {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-      if (request.mode === 'navigate') {
-        const fallback = await caches.match(new URL('index.html', BASE).href);
-        if (fallback) return fallback;
-      }
-      return Response.error();
-    }
-  })());
+
+self.addEventListener("message", function (e) {
+  if (e.data === "skip-waiting") self.skipWaiting();
+});
+
+function put(req, res) {
+  if (res && res.ok) {
+    var copy = res.clone();
+    caches.open(VERSION).then(function (c) { c.put(req, copy); });
+  }
+  return res;
+}
+
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+  /* ما نلمس Firestore أو أي مصدر خارجي إطلاقاً */
+  if (url.origin !== self.location.origin) return;
+
+  /* التنقل بين الصفحات: الشبكة أولاً، والكاش لو النت قاطع بس.
+     الاحتياطي للرئيسية وحدها، عشان صفحات الإدارة ما تتأثر. */
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        return (url.pathname === "/" || url.pathname === "/index.html") ? put(req, res) : res;
+      }).catch(function () {
+        if (url.pathname === "/" || url.pathname === "/index.html") {
+          return caches.match("/index.html").then(function (r) { return r || caches.match("/"); });
+        }
+        return caches.match(req);
+      })
+    );
+    return;
+  }
+
+  /* الصور والأيقونات: الكاش أولاً مع تحديث في الخلفية */
+  if (req.destination === "image") {
+    e.respondWith(
+      caches.match(req).then(function (hit) {
+        var net = fetch(req).then(function (res) { return put(req, res); }).catch(function () { return hit; });
+        return hit || net;
+      })
+    );
+    return;
+  }
+
+  /* السكربتات والمانيفست وباقي الملفات: الشبكة أولاً دائماً */
+  e.respondWith(
+    fetch(req).then(function (res) { return put(req, res); })
+      .catch(function () { return caches.match(req); })
+  );
 });
