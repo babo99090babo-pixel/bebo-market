@@ -2,7 +2,7 @@
    الهدف: التثبيت كتطبيق + صفحة تفتح لو النت قطع.
    الشبكة أولاً دائماً للصفحات والسكربتات، عشان الزبون ما يتحبس
    في نسخة قديمة بعد أي نشر جديد. الكاش احتياطي بس. */
-var VERSION = "babo-market-v2";
+var VERSION = "babo-market-v3";
 var CORE = ["/", "/index.html", "/app.js", "/pwa.js", "/logo-navy-orange.png", "/manifest.webmanifest",
             "/icons/icon-192.png", "/icons/icon-512.png"];
 
