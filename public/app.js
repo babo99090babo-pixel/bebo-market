@@ -22,21 +22,21 @@ var PRODUCTS = [
   {id:"retinol",  name:"كريم عين ريتينول",                   cat:"عناية شخصية", unit:"عبوة 20 غرام",             price:null, img:"",           badge:"",           hot:true},
 
   /* منتجات ملبوسات متحركة بصور مصممة بالذكاء الاصطناعي، أسعارها حددها ببو في 2026-12-23 */
-  {id:"anim-hoodie", name:"هودي — ألوان متعددة", cat:"ملبوسات", unit:"برتقالي / زيتوني / وردي", price:160000, img:"img/anim-hoodie-ai-orange.jpg", badge:"متحرك", hot:false, anim:"worn", variants:[
+  {id:"anim-hoodie", name:"هودي — ألوان متعددة", cat:"ملبوسات", unit:"برتقالي / زيتوني / وردي", price:160000, img:"img/anim-hoodie-ai-orange.jpg", badge:"", hot:false, anim:"worn", variants:[
     {name:"هودي برتقالي", img:"img/anim-hoodie-ai-orange.jpg"},
     {name:"هودي زيتوني", img:"img/anim-hoodie-ai-olive.jpg"},
     {name:"هودي وردي", img:"img/anim-hoodie-ai-pink.jpg"}]},
-  {id:"anim-shoes", name:"أحذية رياضية — ألوان متعددة", cat:"ملبوسات", unit:"أزرق / أحمر / وردي / أخضر", price:135000, img:"img/anim-shoe-ai-blue.jpg", badge:"متحرك", hot:false, anim:"worn", variants:[
+  {id:"anim-shoes", name:"أحذية رياضية — ألوان متعددة", cat:"ملبوسات", unit:"أزرق / أحمر / وردي / أخضر", price:135000, img:"img/anim-shoe-ai-blue.jpg", badge:"", hot:false, anim:"worn", variants:[
     {name:"حذاء أزرق", img:"img/anim-shoe-ai-blue.jpg"},
     {name:"حذاء أحمر", img:"img/anim-shoe-ai-red.jpg"},
     {name:"حذاء وردي", img:"img/anim-shoe-ai-pink.jpg"},
     {name:"حذاء أخضر", img:"img/anim-shoe-ai-green.jpg"}]},
-  {id:"anim-jackets", name:"جاكيتات Vestra — ببو لابسها", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:150000, img:"img/anim-babo-harbor.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
+  {id:"anim-jackets", name:"جاكيتات Vestra — ببو لابسها", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:150000, img:"img/anim-babo-harbor.jpg", badge:"", hot:false, anim:"jackets", variants:[
     {name:"Ridge Fleece", img:"img/anim-babo-ridge.jpg"},
     {name:"Drift Shell", img:"img/anim-babo-drift.jpg"},
     {name:"Harbor Parka", img:"img/anim-babo-harbor.jpg"},
     {name:"Alpine Puffer", img:"img/anim-babo-alpine.jpg"}]},
-  {id:"anim-shirts", name:"قمصان كرة القدم — ببو لابسها", cat:"ملبوسات", unit:"نيجيريا / ريال مدريد الأزرق / سانتوس / البرازيل — مارادونا للملبوسات", price:55000, img:"img/anim-babo-shirt-nigeria.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
+  {id:"anim-shirts", name:"قمصان كرة القدم — ببو لابسها", cat:"ملبوسات", unit:"نيجيريا / ريال مدريد الأزرق / سانتوس / البرازيل — مارادونا للملبوسات", price:55000, img:"img/anim-babo-shirt-nigeria.jpg", badge:"", hot:false, anim:"jackets", variants:[
     {name:"قميص نيجيريا", img:"img/anim-babo-shirt-nigeria.jpg"},
     {name:"قميص ريال مدريد الأزرق", img:"img/anim-babo-shirt-realmadrid.jpg"},
     {name:"قميص سانتوس", img:"img/anim-babo-shirt-santos.jpg"},
@@ -85,7 +85,7 @@ var animState = {};
 function animIdx(p){ return animState[p.id] || 0; }
 function animStageHTML(p, big){
   var i = animIdx(p), v = p.variants[i];
-  var pill = big ? "" : '<span class="animopenpill">▶ اضغط للعرض المتحرك</span>';
+  var pill = '';
   if (p.anim === "hoodie"){
     return '<div class="animstage" data-open-anim="' + p.id + '" role="button" tabindex="0" aria-label="افتح العرض المتحرك: ' + esc(p.name) + '"><div class="hoodiepanels">'
       + p.variants.map(function(x,j){
@@ -116,7 +116,7 @@ function animCardHTML(p){
     + '<div class="animdots">' + p.variants.map(function(x,j){
         return '<button type="button" class="' + (j===i?"active":"") + '" data-anim="' + p.id + '" data-anim-i="' + j + '" aria-label="اختر ' + esc(x.name) + '"><img src="' + x.img + '" alt="" loading="lazy"></button>';
       }).join("") + '</div>'
-    + '<button class="animopenbtn" type="button" data-open-anim="' + p.id + '">▶ اضغط للعرض المتحرك</button>'
+    
     + '<span class="cat">' + esc(p.cat) + '</span><h3>' + esc(p.name) + '</h3>'
     + '<span class="unit">' + esc(p.variants[i].name) + ' — ' + esc(p.unit) + '</span>'
     + '<div class="pricerow"><span class="price">' + money(p.price) + '</span>'
