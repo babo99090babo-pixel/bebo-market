@@ -31,7 +31,7 @@ var PRODUCTS = [
     {name:"Ruby Pulse", img:"img/anim-shoe-ruby.jpg", bg:"linear-gradient(150deg,#8E2A6B,#5B1B4D 55%,#011A50)"},
     {name:"Bloom Rise", img:"img/anim-shoe-bloom.jpg", bg:"linear-gradient(150deg,#D96BA8,#9C3D78 55%,#011A50)"},
     {name:"Moss Trail", img:"img/anim-shoe-moss.jpg", bg:"linear-gradient(150deg,#8A7A52,#4C4A33 55%,#011A50)"}]},
-  {id:"anim-jackets", name:"جاكيتات Vestra — ببو لابسها", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:null, img:"img/anim-babo-harbor.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
+  {id:"anim-jackets", name:"جاكيتات Vestra — ببو لابسها", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:150000, img:"img/anim-babo-harbor.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
     {name:"Ridge Fleece", img:"img/anim-babo-ridge.jpg"},
     {name:"Drift Shell", img:"img/anim-babo-drift.jpg"},
     {name:"Harbor Parka", img:"img/anim-babo-harbor.jpg"},
