@@ -31,11 +31,11 @@ var PRODUCTS = [
     {name:"Ruby Pulse", img:"img/anim-shoe-ruby.jpg", bg:"linear-gradient(150deg,#8E2A6B,#5B1B4D 55%,#011A50)"},
     {name:"Bloom Rise", img:"img/anim-shoe-bloom.jpg", bg:"linear-gradient(150deg,#D96BA8,#9C3D78 55%,#011A50)"},
     {name:"Moss Trail", img:"img/anim-shoe-moss.jpg", bg:"linear-gradient(150deg,#8A7A52,#4C4A33 55%,#011A50)"}]},
-  {id:"anim-jackets", name:"جاكيتات Vestra — على ببو", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:null, img:"img/anim-jacket-harbor.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
-    {name:"Ridge Fleece", img:"img/anim-jacket-ridge.jpg"},
-    {name:"Drift Shell", img:"img/anim-jacket-drift.jpg"},
-    {name:"Harbor Parka", img:"img/anim-jacket-harbor.jpg"},
-    {name:"Alpine Puffer", img:"img/anim-jacket-alpine.jpg"}]},
+  {id:"anim-jackets", name:"جاكيتات Vestra — ببو لابسها", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:null, img:"img/anim-babo-harbor.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
+    {name:"Ridge Fleece", img:"img/anim-babo-ridge.jpg"},
+    {name:"Drift Shell", img:"img/anim-babo-drift.jpg"},
+    {name:"Harbor Parka", img:"img/anim-babo-harbor.jpg"},
+    {name:"Alpine Puffer", img:"img/anim-babo-alpine.jpg"}]},
   /* منتجات مارادونا للملبوسات بأسعارها من كتالوج ببو ماركت (Firestore: catalog/current، والاحتياطي public/data/default-catalog.json) */
   {id:"maradona-1", name:"قميص ريال مدريد", cat:"ملبوسات", unit:"أزرق — مارادونا للملبوسات", price:45000, img:"", badge:"", hot:false, store:true},
   {id:"maradona-2", name:"قميص سانتوس", cat:"ملبوسات", unit:"أبيض — مارادونا للملبوسات", price:45000, img:"", badge:"", hot:false, store:true},
@@ -78,24 +78,28 @@ function toast(msg){
 /* ===== بطاقات الملبوسات المتحركة ===== */
 var animState = {};
 function animIdx(p){ return animState[p.id] || 0; }
-function animStageHTML(p){
+function animStageHTML(p, big){
   var i = animIdx(p), v = p.variants[i];
+  var pill = big ? "" : '<span class="animopenpill">▶ اضغط للعرض المتحرك</span>';
   if (p.anim === "hoodie"){
-    return '<div class="animstage"><div class="hoodiepanels">'
+    return '<div class="animstage" data-open-anim="' + p.id + '" role="button" tabindex="0" aria-label="افتح العرض المتحرك: ' + esc(p.name) + '"><div class="hoodiepanels">'
       + p.variants.map(function(x,j){
           return '<button type="button" class="' + (j===i?"active":"") + '" data-anim="' + p.id + '" data-anim-i="' + j + '" aria-label="' + esc(x.name) + '"><img src="' + x.img + '" alt="' + esc(x.name) + '" loading="lazy"></button>';
         }).join("")
-      + '</div><span class="varname">' + esc(v.name) + '</span></div>';
+      + '</div>' + pill + '<span class="varname">' + esc(v.name) + '</span></div>';
   }
   if (p.anim === "shoes"){
-    return '<div class="animstage shoestage" style="background:' + v.bg + '">'
-      + '<span class="bigword">' + esc(v.name) + '</span>'
+    return '<div class="animstage shoestage" data-open-anim="' + p.id + '" role="button" tabindex="0" aria-label="افتح العرض المتحرك: ' + esc(p.name) + '" style="background:' + v.bg + '">'
+      + '<span class="bigword">' + esc(v.name) + '</span>' + pill
       + '<img class="shoeimg" src="' + v.img + '" alt="حذاء ' + esc(v.name) + '" loading="lazy"></div>';
   }
-  return '<div class="animstage jacketstage">'
-    + '<div class="modelwrap"><img class="modelimg" src="img/anim-babo-model.jpg" alt="ببو عارض الملبوسات" loading="lazy">'
-    + '<img class="tryon" src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy"></div>'
-    + '<div class="sidepiece"><img src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy"><b>' + esc(v.name) + '</b><span>القطعة بتتبدل على ببو</span></div></div>';
+  /* ببو نفسه لابس كل جاكيت: الصور الأربع مكدّسة وتتبدل بتلاشٍ ناعم،
+     بلا صورة ثابتة في الخلفية وبلا قطعة منفصلة جنبه */
+  return '<div class="animstage jacketstage" data-open-anim="' + p.id + '" role="button" tabindex="0" aria-label="افتح العرض المتحرك: ' + esc(p.name) + ' — ببو لابس ' + esc(v.name) + '">'
+    + p.variants.map(function(x,j){
+        return '<img class="wornimg' + (j===i ? " active" : "") + '" src="' + x.img + '" alt="ببو لابس جاكيت ' + esc(x.name) + '" loading="' + (j===i ? "eager" : "lazy") + '" decoding="async">';
+      }).join("")
+    + pill + '<span class="varname">' + esc(v.name) + '</span></div>';
 }
 function animCardHTML(p){
   var inCart = cart[p.id] || 0, i = animIdx(p);
@@ -107,6 +111,7 @@ function animCardHTML(p){
     + '<div class="animdots">' + p.variants.map(function(x,j){
         return '<button type="button" class="' + (j===i?"active":"") + '" data-anim="' + p.id + '" data-anim-i="' + j + '" aria-label="اختر ' + esc(x.name) + '"><img src="' + x.img + '" alt="" loading="lazy"></button>';
       }).join("") + '</div>'
+    + '<button class="animopenbtn" type="button" data-open-anim="' + p.id + '">▶ اضغط للعرض المتحرك</button>'
     + '<span class="cat">' + esc(p.cat) + '</span><h3>' + esc(p.name) + '</h3>'
     + '<span class="unit">' + esc(p.variants[i].name) + ' — ' + esc(p.unit) + '</span>'
     + '<div class="pricerow"><span class="price">' + money(p.price) + '</span>'
@@ -121,6 +126,64 @@ function renderAnimShow(){
   box.hidden = !show;
   if (show) grid.innerHTML = PRODUCTS.filter(function(p){ return p.anim; }).map(animCardHTML).join("");
 }
+/* ===== العرض المتحرك كامل الشاشة: الضغط على البطاقة يفتحه والحركة تشتغل زي الفيديو ===== */
+var animModalId = null;
+var animModalTimer = null;
+function renderAnimModal(){
+  var p = byId(animModalId);
+  if (!p) return;
+  var i = animIdx(p), inCart = cart[p.id] || 0;
+  $("animModalBox").innerHTML =
+      '<div class="animmodal-head"><div><h3>' + esc(p.name) + '</h3>'
+    + '<span class="unit">' + esc(p.variants[i].name) + ' — ' + esc(p.unit) + '</span></div>'
+    + '<button class="animmodal-close" type="button" data-close-anim aria-label="إغلاق العرض المتحرك">✕</button></div>'
+    + animStageHTML(p, true)
+    + '<div class="animmodal-nav">'
+    + '<button class="animmodal-arrow" type="button" data-anim-step="-1" aria-label="الصنف السابق">›</button>'
+    + '<div class="animdots">' + p.variants.map(function(x,j){
+        return '<button type="button" class="' + (j===i?"active":"") + '" data-anim-dot="' + j + '" aria-label="اختر ' + esc(x.name) + '"><img src="' + x.img + '" alt="" loading="lazy"></button>';
+      }).join("") + '</div>'
+    + '<button class="animmodal-arrow" type="button" data-anim-step="1" aria-label="الصنف التالي">‹</button></div>'
+    + '<div class="animmodal-foot"><span class="price">' + money(p.price) + '</span>'
+    + '<button class="addbtn' + (inCart ? " added" : "") + '" type="button" data-add="' + p.id + '">'
+    + (inCart ? "في السلة (" + inCart + ") — أضف واحداً آخر" : "أضف إلى السلة") + '</button></div>';
+}
+function startAnimModalTimer(){
+  clearInterval(animModalTimer);
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  animModalTimer = setInterval(function(){
+    if (!animModalId || document.hidden) return;
+    var p = byId(animModalId);
+    animState[p.id] = (animIdx(p) + 1) % p.variants.length;
+    renderAnimModal();
+  }, 2200);
+}
+function openAnimModal(id){
+  if (!byId(id)) return;
+  animModalId = id;
+  renderAnimModal();
+  $("animModal").hidden = false;
+  document.body.style.overflow = "hidden";
+  startAnimModalTimer();
+  var closeBtn = document.querySelector("#animModalBox .animmodal-close");
+  if (closeBtn) closeBtn.focus();
+}
+function closeAnimModal(){
+  if (!animModalId) return;
+  animModalId = null;
+  clearInterval(animModalTimer);
+  $("animModal").hidden = true;
+  document.body.style.overflow = "";
+  renderAnimShow();
+  if (activeCat === "ملبوسات" || query) renderCatalog();
+}
+function stepAnimModal(dir){
+  var p = byId(animModalId);
+  if (!p) return;
+  animState[p.id] = (animIdx(p) + dir + p.variants.length) % p.variants.length;
+  renderAnimModal();
+  startAnimModalTimer();
+}
 var animHover = {};
 document.addEventListener("pointerover", function(e){
   var c = e.target.closest && e.target.closest("[data-animcard]");
@@ -131,7 +194,7 @@ document.addEventListener("pointerout", function(e){
   if (c) delete animHover[c.getAttribute("data-animcard")];
 });
 setInterval(function(){
-  if (document.hidden) return;
+  if (document.hidden || animModalId) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var changed = false;
   PRODUCTS.forEach(function(p){
@@ -286,10 +349,27 @@ function goCat(cat){
 }
 
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-anim],[data-add],[data-fav],[data-inc],[data-dec],[data-remove],[data-gocat],[data-navcat],.chip");
+  /* داخل العرض الكامل: ألواح الهودي تختار الصنف ولا تعيد الفتح */
+  if (animModalId && e.target.closest("#animModalBox [data-anim]")){
+    var mp = byId(animModalId);
+    animState[mp.id] = parseInt(e.target.closest("[data-anim]").getAttribute("data-anim-i"),10) || 0;
+    renderAnimModal(); startAnimModalTimer();
+    return;
+  }
+  /* الضغط على مسرح البطاقة نفسها (بما فيه ألواح الهودي) يفتح العرض الكامل */
+  var stage = !animModalId && e.target.closest("[data-animcard] .animstage");
+  if (stage){ openAnimModal(stage.getAttribute("data-open-anim")); return; }
+  var t = e.target.closest("[data-close-anim],[data-anim-step],[data-anim-dot],[data-open-anim],[data-anim],[data-add],[data-fav],[data-inc],[data-dec],[data-remove],[data-gocat],[data-navcat],.chip");
   if (!t) return;
-  if (t.hasAttribute("data-anim")){ animState[t.getAttribute("data-anim")] = parseInt(t.getAttribute("data-anim-i"),10) || 0; renderAnimShow(); if (activeCat === "ملبوسات" || query) renderCatalog(); }
-  else if (t.hasAttribute("data-add")) addToCart(t.getAttribute("data-add"));
+  if (t.hasAttribute("data-close-anim")) closeAnimModal();
+  else if (t.hasAttribute("data-anim-step")) stepAnimModal(parseInt(t.getAttribute("data-anim-step"),10) || 1);
+  else if (t.hasAttribute("data-anim-dot")){
+    var dp = byId(animModalId);
+    if (dp){ animState[dp.id] = parseInt(t.getAttribute("data-anim-dot"),10) || 0; renderAnimModal(); startAnimModalTimer(); }
+  }
+  else if (t.hasAttribute("data-open-anim")) openAnimModal(t.getAttribute("data-open-anim"));
+  else if (t.hasAttribute("data-anim")){ animState[t.getAttribute("data-anim")] = parseInt(t.getAttribute("data-anim-i"),10) || 0; renderAnimShow(); if (activeCat === "ملبوسات" || query) renderCatalog(); }
+  else if (t.hasAttribute("data-add")){ addToCart(t.getAttribute("data-add")); if (animModalId) renderAnimModal(); }
   else if (t.hasAttribute("data-fav")){
     var id = t.getAttribute("data-fav");
     if (favs[id]) delete favs[id]; else { favs[id] = true; toast("اتضافت «" + byId(id).name + "» للمفضلة"); }
@@ -311,7 +391,14 @@ $("cartBtn").addEventListener("click", openDrawer);
 $("mobileCartBtn").addEventListener("click", openDrawer);
 $("closeDrawer").addEventListener("click", closeDrawer);
 $("overlay").addEventListener("click", closeDrawer);
-document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closeDrawer(); $("catMenu").classList.remove("open"); } });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape"){ closeAnimModal(); closeDrawer(); $("catMenu").classList.remove("open"); }
+  if (animModalId && e.key === "ArrowLeft") stepAnimModal(1);
+  if (animModalId && e.key === "ArrowRight") stepAnimModal(-1);
+  if (!animModalId && (e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("animstage")){
+    e.preventDefault(); openAnimModal(e.target.getAttribute("data-open-anim"));
+  }
+});
 $("favBtn").addEventListener("click", function(){
   var n = Object.keys(favs).length;
   toast(n ? "عندك " + n + " منتج في المفضلة" : "المفضلة فاضية — اضغط القلب على أي منتج");
