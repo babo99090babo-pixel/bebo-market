@@ -363,9 +363,9 @@ html:not(.js) #storeNav{display:none}
 .animshow .animhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .animshow .animhead h3{margin:0;font-size:1.15rem;font-weight:900;color:var(--navy)}
 .animshow .animhead .tag{background:var(--orange);color:#fff;font-size:.75rem;font-weight:800;padding:3px 12px;border-radius:99px}
-.anigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.anigrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .animcard{overflow:hidden}
-.animstage{position:relative;height:215px;border-radius:12px;overflow:hidden;background:var(--navy);isolation:isolate}
+.animstage{position:relative;height:330px;border-radius:12px;overflow:hidden;background:var(--navy);isolation:isolate}
 .animstage .bigword{position:absolute;inset:auto 0 8px 0;text-align:center;font-weight:900;font-size:1.7rem;letter-spacing:.02em;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(1,26,80,.45);z-index:3;pointer-events:none;transition:opacity .35s,transform .35s}
 .animstage .varname{position:absolute;bottom:10px;inset-inline-start:12px;z-index:4;background:rgba(1,26,80,.82);color:#EEEAEB;font-size:.8rem;font-weight:800;padding:3px 12px;border-radius:99px}
 .animdots{display:flex;gap:8px;justify-content:center;margin-top:10px}
@@ -386,11 +386,11 @@ html:not(.js) #storeNav{display:none}
 .shoestage .bigword{bottom:auto;top:8px;font-size:2rem;color:rgba(255,255,255,.95)}
 /* جاكيتات: ببو نفسه لابس كل جاكيت، والصور تتبدل بتلاشٍ ناعم */
 .jacketstage{background:var(--navy)}
-.jacketstage .wornimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 6%;opacity:0;transform:scale(1.045);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
+.jacketstage .wornimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;opacity:0;transform:scale(1.045);transition:opacity .65s ease,transform .65s ease;pointer-events:none}
 .jacketstage .wornimg.active{opacity:1;transform:scale(1);animation:wornin .65s ease}
 @keyframes wornin{from{opacity:.25;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
 .jacketstage::after{content:"";position:absolute;inset:auto 0 0 0;height:64px;background:linear-gradient(to top,rgba(1,26,80,.55),transparent);z-index:2;pointer-events:none}
-@media(max-width:900px){.anigrid{grid-template-columns:1fr}.animstage{height:225px}}
+@media(max-width:900px){.anigrid{grid-template-columns:1fr}.animstage{height:320px}}
 @media (prefers-reduced-motion:reduce){.shoestage .shoeimg,.jacketstage .wornimg.active{animation:none}.hoodiepanels button,.animstage .bigword,.jacketstage .wornimg{transition:none}}
 /* فتح العرض المتحرك كامل الشاشة */
 .animcard .animstage{cursor:pointer}
@@ -495,7 +495,7 @@ html:not(.js) #storeNav{display:none}
         <a href="#catalog" data-navcat="ملبوسات">ملبوسات</a>
         <a href="#orderSteps">كيف تطلب؟</a>
       </div>
-      <div class="catmenu" id="catMenu" role="menu"><button type="button" data-gocat="بقالة"><span>بقالة</span><span class="n">3 منتج</span></button><button type="button" data-gocat="عناية شخصية"><span>عناية شخصية</span><span class="n">5 منتج</span></button><button type="button" data-gocat="مشروبات"><span>مشروبات</span><span class="n">2 منتج</span></button><button type="button" data-gocat="ملبوسات"><span>ملبوسات</span><span class="n">13 منتج</span></button></div>
+      <div class="catmenu" id="catMenu" role="menu"><button type="button" data-gocat="بقالة"><span>بقالة</span><span class="n">3 منتج</span></button><button type="button" data-gocat="عناية شخصية"><span>عناية شخصية</span><span class="n">5 منتج</span></button><button type="button" data-gocat="مشروبات"><span>مشروبات</span><span class="n">2 منتج</span></button><button type="button" data-gocat="ملبوسات"><span>ملبوسات</span><span class="n">4 منتج</span></button></div>
     </div>
   </nav>
 </header>
@@ -633,7 +633,7 @@ html:not(.js) #storeNav{display:none}
   <section class="block" id="catalog">
     <div class="secbar navy">
       <h2>كل المنتجات</h2>
-      <span class="sub" id="catalogCount">26 منتج</span>
+      <span class="sub" id="catalogCount">14 منتج</span>
     </div>
     <div class="chips" id="chips"><button class="chip active" type="button" data-cat="الكل">الكل</button><button class="chip" type="button" data-cat="بقالة">بقالة</button><button class="chip" type="button" data-cat="عناية شخصية">عناية شخصية</button><button class="chip" type="button" data-cat="مشروبات">مشروبات</button><button class="chip" type="button" data-cat="ملبوسات">ملبوسات</button></div>
     

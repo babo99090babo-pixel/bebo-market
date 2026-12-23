@@ -21,21 +21,26 @@ var PRODUCTS = [
   {id:"karseell", name:"ماسك كارسيل كولاجين للشعر",          cat:"عناية شخصية", unit:"عبوة 500 مل",              price:null, img:"",          badge:"",           hot:true},
   {id:"retinol",  name:"كريم عين ريتينول",                   cat:"عناية شخصية", unit:"عبوة 20 غرام",             price:null, img:"",           badge:"",           hot:true},
 
-  /* منتجات ملبوسات متحركة أرسل ببو فيديوهاتها في 2026-12-23؛ الأسعار غير مؤكدة بعد */
-  {id:"anim-hoodie", name:"هودي Tangerine — ألوان متعددة", cat:"ملبوسات", unit:"Tangerine / Olive Grove / Berry Bloom", price:null, img:"img/anim-hoodie-tangerine.jpg", badge:"متحرك", hot:false, anim:"hoodie", variants:[
-    {name:"Tangerine Hoodie", img:"img/anim-hoodie-tangerine.jpg"},
-    {name:"Olive Grove Hoodie", img:"img/anim-hoodie-olive.jpg"},
-    {name:"Berry Bloom Hoodie", img:"img/anim-hoodie-berry.jpg"}]},
-  {id:"anim-shoes", name:"حذاء رياضي Aero Drift — ألوان متعددة", cat:"ملبوسات", unit:"Aero Drift / Ruby Pulse / Bloom Rise / Moss Trail", price:null, img:"img/anim-shoe-aero.jpg", badge:"متحرك", hot:false, anim:"shoes", variants:[
-    {name:"Aero Drift", img:"img/anim-shoe-aero.jpg", bg:"linear-gradient(150deg,#F35F19,#C94A0E 55%,#011A50)"},
-    {name:"Ruby Pulse", img:"img/anim-shoe-ruby.jpg", bg:"linear-gradient(150deg,#8E2A6B,#5B1B4D 55%,#011A50)"},
-    {name:"Bloom Rise", img:"img/anim-shoe-bloom.jpg", bg:"linear-gradient(150deg,#D96BA8,#9C3D78 55%,#011A50)"},
-    {name:"Moss Trail", img:"img/anim-shoe-moss.jpg", bg:"linear-gradient(150deg,#8A7A52,#4C4A33 55%,#011A50)"}]},
+  /* منتجات ملبوسات متحركة بصور مصممة بالذكاء الاصطناعي، أسعارها حددها ببو في 2026-12-23 */
+  {id:"anim-hoodie", name:"هودي — ألوان متعددة", cat:"ملبوسات", unit:"برتقالي / زيتوني / وردي", price:160000, img:"img/anim-hoodie-ai-orange.jpg", badge:"متحرك", hot:false, anim:"worn", variants:[
+    {name:"هودي برتقالي", img:"img/anim-hoodie-ai-orange.jpg"},
+    {name:"هودي زيتوني", img:"img/anim-hoodie-ai-olive.jpg"},
+    {name:"هودي وردي", img:"img/anim-hoodie-ai-pink.jpg"}]},
+  {id:"anim-shoes", name:"أحذية رياضية — ألوان متعددة", cat:"ملبوسات", unit:"أزرق / أحمر / وردي / أخضر", price:135000, img:"img/anim-shoe-ai-blue.jpg", badge:"متحرك", hot:false, anim:"worn", variants:[
+    {name:"حذاء أزرق", img:"img/anim-shoe-ai-blue.jpg"},
+    {name:"حذاء أحمر", img:"img/anim-shoe-ai-red.jpg"},
+    {name:"حذاء وردي", img:"img/anim-shoe-ai-pink.jpg"},
+    {name:"حذاء أخضر", img:"img/anim-shoe-ai-green.jpg"}]},
   {id:"anim-jackets", name:"جاكيتات Vestra — ببو لابسها", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:150000, img:"img/anim-babo-harbor.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
     {name:"Ridge Fleece", img:"img/anim-babo-ridge.jpg"},
     {name:"Drift Shell", img:"img/anim-babo-drift.jpg"},
     {name:"Harbor Parka", img:"img/anim-babo-harbor.jpg"},
     {name:"Alpine Puffer", img:"img/anim-babo-alpine.jpg"}]},
+  {id:"anim-shirts", name:"قمصان كرة القدم — ببو لابسها", cat:"ملبوسات", unit:"نيجيريا / ريال مدريد الأزرق / سانتوس / البرازيل — مارادونا للملبوسات", price:55000, img:"img/anim-babo-shirt-nigeria.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
+    {name:"قميص نيجيريا", img:"img/anim-babo-shirt-nigeria.jpg"},
+    {name:"قميص ريال مدريد الأزرق", img:"img/anim-babo-shirt-realmadrid.jpg"},
+    {name:"قميص سانتوس", img:"img/anim-babo-shirt-santos.jpg"},
+    {name:"قميص البرازيل", img:"img/anim-babo-shirt-brazil.jpg"}]},
   /* منتجات مارادونا للملبوسات بأسعارها من كتالوج ببو ماركت (Firestore: catalog/current، والاحتياطي public/data/default-catalog.json) */
   {id:"maradona-1", name:"قميص ريال مدريد", cat:"ملبوسات", unit:"أزرق — مارادونا للملبوسات", price:45000, img:"", badge:"", hot:false, store:true},
   {id:"maradona-2", name:"قميص سانتوس", cat:"ملبوسات", unit:"أبيض — مارادونا للملبوسات", price:45000, img:"", badge:"", hot:false, store:true},
@@ -93,11 +98,11 @@ function animStageHTML(p, big){
       + '<span class="bigword">' + esc(v.name) + '</span>' + pill
       + '<img class="shoeimg" src="' + v.img + '" alt="حذاء ' + esc(v.name) + '" loading="lazy"></div>';
   }
-  /* ببو نفسه لابس كل جاكيت: الصور الأربع مكدّسة وتتبدل بتلاشٍ ناعم،
-     بلا صورة ثابتة في الخلفية وبلا قطعة منفصلة جنبه */
-  return '<div class="animstage jacketstage" data-open-anim="' + p.id + '" role="button" tabindex="0" aria-label="افتح العرض المتحرك: ' + esc(p.name) + ' — ببو لابس ' + esc(v.name) + '">'
+  /* الصور مكدّسة وتتبدل بتلاشٍ ناعم زي بطاقة الجاكيتات بالضبط،
+     بلا صورة ثابتة في الخلفية وبلا قطعة منفصلة جنبها */
+  return '<div class="animstage jacketstage" data-open-anim="' + p.id + '" role="button" tabindex="0" aria-label="افتح العرض المتحرك: ' + esc(p.name) + ' — ' + esc(v.name) + '">'
     + p.variants.map(function(x,j){
-        return '<img class="wornimg' + (j===i ? " active" : "") + '" src="' + x.img + '" alt="ببو لابس جاكيت ' + esc(x.name) + '" loading="' + (j===i ? "eager" : "lazy") + '" decoding="async">';
+        return '<img class="wornimg' + (j===i ? " active" : "") + '" src="' + x.img + '" alt="' + esc(p.name) + ' — ' + esc(x.name) + '" loading="' + (j===i ? "eager" : "lazy") + '" decoding="async">';
       }).join("")
     + pill + '<span class="varname">' + esc(v.name) + '</span></div>';
 }
@@ -239,6 +244,8 @@ function renderHot(){
 }
 function filtered(){
   return PRODUCTS.filter(function(p){
+    /* منتجات المتاجر تظهر في قسم المتاجر بس، ما في قسم المنتجات */
+    if (p.store) return false;
     if (activeCat !== "الكل" && p.cat !== activeCat) return false;
     if (query && (p.name + " " + p.cat + " " + p.unit).indexOf(query) === -1) return false;
     return true;
@@ -264,7 +271,7 @@ function renderMenus(){
     return '<button class="chip" type="button" data-cat="' + c + '">' + c + '</button>';
   }).join("");
   $("catMenu").innerHTML = CATEGORIES.slice(1).map(function(c){
-    var n = PRODUCTS.filter(function(p){ return p.cat === c; }).length;
+    var n = PRODUCTS.filter(function(p){ return p.cat === c && !p.store; }).length;
     return '<button type="button" data-gocat="' + c + '"><span>' + c + '</span><span class="n">' + n + ' منتج</span></button>';
   }).join("");
   $("footCats").innerHTML = CATEGORIES.slice(1).map(function(c){
