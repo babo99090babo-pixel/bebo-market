@@ -20,6 +20,22 @@ var PRODUCTS = [
   {id:"johnson",  name:"غسول جسم جونسون فيتا ريتش",          cat:"عناية شخصية", unit:"عبوة 250 مل",              price:null, img:"",           badge:"",           hot:true},
   {id:"karseell", name:"ماسك كارسيل كولاجين للشعر",          cat:"عناية شخصية", unit:"عبوة 500 مل",              price:null, img:"",          badge:"",           hot:true},
   {id:"retinol",  name:"كريم عين ريتينول",                   cat:"عناية شخصية", unit:"عبوة 20 غرام",             price:null, img:"",           badge:"",           hot:true},
+
+  /* منتجات ملبوسات متحركة أرسل ببو فيديوهاتها في 2026-12-23؛ الأسعار غير مؤكدة بعد */
+  {id:"anim-hoodie", name:"هودي Tangerine — ألوان متعددة", cat:"ملبوسات", unit:"Tangerine / Olive Grove / Berry Bloom", price:null, img:"img/anim-hoodie-tangerine.jpg", badge:"متحرك", hot:false, anim:"hoodie", variants:[
+    {name:"Tangerine Hoodie", img:"img/anim-hoodie-tangerine.jpg"},
+    {name:"Olive Grove Hoodie", img:"img/anim-hoodie-olive.jpg"},
+    {name:"Berry Bloom Hoodie", img:"img/anim-hoodie-berry.jpg"}]},
+  {id:"anim-shoes", name:"حذاء رياضي Aero Drift — ألوان متعددة", cat:"ملبوسات", unit:"Aero Drift / Ruby Pulse / Bloom Rise / Moss Trail", price:null, img:"img/anim-shoe-aero.jpg", badge:"متحرك", hot:false, anim:"shoes", variants:[
+    {name:"Aero Drift", img:"img/anim-shoe-aero.jpg", bg:"linear-gradient(150deg,#F35F19,#C94A0E 55%,#011A50)"},
+    {name:"Ruby Pulse", img:"img/anim-shoe-ruby.jpg", bg:"linear-gradient(150deg,#8E2A6B,#5B1B4D 55%,#011A50)"},
+    {name:"Bloom Rise", img:"img/anim-shoe-bloom.jpg", bg:"linear-gradient(150deg,#D96BA8,#9C3D78 55%,#011A50)"},
+    {name:"Moss Trail", img:"img/anim-shoe-moss.jpg", bg:"linear-gradient(150deg,#8A7A52,#4C4A33 55%,#011A50)"}]},
+  {id:"anim-jackets", name:"جاكيتات Vestra — على ببو", cat:"ملبوسات", unit:"Ridge Fleece / Drift Shell / Harbor Parka / Alpine Puffer", price:null, img:"img/anim-jacket-harbor.jpg", badge:"متحرك", hot:false, anim:"jackets", variants:[
+    {name:"Ridge Fleece", img:"img/anim-jacket-ridge.jpg"},
+    {name:"Drift Shell", img:"img/anim-jacket-drift.jpg"},
+    {name:"Harbor Parka", img:"img/anim-jacket-harbor.jpg"},
+    {name:"Alpine Puffer", img:"img/anim-jacket-alpine.jpg"}]},
   /* منتجات مارادونا للملبوسات بأسعارها من كتالوج ببو ماركت (Firestore: catalog/current، والاحتياطي public/data/default-catalog.json) */
   {id:"maradona-1", name:"قميص ريال مدريد", cat:"ملبوسات", unit:"أزرق — مارادونا للملبوسات", price:45000, img:"", badge:"", hot:false, store:true},
   {id:"maradona-2", name:"قميص سانتوس", cat:"ملبوسات", unit:"أبيض — مارادونا للملبوسات", price:45000, img:"", badge:"", hot:false, store:true},
@@ -58,7 +74,77 @@ function toast(msg){
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
 }
 
+
+/* ===== بطاقات الملبوسات المتحركة ===== */
+var animState = {};
+function animIdx(p){ return animState[p.id] || 0; }
+function animStageHTML(p){
+  var i = animIdx(p), v = p.variants[i];
+  if (p.anim === "hoodie"){
+    return '<div class="animstage"><div class="hoodiepanels">'
+      + p.variants.map(function(x,j){
+          return '<button type="button" class="' + (j===i?"active":"") + '" data-anim="' + p.id + '" data-anim-i="' + j + '" aria-label="' + esc(x.name) + '"><img src="' + x.img + '" alt="' + esc(x.name) + '" loading="lazy"></button>';
+        }).join("")
+      + '</div><span class="varname">' + esc(v.name) + '</span></div>';
+  }
+  if (p.anim === "shoes"){
+    return '<div class="animstage shoestage" style="background:' + v.bg + '">'
+      + '<span class="bigword">' + esc(v.name) + '</span>'
+      + '<img class="shoeimg" src="' + v.img + '" alt="حذاء ' + esc(v.name) + '" loading="lazy"></div>';
+  }
+  return '<div class="animstage jacketstage">'
+    + '<div class="modelwrap"><img class="modelimg" src="img/anim-babo-model.jpg" alt="ببو عارض الملبوسات" loading="lazy">'
+    + '<img class="tryon" src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy"></div>'
+    + '<div class="sidepiece"><img src="' + v.img + '" alt="' + esc(v.name) + '" loading="lazy"><b>' + esc(v.name) + '</b><span>القطعة بتتبدل على ببو</span></div></div>';
+}
+function animCardHTML(p){
+  var inCart = cart[p.id] || 0, i = animIdx(p);
+  return '<article class="card animcard" data-animcard="' + p.id + '">'
+    + '<span class="badge hot">' + esc(p.badge) + '</span>'
+    + '<button class="fav' + (favs[p.id] ? " on" : "") + '" type="button" data-fav="' + p.id + '" aria-label="أضف ' + esc(p.name) + ' للمفضلة">'
+    + '<svg viewBox="0 0 24 24" fill="' + (favs[p.id] ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>'
+    + animStageHTML(p)
+    + '<div class="animdots">' + p.variants.map(function(x,j){
+        return '<button type="button" class="' + (j===i?"active":"") + '" data-anim="' + p.id + '" data-anim-i="' + j + '" aria-label="اختر ' + esc(x.name) + '"><img src="' + x.img + '" alt="" loading="lazy"></button>';
+      }).join("") + '</div>'
+    + '<span class="cat">' + esc(p.cat) + '</span><h3>' + esc(p.name) + '</h3>'
+    + '<span class="unit">' + esc(p.variants[i].name) + ' — ' + esc(p.unit) + '</span>'
+    + '<div class="pricerow"><span class="price">' + money(p.price) + '</span>'
+    + '<span class="pdate">التوفر والمقاس والسعر النهائي يُؤكَّدون قبل الشراء</span>'
+    + '<button class="addbtn' + (inCart ? " added" : "") + '" type="button" data-add="' + p.id + '">'
+    + (inCart ? "في السلة (" + inCart + ") — أضف واحداً آخر" : "أضف إلى السلة") + '</button></div></article>';
+}
+function renderAnimShow(){
+  var box = $("animShow"), grid = $("animGrid");
+  if (!box || !grid) return;
+  var show = (activeCat === "الكل" && !query);
+  box.hidden = !show;
+  if (show) grid.innerHTML = PRODUCTS.filter(function(p){ return p.anim; }).map(animCardHTML).join("");
+}
+var animHover = {};
+document.addEventListener("pointerover", function(e){
+  var c = e.target.closest && e.target.closest("[data-animcard]");
+  if (c) animHover[c.getAttribute("data-animcard")] = true;
+});
+document.addEventListener("pointerout", function(e){
+  var c = e.target.closest && e.target.closest("[data-animcard]");
+  if (c) delete animHover[c.getAttribute("data-animcard")];
+});
+setInterval(function(){
+  if (document.hidden) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var changed = false;
+  PRODUCTS.forEach(function(p){
+    if (!p.anim || animHover[p.id]) return;
+    if (!document.querySelector('[data-animcard="' + p.id + '"]')) return;
+    animState[p.id] = (animIdx(p) + 1) % p.variants.length;
+    changed = true;
+  });
+  if (changed){ renderAnimShow(); if (activeCat === "ملبوسات" || query) renderCatalog(); }
+}, 3000);
+
 function cardHTML(p){
+  if (p.anim) return animCardHTML(p);
   var inCart = cart[p.id] || 0;
   return '<article class="card">'
     + (p.badge ? '<span class="badge' + " hot" + '">' + esc(p.badge) + '</span>' : '')
@@ -96,6 +182,7 @@ function filtered(){
   });
 }
 function renderCatalog(){
+  renderAnimShow();
   var list = filtered();
   var slice = list.slice(0, shown);
   $("catalogGrid").innerHTML = slice.length ? slice.map(cardHTML).join("")
@@ -199,9 +286,10 @@ function goCat(cat){
 }
 
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-add],[data-fav],[data-inc],[data-dec],[data-remove],[data-gocat],[data-navcat],.chip");
+  var t = e.target.closest("[data-anim],[data-add],[data-fav],[data-inc],[data-dec],[data-remove],[data-gocat],[data-navcat],.chip");
   if (!t) return;
-  if (t.hasAttribute("data-add")) addToCart(t.getAttribute("data-add"));
+  if (t.hasAttribute("data-anim")){ animState[t.getAttribute("data-anim")] = parseInt(t.getAttribute("data-anim-i"),10) || 0; renderAnimShow(); if (activeCat === "ملبوسات" || query) renderCatalog(); }
+  else if (t.hasAttribute("data-add")) addToCart(t.getAttribute("data-add"));
   else if (t.hasAttribute("data-fav")){
     var id = t.getAttribute("data-fav");
     if (favs[id]) delete favs[id]; else { favs[id] = true; toast("اتضافت «" + byId(id).name + "» للمفضلة"); }
