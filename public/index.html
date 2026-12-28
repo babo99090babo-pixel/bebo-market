@@ -427,6 +427,43 @@ html:not(.js) #storeNav{display:none}
 .animmodal-foot .price{font-size:1.15rem;font-weight:900;color:var(--navy)}
 .animmodal-foot .addbtn{flex:1;min-width:200px}
 @media(max-width:640px){.animmodal{padding:8px}.animmodal-box{padding:12px;border-radius:14px}.animmodal .animstage{height:52dvh}.animmodal .animdots button{width:40px;height:40px}.animmodal-arrow{width:42px;height:42px}}
+
+/* ===== دمج أفكار التصميم الجديد (2026-12-28): دفء الواجهة وبطاقات الأقسام وشريط التلفون ===== */
+.pagehero .kicker{background:#FBE3D3;color:#9A4408}
+.pagehero h1 span{color:var(--orange)}
+.featgrid{grid-template-columns:repeat(4,1fr)}
+.feat .ic{background:#FBE3D3;border-color:#F6D9CC;color:var(--orange-dark)}
+.catcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.catcard{position:relative;overflow:hidden;text-align:start;border:1px solid var(--line);border-radius:18px;padding:22px;min-height:158px;font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.catcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.catcard .tagline{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.catcard h3{margin:2px 0 10px;font-size:1.35rem;font-weight:900;color:var(--navy)}
+.catcard .go{color:var(--orange-dark);font-weight:900;font-size:.95rem}
+.catcard img{position:absolute;inset-inline-end:-14px;bottom:-14px;width:104px;height:104px;object-fit:cover;border-radius:50%;border:4px solid rgba(255,255,255,.75);box-shadow:0 8px 20px rgba(1,26,80,.18)}
+.catcard.c-grocery{background:#FBEEDD}.catcard.c-care{background:#FBE7EC}
+.catcard.c-drinks{background:#F1EBDD}.catcard.c-clothes{background:#E4ECEC}
+.drawerform{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.drawerform .full{grid-column:1/-1}
+.drawerfoot textarea{width:100%;border:2px solid var(--line);border-radius:11px;padding:12px 15px;font:inherit;outline:0;margin-bottom:14px;resize:vertical;min-height:52px}
+.drawerfoot textarea:focus{border-color:var(--navy-mid)}
+.bottomnav{display:none}
+@media (max-width:1080px){.catcards{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){
+  .featgrid{grid-template-columns:1fr 1fr;gap:11px}
+  .feat{padding:16px 14px}.feat .ic{width:44px;height:44px;margin-bottom:8px}
+  .feat h3{font-size:1rem}.feat p{font-size:.88rem}
+  .catcards{gap:11px}.catcard{min-height:138px;padding:16px}
+  .catcard img{width:66px;height:66px}
+  .drawerform{grid-template-columns:1fr}
+  body{padding-bottom:158px}
+  .mobilebar{bottom:66px}
+  .toast{bottom:166px}
+  .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:85;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.08);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .bottomnav a,.bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;background:none;border:0;font:inherit;font-size:.78rem;font-weight:800;color:var(--muted);position:relative;min-height:58px;justify-content:center}
+  .bottomnav svg{width:24px;height:24px}
+  .bottomnav a.active{color:var(--orange-dark)}
+  .bottomnav .bcount{position:absolute;top:4px;inset-inline-end:calc(50% - 24px);background:var(--orange);color:#fff;font-size:.68rem;font-weight:900;border-radius:99px;min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+}
 </style>
 </head>
 <body>
@@ -495,7 +532,7 @@ html:not(.js) #storeNav{display:none}
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           كل الأقسام
         </button>
-        <a href="#hot">عروض ساخنة</a>
+        <a href="#hot">اختيارات ببو</a>
         <a href="#catalog" data-navcat="بقالة">بقالة</a>
         <a href="#catalog" data-navcat="عناية شخصية">عناية شخصية</a>
         <a href="#catalog" data-navcat="مشروبات">مشروبات</a>
@@ -512,12 +549,12 @@ html:not(.js) #storeNav{display:none}
   <div class="view active" id="view-home">
     <div class="pagehero"><div class="panel">
       <div>
-        <span class="kicker">طلبات وتوصيل في دنقلا</span>
-        <h1>طلبك يوصلك<br><span>لباب بيتك</span></h1>
-        <p class="lead">اختر ما تحتاجه وراجع التفاصيل؛ نؤكد معك التوفر والسعر ورسوم التوصيل قبل التنفيذ، والدفع عند الاستلام.</p>
+        <span class="kicker">من قلب دنقلا، ليك إنت</span>
+        <h1>سوقك أقرب<br><span>لباب بيتك.</span></h1>
+        <p class="lead">كل الحاجات البتحتاجها من سوق دنقلا، في مكان واحد. اختار طلبك ونحن نأكد ليك التوفر والسعر ورسوم التوصيل قبل التنفيذ، ونوصلو لحد عندك، والدفع عند الاستلام.</p>
         <div class="herobtns">
-          <a class="btn btn-orange" href="#view-products" data-view-link="products">تصفّح المنتجات</a>
-          <a class="btn btn-ghost" href="#view-stores" data-view-link="stores">المتاجر المتاحة</a>
+          <a class="btn btn-orange" href="#view-products" data-view-link="products">ابدأ التسوق</a>
+          <a class="btn btn-ghost" href="#view-how" data-view-link="how">كيف ببو ماركت بيشتغل؟</a>
         </div>
       </div>
       <img class="heroimg" src="img/fb9b99b05356.jpeg" alt="سلة بقالة مليانة بمنتجات السوق">
@@ -543,10 +580,20 @@ html:not(.js) #storeNav{display:none}
     </section>
     <noscript><style>#installCard{display:none}</style></noscript>
     <div class="featgrid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></div><h3>تأكيد مباشر</h3><p>نراجع التفاصيل معك، ونؤكد التوفر والسعر النهائي قبل ما نشتري أي حاجة.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.8 0-3 .9-3 2.1 0 2.9 6 1.6 6 4 0 1.2-1.3 2-3 2-1.4 0-2.6-.5-3.2-1.4"/></svg></div><h3>رسوم واضحة</h3><p>رسوم التوصيل تظهر قبل تأكيد الطلب، حسب حيّك داخل دنقلا.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></div><h3>الدفع عند الاستلام</h3><p>ما بتدفع أي حاجة مقدماً؛ تدفع نقداً لما يوصلك طلبك لباب البيت.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h12v11h-12z"/><path d="M14.5 10h4l3 3.5V17h-7"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg></div><h3>توصيل داخل دنقلا</h3><p>لحد باب بيتك، من سوق مدينتك ذاتو.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></div><h3>الدفع عند الاستلام</h3><p>ما بتدفع مقدماً؛ تدفع نقداً لما يوصلك طلبك.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg></div><h3>طلبك واضح</h3><p>نأكد السعر والتوفر ورسوم التوصيل أولاً، قبل ما نشتري أي حاجة.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h3>قريبين منك</h3><p>تواصل مباشر عبر واتساب، نرد عليك ونرتب طلبك معاك.</p></div>
     </div>
+    <section class="block" aria-label="أقسام التسوق">
+      <div class="secbar"><h2>اتسوّق على كيفك</h2><span class="sub">كل البتحتاجو في مكان واحد — اختار القسم، وخلي الباقي علينا</span></div>
+      <div class="catcards">
+        <button class="catcard c-grocery" type="button" data-gocat="بقالة"><span class="tagline">لبيتك ومطبخك</span><h3>بقالة</h3><span class="go">اكتشف المنتجات ←</span><img src="img/fd3236adb818.jpeg" alt="" loading="lazy"></button>
+        <button class="catcard c-care" type="button" data-gocat="عناية شخصية"><span class="tagline">دلع نفسك</span><h3>عناية شخصية</h3><span class="go">اكتشف المنتجات ←</span><img src="img/befddd5877b5.jpeg" alt="" loading="lazy"></button>
+        <button class="catcard c-drinks" type="button" data-gocat="مشروبات"><span class="tagline">مزاجك اليومي</span><h3>مشروبات</h3><span class="go">اكتشف المنتجات ←</span><img src="img/0d1be3e15e13.jpeg" alt="" loading="lazy"></button>
+        <button class="catcard c-clothes" type="button" data-gocat="ملبوسات"><span class="tagline">ستايلك عليك</span><h3>ملبوسات</h3><span class="go">اكتشف المنتجات ←</span><img src="img/anim-hoodie-ai-orange.jpg" alt="" loading="lazy"></button>
+      </div>
+    </section>
     <section class="block">
       <div class="secbar"><h2>اطلب في 3 خطوات بسيطة</h2><span class="sub">من وصف المنتج لحد باب بيتك</span></div>
       <div class="bigsteps">
@@ -609,9 +656,9 @@ html:not(.js) #storeNav{display:none}
     <div class="secbar">
       <h2>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 1.5s.8 3-1.2 5.6C10.6 9.3 9 10.6 9 13a3.2 3.2 0 0 0 6.4 0c0-1-.4-1.9-1-2.8 2.3 1.2 3.6 3.3 3.6 5.8a6 6 0 0 1-12 0c0-4.6 3.4-6.7 5.2-9.4 1.2-1.8 2-3.6 2.3-5.1Z"/></svg>
-        عروض ساخنة
+        اختيارات ببو
       </h2>
-      <span class="sub">منتجات مختارة — السعر يُؤكَّد في واتساب قبل التنفيذ</span>
+      <span class="sub">حاجات من السوق ممكن تعجبك — السعر يُؤكَّد في واتساب قبل التنفيذ</span>
     </div>
     <div class="grid" id="hotGrid"><article class="card"><span class="badge hot">اختيار ببو</span><button class="fav" type="button" data-fav="pumpkin" aria-label="أضف قرع كرسبي — شرائح قرع مقلي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/0cb2817c688f.jpeg" alt="قرع كرسبي — شرائح قرع مقلي" loading="lazy"><span class="cat">بقالة</span><h3>قرع كرسبي — شرائح قرع مقلي</h3><span class="unit">علبة 200 غرام</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="pumpkin">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="juhayna" aria-label="أضف زبادي جهينة — طبيعي ولايت للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/31756c637ab0.jpeg" alt="زبادي جهينة — طبيعي ولايت" loading="lazy"><span class="cat">بقالة</span><h3>زبادي جهينة — طبيعي ولايت</h3><span class="unit">علبة زبادي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="juhayna">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="alsaada" aria-label="أضف صلصات وصوصات السعادة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/fd3236adb818.jpeg" alt="صلصات وصوصات السعادة" loading="lazy"><span class="cat">بقالة</span><h3>صلصات وصوصات السعادة</h3><span class="unit">صلصة طماطم، كاتشب، خردل…</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="alsaada">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="klim" aria-label="أضف لبن كليم قليل الدسم للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/323823244c7c.jpeg" alt="لبن كليم قليل الدسم" loading="lazy"><span class="cat">مشروبات</span><h3>لبن كليم قليل الدسم</h3><span class="unit">علبة لبن بودرة</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="klim">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="coffee" aria-label="أضف بن قهوة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/0d1be3e15e13.jpeg" alt="بن قهوة" loading="lazy"><span class="cat">مشروبات</span><h3>بن قهوة</h3><span class="unit">كيس بن</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="coffee">أضف إلى السلة</button></div></article><article class="card"><span class="badge hot">اختيار ببو</span><button class="fav" type="button" data-fav="neut-orange" aria-label="أضف غسول نيتروجينا فيزيبلي كلير للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/befddd5877b5.jpeg" alt="غسول نيتروجينا فيزيبلي كلير" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول نيتروجينا فيزيبلي كلير</h3><span class="unit">غسول وجه يومي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="neut-orange">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="neut-green" aria-label="أضف غسول نيتروجينا بور آند شاين للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/6a24b7a7ff7f.jpeg" alt="غسول نيتروجينا بور آند شاين" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول نيتروجينا بور آند شاين</h3><span class="unit">غسول ومقشر يومي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="neut-green">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="johnson" aria-label="أضف غسول جسم جونسون فيتا ريتش للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/9a02c058065c.jpeg" alt="غسول جسم جونسون فيتا ريتش" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول جسم جونسون فيتا ريتش</h3><span class="unit">عبوة 250 مل</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="johnson">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="karseell" aria-label="أضف ماسك كارسيل كولاجين للشعر للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/a84d2378b1e4.jpeg" alt="ماسك كارسيل كولاجين للشعر" loading="lazy"><span class="cat">عناية شخصية</span><h3>ماسك كارسيل كولاجين للشعر</h3><span class="unit">عبوة 500 مل</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="karseell">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="retinol" aria-label="أضف كريم عين ريتينول للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/37e939175ae6.jpeg" alt="كريم عين ريتينول" loading="lazy"><span class="cat">عناية شخصية</span><h3>كريم عين ريتينول</h3><span class="unit">عبوة 20 غرام</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="retinol">أضف إلى السلة</button></div></article></div>
   </section>
@@ -788,7 +835,7 @@ html:not(.js) #storeNav{display:none}
       <div>
         <h3>روابط سريعة</h3>
         <ul>
-          <li><a href="#hot">عروض ساخنة</a></li>
+          <li><a href="#hot">اختيارات ببو</a></li>
           <li><a href="#catalog">كل المنتجات</a></li>
           <li><a href="#orderSteps">كيف تطلب؟</a></li>
           <li><a href="https://wa.me/249991974489" target="_blank" rel="noopener">تواصل واتساب</a></li>
@@ -821,8 +868,16 @@ html:not(.js) #storeNav{display:none}
   </div>
   <div class="drawerbody" id="drawerBody"></div>
   <div class="drawerfoot">
-    <label for="hoodInput">الحي داخل دنقلا</label>
-    <input id="hoodInput" type="text" placeholder="مثال: حي الدرجة الثالثة، جوار…" autocomplete="address-level3">
+    <div class="drawerform">
+      <div><label for="nameInput">الاسم</label>
+      <input id="nameInput" type="text" placeholder="اسمك الكريم" autocomplete="name"></div>
+      <div><label for="phoneInput">رقم الهاتف</label>
+      <input id="phoneInput" type="tel" placeholder="09xxxxxxxx" autocomplete="tel" inputmode="tel"></div>
+      <div class="full"><label for="hoodInput">الحي داخل دنقلا</label>
+      <input id="hoodInput" type="text" placeholder="مثال: حي الدرجة الثالثة، جوار…" autocomplete="address-level3"></div>
+      <div class="full"><label for="notesInput">ملاحظات (اختياري)</label>
+      <textarea id="notesInput" placeholder="أي تفاصيل إضافية عن الطلب أو العنوان…"></textarea></div>
+    </div>
     <div class="totalrow"><span>المجموع ورسوم التوصيل</span><span class="sum" id="cartSum">يُؤكَّدان في واتساب</span></div>
     <p class="feenote">نأكد معاك في واتساب توفر كل منتج وسعره النهائي ورسوم التوصيل حسب الحي، قبل ما نشتري أي حاجة.</p>
     <button class="orderbtn" id="orderBtn" type="button" disabled>
@@ -836,6 +891,14 @@ html:not(.js) #storeNav{display:none}
 <div class="mobilebar" id="mobileBar" hidden>
   <button type="button" id="mobileCartBtn"><span id="mobileCartLbl">عرض السلة</span><span id="mobileCartSum"></span></button>
 </div>
+
+<nav class="bottomnav" aria-label="تنقل سريع">
+  <a href="#view-home" data-view-link="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>الرئيسية</a>
+  <a href="#view-products" data-view-link="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>المنتجات</a>
+  <a href="#view-stores" data-view-link="stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9.5 20v-5.5h5V20"/></svg>المتاجر</a>
+  <button type="button" id="bottomFavBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>المفضلة<span class="bcount" id="bottomFavCount" hidden>0</span></button>
+  <button type="button" id="bottomCartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>السلة<span class="bcount" id="bottomCartCount" hidden>0</span></button>
+</nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="app.js"></script>

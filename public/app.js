@@ -285,6 +285,8 @@ function renderCart(){
   var n = cartCount(), sum = cartSum();
   var cc = $("cartCount"); cc.textContent = n; cc.hidden = n === 0;
   var fc = $("favCount"); var fn = Object.keys(favs).length; fc.textContent = fn; fc.hidden = fn === 0;
+  var bcc = $("bottomCartCount"); if (bcc){ bcc.textContent = n; bcc.hidden = n === 0; }
+  var bfc = $("bottomFavCount"); if (bfc){ bfc.textContent = fn; bfc.hidden = fn === 0; }
   $("drawerCount").textContent = n ? "(" + n + ")" : "";
   $("cartSum").textContent = n === 0 ? "يُؤكَّدان في واتساب" : (sum == null ? "يُؤكَّدان في واتساب" : money(sum) + " قبل التوصيل");
   $("orderBtn").disabled = n === 0;
@@ -396,6 +398,8 @@ document.addEventListener("click", function(e){
 
 $("cartBtn").addEventListener("click", openDrawer);
 $("mobileCartBtn").addEventListener("click", openDrawer);
+if ($("bottomCartBtn")) $("bottomCartBtn").addEventListener("click", openDrawer);
+if ($("bottomFavBtn")) $("bottomFavBtn").addEventListener("click", function(){ $("favBtn").click(); });
 $("closeDrawer").addEventListener("click", closeDrawer);
 $("overlay").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", function(e){
@@ -438,7 +442,15 @@ $("searchInput").addEventListener("input", function(){
 $("orderBtn").addEventListener("click", function(){
   var ids = Object.keys(cart);
   if (!ids.length) return;
+  var name = $("nameInput").value.trim();
+  var phone = $("phoneInput").value.trim();
   var hood = $("hoodInput").value.trim();
+  var notes = $("notesInput").value.trim();
+  if (!name || !phone || !hood){
+    toast("أكمل الاسم ورقم الهاتف والحي أولاً");
+    (!name ? $("nameInput") : !phone ? $("phoneInput") : $("hoodInput")).focus();
+    return;
+  }
   var lines = ["السلام عليكم ببو ماركت، عايز أطلب:"];
   ids.forEach(function(id){
     var p = byId(id);
@@ -446,8 +458,11 @@ $("orderBtn").addEventListener("click", function(){
   });
   var sum = cartSum();
   lines.push(sum == null ? "منتظر تأكيد أسعار المنتجات ورسوم التوصيل." : "المجموع قبل رسوم التوصيل: " + money(sum));
-  lines.push("الحي: " + (hood || "—"));
-  lines.push("الدفع عند الاستلام. منتظر تأكيد التوفر والسعر النهائي، شكراً.");
+  lines.push("الاسم: " + name);
+  lines.push("الهاتف: " + phone);
+  lines.push("الحي: " + hood);
+  if (notes) lines.push("ملاحظات: " + notes);
+  lines.push("يرجى تأكيد التوفر والأسعار ورسوم التوصيل قبل التنفيذ. الدفع عند الاستلام.");
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 });
 
