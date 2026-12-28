@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ببو ماركت — بقالة وتوصيل في دنقلا</title>
 <meta name="description" content="ببو ماركت: بقالة وعناية شخصية ومشروبات ومتاجر دنقلا، طلب عبر واتساب ودفع عند الاستلام.">
-<meta name="theme-color" content="#011A50">
+<meta name="theme-color" content="#102a45">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -464,63 +464,456 @@ html:not(.js) #storeNav{display:none}
   .bottomnav a.active{color:var(--orange-dark)}
   .bottomnav .bcount{position:absolute;top:4px;inset-inline-end:calc(50% - 24px);background:var(--orange);color:#fff;font-size:.68rem;font-weight:900;border-radius:99px;min-width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 }
+
+/* ============================================================
+   مطابقة نموذج endless بالكامل (2026-12-28) — طبقة مظهر فوق
+   نفس بنية ومنطق الموقع الحي
+   ============================================================ */
+:root{
+  --orange:#f18a29; --orange-dark:#de771a;
+  --navy-mid:#18324c; --navy:#102a45; --navy-deep:#102d47;
+  --ink:#122b43; --muted:#697889; --line:#eeeee9; --bg:#fffdfa; --card:#fff; --cream:#fff0e2;
+  --radius:15px; --shadow:0 12px 30px rgba(27,53,68,.10);
+}
+body{background:#fffdfa;color:#122b43;font-size:15px}
+.wrap{width:min(1180px,100% - 56px);max-width:1180px;margin:auto;padding:0}
+main.wrap{padding-bottom:10px}
+/* الشريط العلوي */
+.topstrip{background:#102a45;color:#fff;font-size:11px;font-weight:700}
+.topstrip .wrap{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0;flex-wrap:nowrap}
+.topstrip b{color:#ff9b38}
+.topstrip .tloc{display:flex;align-items:center;gap:7px}
+.topstrip svg{width:14px;height:14px}
+/* الهيدر الأبيض */
+header.site{background:rgba(255,253,250,.96);backdrop-filter:blur(10px);border-bottom:1px solid #f0eee8;box-shadow:none}
+.headrow{display:flex;align-items:center;gap:34px;height:76px;padding:0}
+.logo{background:none;border-radius:0;padding:0;flex:none}
+.logo img{height:62px;width:125px;object-fit:contain}
+.sitenav{background:none;border:0;flex:1}
+.sitenav .wrap{width:auto}
+.sitenav .navrow{display:flex;gap:28px;overflow:visible}
+.sitenav .navrow a{color:#536171;font-size:13px;font-weight:700;padding:24px 0;margin:0;border-radius:0;position:relative;white-space:nowrap;flex:none}
+.sitenav .navrow a:hover{background:none;color:#102a45}
+.sitenav .navrow a.active{background:none;color:#e87c19}
+.sitenav .navrow a.active::after{content:"";background:#f49333;border-radius:3px;height:3px;position:absolute;bottom:15px;left:0;right:0}
+.sitenav .navrow a .cnt{display:none}
+.headicons{display:flex;align-items:center;gap:10px}
+.hicon{color:#18324c;min-width:38px;min-height:38px;width:38px;height:38px;padding:0;border-radius:50%;position:relative}
+.hicon:hover{background:#fff0e2;color:#e87c19}
+.hicon svg{width:20px;height:20px}
+.hicon .lbl{display:none}
+.hicon .count{top:-2px;inset-inline-start:auto;inset-inline-end:-2px;background:#f28c28;min-width:16px;height:16px;font-size:9px;font-family:Arial}
+#cartBtn{width:auto;height:43px;border-radius:12px;background:#102a45;color:#fff;padding:0 15px;display:flex;flex-direction:row;align-items:center;gap:9px;font-size:12px;font-weight:800}
+#cartBtn:hover{background:#18324c;color:#fff}
+#cartBtn .lbl{display:inline}
+#cartBtn .count{position:static;background:#f39333;border-radius:7px;min-width:20px;height:20px;font-size:11px}
+.burger{color:#18324c;min-width:42px;min-height:42px}
+.burger:hover{background:#fff0e2}
+.mobilemenu{background:#fff;border:0;border-top:1px solid #f1f1ed;border-radius:0;margin:0;padding:0 16px 12px;box-shadow:none}
+.mobilemenu a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1f1ed;border-radius:0;padding:12px 4px;font-size:13px;font-weight:700;color:#18324c;min-height:44px}
+.mobilemenu a svg{display:none}
+.mobilemenu a.active{background:none;color:#e87c19}
+.mobilemenu a .cnt{display:none}
+#storeNav{display:none!important}
+/* أزرار النموذج */
+.btn{border-radius:11px;min-height:49px;padding:0 21px;font-size:13px;font-weight:800;gap:12px;justify-content:center}
+.btn-orange{background:#f18a29;box-shadow:0 8px 20px rgba(239,139,41,.16)}
+.btn-orange:hover{background:#de771a}
+.btn-ghost{background:#fff;color:#18324c;border:1px solid #e9e9e4}
+.btn-ghost:hover{background:#fff4e8;color:#18324c}
+.btn-ghost .play{color:#ed8825;background:#fff2e5;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:9px}
+.btn-navy{background:#102d47;color:#fff}
+/* الواجهة */
+.hero-model{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding-top:55px;padding-bottom:56px}
+.chip-model{color:#df771a;background:#fff0df;border:1px solid #ffe5c8;border-radius:99px;align-items:center;gap:8px;padding:7px 13px;font-size:11px;font-weight:800;display:inline-flex}
+.chip-model span{background:#f39130;border-radius:50%;width:7px;height:7px}
+.hero-model h1{letter-spacing:-1px;margin:19px 0 12px;font-size:clamp(42px,5vw,67px);font-weight:900;line-height:1.35;color:#122b43}
+.hero-model h1 em{color:#f18a29;font-style:normal}
+.hero-model p.lead{color:#697889;max-width:500px;margin:0 0 26px;font-size:14px;line-height:2.1;font-weight:600}
+.hero-perks{color:#6a7986;gap:25px;margin-top:28px;font-size:11px;font-weight:700;display:flex;flex-wrap:wrap}
+.hero-perks span{align-items:center;gap:5px;display:flex}
+.hero-perks svg{width:15px;height:15px;color:#df842c}
+.hero-visual{padding:12px 12px 6px 0;position:relative}
+.hero-image{background:#f4dfc2;border-radius:30px 115px 30px 30px;height:380px;position:relative;overflow:hidden}
+.hero-image::after{content:"";background:linear-gradient(transparent 50%,rgba(13,31,46,.47));position:absolute;inset:0}
+.hero-image img{object-fit:cover;width:100%;height:100%}
+.image-label{color:#fff;z-index:1;align-items:center;gap:10px;display:flex;position:absolute;bottom:24px;right:24px}
+.image-label .bagic{background:#f68f2e;border-radius:12px;width:42px;height:42px;padding:10px;display:grid;place-items:center}
+.image-label .bagic svg{width:22px;height:22px}
+.image-label div{display:grid}
+.image-label strong{font-size:13px}
+.image-label small{opacity:.85;font-size:10px}
+.image-label .spark{color:#ffc578;margin-right:18px;font-size:22px}
+.floating{background:#fff;border-radius:14px;align-items:center;gap:10px;padding:12px 16px;display:flex;position:absolute;top:43px;left:-23px;box-shadow:0 12px 30px rgba(36,60,81,.13);z-index:2}
+.floating>span{color:#f18a29;background:#fff0df;border-radius:10px;place-items:center;width:36px;height:36px;font-size:20px;display:grid}
+.floating div{display:grid}
+.floating strong{font-size:11px}
+.floating small{color:#8c9aa7;font-size:10px}
+.hero-visual .star{color:#f99b38;font-size:45px;position:absolute;bottom:30px;right:-16px;z-index:2;line-height:1}
+/* شريط الثقة */
+.trust{background:#fff;border:1px solid #eeeae3;border-radius:16px;grid-template-columns:repeat(4,1fr);padding:20px 10px;display:grid;box-shadow:0 8px 30px rgba(36,60,81,.03)}
+.trust>div{border-left:1px solid #f0eee9;justify-content:center;align-items:center;gap:10px;display:flex;padding:0 8px}
+.trust>div:last-child{border:0}
+.trust>div>span{color:#e98a2d;background:#fff1e4;border-radius:11px;place-items:center;width:40px;height:40px;display:grid;flex:none}
+.trust>div>span svg{width:20px;height:20px}
+.trust strong,.trust small{display:block}
+.trust strong{font-size:11px}
+.trust small{color:#98a1aa;margin-top:3px;font-size:10px;font-weight:600}
+/* بطاقة التثبيت بروح النموذج */
+.installcard{margin-top:26px;background:#102d47;border-radius:20px}
+.installcard h2 span{color:#ffb366}
+.installcard p{color:#b6c5cf}
+.installcard .perks{color:#ffd9b8}
+.installcard .perks svg{color:#f18a29}
+.installbtn{background:#f18a29;box-shadow:0 8px 22px rgba(241,138,41,.4)}
+.installbtn:hover{background:#de771a}
+/* عناوين الأقسام */
+.section-model{padding-top:80px}
+.heading{justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px;display:flex}
+.eyebrow{color:#ec8827;margin-bottom:5px;font-size:11px;font-weight:800;display:block}
+.heading h2{margin:0;font-size:28px;font-weight:900;line-height:1.5;color:#122b43}
+.heading h2 em{color:#f18a29;font-style:normal}
+.heading p{color:#89949e;margin:5px 0 0;font-size:12px;font-weight:600}
+.heading .link{color:#e88020;white-space:nowrap;align-items:center;gap:8px;font-size:11px;font-weight:800;display:flex;background:none;border:0;padding:0}
+.secbar{background:none;color:#122b43;border-radius:0;padding:0;margin-bottom:24px;align-items:end}
+.secbar h2{font-size:28px;font-weight:900}
+.secbar .sub{color:#89949e;font-size:12px;font-weight:600;opacity:1}
+/* بطاقات الأقسام */
+.catcards{grid-template-columns:repeat(4,1fr);gap:15px}
+.catcard{text-align:right;border:0;border-radius:17px;height:165px;min-height:0;padding:21px 17px 18px 3px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative}
+.catcard:hover{transform:none;box-shadow:none}
+.catcard .txt{z-index:1;align-content:center;gap:2px;min-width:100px;display:grid}
+.catcard .tagline{color:#75818b;font-size:10px;font-weight:700}
+.catcard h3{font-size:16px;font-weight:900;margin:0;color:#122b43}
+.catcard .go{color:#c57932;align-items:center;gap:6px;margin-top:13px;font-size:10px;font-weight:800;display:flex}
+.catcard img{position:static;object-fit:cover;border-radius:50%;width:105px;height:105px;margin-left:-9px;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(24,45,60,.11);border:0;flex:none}
+.catcard.c-grocery{background:#fff0e2}.catcard.c-care{background:#fbeeee}
+.catcard.c-drinks{background:#f5f0e4}.catcard.c-clothes{background:#eaf0ee}
+/* بطاقات المنتجات بنمط النموذج */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{background:#fff;border:1px solid #eeeee9;border-radius:15px;min-width:0;padding:0;overflow:hidden;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(27,53,68,.06)}
+.card .pic{background:#f7f6f2;height:210px;position:relative;overflow:hidden;flex:none}
+.card .pic>img.pimg{width:100%;height:100%;object-fit:cover;border-radius:0;background:none;padding:0;cursor:pointer}
+.card .badge{top:12px;inset-inline-start:12px;background:#fff4e8;color:#df7d20;border-radius:7px;padding:4px 9px;font-size:9px;font-weight:900;z-index:3}
+.card .badge.hot{background:#fff4e8;color:#df7d20}
+.card .fav{top:12px;inset-inline-end:12px;width:34px;height:34px;border:0;box-shadow:0 2px 7px rgba(0,0,0,.06);color:#506579;z-index:3;background:#fff}
+.card .fav svg{width:17px;height:17px}
+.card .fav.on{color:#eb6c42;background:#fff;border:0}
+.product-copy{padding:15px;display:flex;flex-direction:column;flex:1}
+.product-copy .cat{color:#dd812e;font-size:10px;font-weight:800;margin:0}
+.product-name{font-size:13px;font-weight:900;margin:3px 0 0;line-height:1.5;color:#122b43;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-copy .unit{color:#98a0a7;font-size:10px;font-weight:600;margin:4px 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.product-foot{border-top:1px solid #f2f1ed;justify-content:space-between;align-items:end;padding-top:11px;display:flex;margin-top:auto;gap:8px}
+.product-foot b.price{font-size:12px;font-weight:900;color:#122b43;display:block}
+.product-foot small{color:#a5adb2;font-size:9px;font-weight:600;display:block}
+.plus{color:#e98325;background:#fff0e2;border:0;border-radius:10px;place-items:center;width:34px;height:34px;display:grid;font-size:20px;font-weight:800;flex:none;line-height:1}
+.plus:hover{background:#f18a29;color:#fff}
+.plus.added{background:#102d47;color:#fff;font-size:12px}
+.plus:disabled{background:#f0eee9;color:#a5adb2;cursor:not-allowed;font-size:10px;width:auto;padding:0 10px}
+.emptygrid{background:#fff;border:1px dashed #e9e9e4;color:#a4afb6}
+.morebtn{background:#fff;border:1px solid #e9e9e4;color:#18324c;border-radius:11px}
+.morebtn:hover{background:#102d47;color:#fff}
+/* الملبوسات المتحركة داخل بطاقة النموذج */
+.card .pic .animstage{height:100%;border-radius:0}
+.animstage .varname{bottom:10px;inset-inline-start:10px;background:rgba(16,45,71,.85);color:#fff;font-size:10px;padding:3px 10px}
+.animnav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#102a45;font-size:18px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18);line-height:1}
+.animnav:hover{background:#f18a29;color:#fff}
+.animnav.prev{inset-inline-start:8px}
+.animnav.next{inset-inline-end:8px}
+.animdots{display:flex;gap:6px;justify-content:center;padding:10px 8px 0;margin:0}
+.animdots button{width:30px;height:30px;border:2px solid #eeeee9}
+.animdots button.active{border-color:#f18a29}
+.animopenpill{display:none}
+.jacketstage{background:#102a45}
+.jacketstage .wornimg{z-index:0}
+.jacketstage .wornimg.active{z-index:1}
+.jacketstage::after{background:linear-gradient(to top,rgba(16,42,69,.45),transparent)}
+/* خطوات الطلب */
+.steps-section{position:relative;margin-top:85px;padding:65px 0}
+.steps-section::before{content:"";position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100vw;background:#f6f7f3;z-index:-1}
+.steps-model{grid-template-columns:repeat(3,1fr);gap:18px;display:grid}
+.steps-model>div{background:#fff;border:1px solid #efeee9;border-radius:15px;padding:23px;position:relative}
+.steps-model>div>b{color:#f4f2ed;font:800 30px Arial;position:absolute;top:19px;left:22px}
+.steps-model .sic{color:#ea8b2d;background:#fff0e2;border-radius:11px;width:41px;height:41px;display:grid;place-items:center}
+.steps-model .sic svg{width:21px;height:21px}
+.steps-model h3{margin:14px 0 4px;font-size:14px;font-weight:900}
+.steps-model p{color:#89959d;margin:0;font-size:11px;line-height:1.9;font-weight:600}
+/* بطاقة ما لقيت طلبك */
+.custom{color:#fff;background:#102d47;border-radius:20px;grid-template-columns:1.35fr .65fr;gap:20px;margin-top:80px;margin-bottom:80px;padding:40px 50px;display:grid;overflow:hidden;position:relative}
+.custom .eyebrow{color:#ffb366}
+.custom h2{margin:3px 0 8px;font-size:27px;font-weight:900}
+.custom p{color:#b6c5cf;font-size:12px;line-height:2;font-weight:600;margin:0}
+.custom-input{background:#fff;border-radius:10px;max-width:590px;margin-top:20px;padding:5px;display:flex;gap:5px}
+.custom-input input,.custom-input textarea{color:#102741;background:none;border:0;outline:0;flex:1;min-width:0;padding:8px;font-size:12px;font-family:inherit;resize:none}
+.custom-input button{white-space:nowrap;background:#f18a29;color:#fff;border:0;border-radius:8px;align-items:center;gap:8px;padding:10px 15px;font-size:11px;font-weight:800;display:flex}
+.custom-input button:hover{background:#de771a}
+.custom .photobtn{margin-top:12px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:11px 18px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.custom .photobtn:hover{background:rgba(255,255,255,.22)}
+.custom .photobtn svg{width:18px;height:18px}
+.custom small{color:#9fb0be;margin-top:10px;font-size:10px;display:block;font-weight:600}
+.custom-art{color:#ff9d3a;justify-content:center;align-items:center;display:flex;position:relative;font-size:120px;line-height:1}
+.custom-art span{color:#fff;background:#f18a29;border-radius:9px;padding:8px 13px;font-size:10px;font-weight:800;line-height:1.4;position:absolute}
+/* صفحات الكتالوج */
+.catalog-page,.info-page{min-height:65vh;padding-top:24px;padding-bottom:70px}
+.crumb{color:#9aa5ab;align-items:center;gap:8px;font-size:10px;display:flex;font-weight:700}
+.crumb a{color:#9aa5ab}
+.catalog-head{background:#fff4e8;border-radius:18px;justify-content:space-between;align-items:center;min-height:140px;margin:26px 0;padding:28px 34px;display:flex;gap:16px}
+.catalog-head h1{margin:0;font-size:28px;font-weight:900;line-height:1.5}
+.catalog-head h1 em{color:#f18a29;font-style:normal}
+.catalog-head p{color:#89949e;margin:5px 0 0;font-size:12px;font-weight:600}
+.catalog-head>svg{color:#e9892c;width:55px;height:55px;flex:none}
+.controls{gap:12px;margin-top:27px;display:flex}
+.controls .searchbox{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e9e9e4;border-radius:10px;height:50px;padding:0 15px;color:#93a1aa}
+.controls .searchbox svg{width:18px;height:18px;flex:none}
+.controls .searchbox input{flex:1;border:0;outline:0;padding:0;font-size:12px;color:#102741;min-width:0;background:none}
+.controls .searchbox button{background:none;color:#e88020;padding:0;font-size:12px;font-weight:800}
+.sort{color:#76838d;background:#fff;border:1px solid #e9e9e4;border-radius:10px;align-items:center;gap:7px;padding:0 12px;display:flex;font-size:11px;font-weight:700}
+.sort select{color:#34495a;cursor:pointer;background:none;border:0;outline:0;font-size:11px;font-family:inherit;font-weight:700}
+.chips{gap:8px;padding:19px 0;display:flex;flex-wrap:nowrap;overflow-x:auto;margin:0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{color:#74818a;white-space:nowrap;background:#fff;border:1px solid #ededeb;border-radius:9px;padding:8px 17px;font-size:11px;font-weight:800;min-height:0}
+.chip:hover{border-color:#f18a29;color:#e87c19}
+.chip.active{background:#102d47;border-color:#102d47;color:#fff}
+.results{align-items:center;gap:10px;margin:15px 0;display:flex}
+.results strong{font-size:13px;font-weight:900}
+.results span{color:#a0a9ae;font-size:10px;font-weight:700}
+/* المتاجر */
+.storecard{background:#f6f2e9;border:0;border-radius:20px;grid-template-columns:40% 1fr;margin-bottom:42px;box-shadow:none;overflow:hidden}
+.storecard .storeimg{height:250px;min-height:0;object-fit:cover;width:100%}
+.storecard .storeinfo{padding:27px 32px;gap:6px}
+.storecard h3{font-size:22px;font-weight:900;color:#122b43}
+.storecard p{color:#6e7d89;font-size:12px;line-height:1.9;font-weight:600}
+.statuspill{font-size:10px;padding:4px 12px}
+.statuspill.open{background:#e2f2e4;color:#1e7a34}
+.statuspill.closed{background:#fff4e8;color:#df7d20}
+/* صفحات تعريفية */
+.intro{margin:60px 0 35px}
+.intro h1{margin:0;font-size:36px;font-weight:900;line-height:1.5}
+.intro h1 em{color:#f18a29;font-style:normal}
+.intro p{color:#89949e;margin:5px 0 0;font-size:12px;font-weight:600}
+.callout{background:#fff4e8;border-radius:15px;align-items:center;gap:15px;margin:25px 0;padding:24px;display:flex}
+.callout>svg{color:#e58222;width:30px;height:30px;flex:none}
+.callout div{flex:1}
+.callout strong{font-size:13px;font-weight:900}
+.callout p{color:#85929a;margin:3px 0;font-size:11px;font-weight:600}
+.joingrid{gap:20px}
+.joincard{background:#fff;border:1px solid #efeee9;border-radius:18px;padding:30px}
+.joincard>svg{color:#e7872b;width:30px;height:30px}
+.joincard h3{font-size:20px;font-weight:900;color:#122b43;margin:10px 0 6px}
+.joincard>p{color:#7e8b94;font-size:12px;line-height:2;font-weight:600}
+.joincard ul li{font-size:12px}
+.joincard ul li::before{color:#e87c19}
+.joincard .note{font-size:11px;color:#8a979f}
+.contactgrid{gap:16px;margin-bottom:40px}
+.contactcard{background:#fff;border:1px solid #efeee9;border-radius:15px;padding:26px;text-align:right;align-items:flex-start;display:flex;flex-direction:column;gap:10px}
+.contactcard .ic{width:auto;height:auto;margin:0;background:none;border:0;color:#e9892d}
+.contactcard .ic svg{width:26px;height:26px}
+.contactcard h3{font-size:14px;font-weight:900;color:#122b43;margin:0}
+.contactcard p{color:#87939c;font-size:12px;font-weight:700}
+.loccard{background:#102d47;border-radius:20px;padding:32px 40px}
+.loccard h3{font-size:20px}
+.loccard p{color:#b6c5cf;font-size:12px}
+/* التذييل الكحلي */
+footer{background:#102a40;color:#fff;margin-top:0}
+.footgrid{grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;padding:54px 0 38px}
+.footlogo{background:#fff;border-radius:5px;padding:4px 8px;margin-bottom:14px}
+.footlogo img{height:52px;width:130px;object-fit:contain}
+footer p{color:#aabac5;max-width:255px;font-size:11px;line-height:2;font-weight:600}
+footer .walink{color:#aabac5;font-size:11px;font-weight:800;display:inline-block;margin-top:10px}
+footer .walink:hover{color:#ffb366}
+footer h3{color:#fff;margin:5px 0 18px;font-size:12px;font-weight:900}
+footer ul{gap:0}
+footer ul button,footer ul a{color:#aabac5;margin:0 0 10px;padding:0;font-size:11px;font-weight:600;display:block;min-height:0;text-align:right}
+footer ul button:hover,footer ul a:hover{color:#ffb366}
+.footcontact li{color:#aabac5;font-size:11px;font-weight:600;margin-bottom:10px;display:block}
+.footbottom{border-top:1px solid rgba(255,255,255,.13);color:#91a5b3;padding:20px 0;font-size:10px;font-weight:600;display:flex;justify-content:space-between;gap:14px;text-align:right;flex-wrap:wrap}
+/* درج السلة بنمط النموذج */
+.drawer{width:min(460px,100%);box-shadow:8px 0 34px rgba(9,27,45,.25)}
+.drawerhead{background:#fff;border-bottom:1px solid #efefec;padding:22px 25px}
+.drawerhead h2{font-size:20px;font-weight:900;color:#122b43}
+.drawerhead h2 span{color:#9ba7ac;font-size:12px}
+.closex{border:1px solid #eee;width:36px;height:36px;font-size:14px}
+.drawerbody{padding:20px 25px}
+.cartitem{border-bottom:1px solid #f0f0ec;gap:12px;padding:12px 0}
+.cartitem img{width:72px;height:78px;object-fit:cover;border-radius:9px;background:#f4f3ee}
+.cartitem h3{font-size:12px;font-weight:900}
+.cartitem .unit{color:#95a2aa;font-size:10px}
+.cartitem .lineprice{color:#122b43;font-size:12px}
+.qty{border:1px solid #eceeea;border-radius:7px;gap:0}
+.qty button{width:28px;height:26px;border:0;font-size:14px}
+.qty b{min-width:26px;font-size:11px}
+.remove{color:#adb5b7;font-size:10px}
+.cartempty{color:#a4afb6}
+.delivery h3{margin:25px 0 3px;font-size:15px;font-weight:900}
+.delivery>p{color:#9aa5ab;font-size:10px;font-weight:600;margin:0 0 6px}
+.drawerfoot{border-top:1px solid #eee;padding:18px 25px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.drawerfoot label{font-size:11px;font-weight:800;margin-bottom:5px}
+.drawerfoot input,.drawerfoot textarea{border:1px solid #e6eae7;border-radius:9px;padding:10px 12px;font-size:12px;margin-bottom:12px}
+.drawerfoot input:focus,.drawerfoot textarea:focus{border-color:#f18a29}
+.totalrow{font-size:12px}
+.totalrow .sum{color:#122b43;font-size:13px}
+.feenote{color:#a08464;background:#fff5e8;border-radius:10px;padding:12px;font-size:10px;line-height:1.8;font-weight:600}
+.orderbtn{background:#f18a29;border-radius:11px;padding:14px;font-size:13px;min-height:49px}
+.orderbtn:hover{background:#de771a}
+.orderbtn:disabled{background:#e8e4dc;color:#a5adb2}
+.paynote{color:#9ba6aa;font-size:9px}
+/* نافذة المنتج */
+.animmodal-back{background:rgba(9,27,45,.8)}
+.animmodal-box{background:#fff;border-radius:20px;padding:0;overflow:hidden;max-width:760px}
+.animmodal-head{padding:20px 24px 0;margin:0}
+.animmodal-head h3{color:#122b43;font-size:20px}
+.animmodal-head .unit{color:#84929b;font-size:12px;font-weight:600}
+.animmodal-close{background:#fff;color:#122b43;box-shadow:0 2px 10px rgba(0,0,0,.08);width:36px;height:36px;font-size:14px}
+.animmodal .animstage{height:min(52dvh,460px);border-radius:0;margin-top:14px}
+.animmodal-nav{padding:12px 20px 0;margin:0}
+.animmodal-arrow{border:1px solid #eee;width:42px;height:42px;font-size:20px;color:#102a45}
+.animmodal-arrow:hover{border-color:#f18a29;color:#f18a29}
+.animmodal .animdots{padding:0}
+.animmodal-foot{padding:16px 24px 24px;margin:0}
+.animmodal-foot .price{color:#122b43;font-size:16px}
+.animmodal-foot .addbtn{flex:1;background:#f18a29;color:#fff;border:0;border-radius:11px;min-height:49px;padding:0 21px;font-size:13px;font-weight:800}
+.animmodal-foot .addbtn.added{background:#102d47}
+.modalprod-img{width:100%;height:min(52dvh,460px);object-fit:cover;margin-top:14px;background:#f6f5f1}
+/* شريط سفلي + تنبيه */
+.toast{background:#173d36;border-radius:10px;font-size:12px;padding:11px 18px}
+.mobilebar button{background:#f18a29;border-radius:11px}
+@media (max-width:1000px){
+  .headrow{gap:20px}
+  .sitenav .navrow{gap:15px}
+  .sitenav .navrow a{font-size:11px}
+  .catcard img{width:80px;height:80px}
+  .card .pic{height:180px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .wrap{width:min(100% - 32px,600px)}
+  .topstrip .wrap{justify-content:center}
+  .topstrip .tright{display:none}
+  .headrow{justify-content:space-between;gap:5px;height:65px}
+  .logo img{width:100px;height:55px}
+  .sitenav{display:none}
+  .headicons{gap:2px;margin:0}
+  #cartBtn{height:38px;padding:0 10px}
+  #cartBtn .lbl{display:none}
+  .burger{display:grid;place-items:center;order:3}
+  .hero-model{grid-template-columns:1fr;gap:15px;padding-top:20px;padding-bottom:24px}
+  .hero-model h1{margin:13px 0 7px;font-size:43px}
+  .hero-model p.lead{margin-bottom:18px;font-size:12px}
+  .hero-buttons{gap:8px}
+  .hero-buttons .btn{padding:0 13px;font-size:11px}
+  .hero-perks{margin-top:16px;font-size:10px}
+  .hero-visual{padding:0}
+  .hero-image{border-radius:23px 75px 23px 23px;height:245px}
+  .floating{padding:7px;top:12px;left:8px}
+  .hero-visual .star{font-size:30px;bottom:10px;right:-5px}
+  .trust{grid-template-columns:1fr 1fr;gap:15px 0;padding:12px 6px}
+  .trust>div{justify-content:flex-start;padding:0 8px}
+  .trust>div:nth-child(2){border-left:0}
+  .trust>div>span{width:34px;height:34px}
+  .trust strong{font-size:10px}
+  .trust small{font-size:9px}
+  .section-model{padding-top:55px}
+  .heading h2,.secbar h2{font-size:23px}
+  .catcards{grid-template-columns:1fr 1fr;gap:10px}
+  .catcard{height:130px;padding:12px}
+  .catcard h3{font-size:13px}
+  .catcard .tagline,.catcard .go{font-size:9px}
+  .catcard img{width:65px;height:65px;margin-left:-10px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card .pic{height:165px}
+  .product-copy{padding:11px}
+  .product-name{font-size:11px}
+  .product-copy .unit{font-size:9px}
+  .product-foot b.price{font-size:10px}
+  .product-foot small{font-size:8px}
+  .steps-section{margin-top:55px;padding:45px 0}
+  .steps-model{gap:9px}
+  .steps-model>div{padding:13px}
+  .steps-model>div>b{font-size:20px;top:12px;left:10px}
+  .steps-model h3{font-size:11px}
+  .steps-model p{font-size:9px}
+  .custom{grid-template-columns:1fr;margin-top:55px;margin-bottom:55px;padding:25px}
+  .custom h2{font-size:21px}
+  .custom-art{display:none}
+  .footgrid{grid-template-columns:1fr 1fr;gap:24px;padding:40px 0}
+  .footgrid>div:first-child{grid-column:1/-1}
+  .footbottom{flex-direction:column;gap:10px;padding-bottom:85px}
+  body{padding-bottom:150px}
+  .mobilebar{bottom:64px}
+  .toast{bottom:150px}
+  .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:85;background:#fff;border-top:1px solid #eee;box-shadow:none;padding:8px 5px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));justify-content:space-around}
+  .bottomnav a,.bottomnav button{flex:1;display:grid;justify-items:center;gap:3px;padding:2px;background:none;border:0;font-size:9px;font-weight:800;color:#99a6ab;position:relative;min-height:0}
+  .bottomnav svg{width:19px;height:19px}
+  .bottomnav a.active,.bottomnav button.active{color:#e98224}
+  .bottomnav .bcount{position:absolute;top:-4px;inset-inline-end:calc(50% - 22px);background:#f28c28;color:#fff;font-size:9px;font-family:Arial;border-radius:99px;min-width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+  .catalog-head{margin:20px 0;padding:22px}
+  .catalog-head h1{font-size:21px}
+  .catalog-head>svg{display:none}
+  .controls{gap:7px}
+  .sort{padding:0 8px}
+  .sort select{max-width:86px;font-size:10px}
+  .storecard{grid-template-columns:1fr}
+  .storecard .storeimg{height:190px}
+  .storecard .storeinfo{padding:22px}
+  .intro{margin:40px 0 25px}
+  .intro h1{font-size:27px}
+  .steps-model.large{grid-template-columns:1fr}
+  .callout{flex-wrap:wrap;align-items:flex-start}
+  .callout .btn{width:100%}
+  .joingrid,.contactgrid{grid-template-columns:1fr}
+  .drawerform{grid-template-columns:1fr}
+  .installcard{padding:22px 18px}
+}
+
 </style>
 </head>
 <body>
 
 <div class="topstrip">
   <div class="wrap">
-    <span>توصيل داخل <b>دنقلا</b> — الدفع عند الاستلام</span>
-    <span>اطلب واتساب: <b dir="ltr">+249 99 197 4489</b></span>
+    <span class="tloc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>دنقلا، السودان <b>•</b> توصيل لباب البيت</span>
+    <span class="tright">الدفع عند الاستلام <b>✦</b> السعر والتوفر بالتأكيد</span>
   </div>
 </div>
 
 <header class="site">
   <div class="wrap">
     <div class="headrow">
-      <button class="burger" id="burgerBtn" type="button" aria-label="قائمة أقسام الموقع" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
       <a class="logo" href="#view-home" data-view-link="home" aria-label="ببو ماركت — الرئيسية"><img src="logo-navy-orange.png" alt="شعار ببو ماركت"></a>
-      <form class="searchbox" id="searchForm" role="search">
-        <input id="searchInput" type="search" placeholder="ابحث عن زبادي، قهوة، غسول، صلصة…" aria-label="ابحث عن منتج">
-        <button type="submit" aria-label="بحث">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          بحث
-        </button>
-      </form>
+<nav class="sitenav" aria-label="أقسام الموقع">
+    <div class="wrap"><div class="navrow">
+        <a href="#view-home" data-view-link="home">الرئيسية</a>
+        <a href="#view-products" data-view-link="products">المنتجات</a>
+        <a href="#view-stores" data-view-link="stores">المتاجر</a>
+        <a href="#view-how" data-view-link="how">كيف نعمل؟</a>
+        <a href="#view-join" data-view-link="join">انضم لينا</a>
+        <a href="#view-contact" data-view-link="contact">تواصل معنا</a>
+    </div></div>
+  </nav>
       <div class="headicons">
-        <a class="hicon" href="https://wa.me/249991974489" target="_blank" rel="noopener" aria-label="تواصل واتساب">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-          <span class="lbl">واتساب</span>
-        </a>
+        <button class="hicon" id="searchIconBtn" type="button" aria-label="بحث عن منتج">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
         <button class="hicon" id="favBtn" type="button" aria-label="المفضلة">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>
-          <span class="lbl">المفضلة</span>
           <span class="count" id="favCount" hidden>0</span>
         </button>
-        <button class="hicon" id="cartBtn" type="button" aria-label="سلة التسوق">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+        <button id="cartBtn" type="button" aria-label="سلة التسوق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
           <span class="lbl">السلة</span>
           <span class="count" id="cartCount" hidden>0</span>
+        </button>
+        <button class="burger" id="burgerBtn" type="button" aria-label="قائمة أقسام الموقع" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
   </div>
-  <nav class="sitenav" aria-label="أقسام الموقع">
-    <div class="wrap"><div class="navrow">
-        <a href="#view-home" data-view-link="home">الرئيسية</a>
-        <a href="#view-products" data-view-link="products">منتجات</a>
-        <a href="#view-stores" data-view-link="stores">المتاجر<span class="cnt">1</span></a>
-        <a href="#view-how" data-view-link="how">كيف يعمل</a>
-        <a href="#view-join" data-view-link="join">انضم إلينا</a>
-        <a href="#view-contact" data-view-link="contact">تواصل معنا</a>
-    </div></div>
-  </nav>
   <div class="mobilemenu" id="mobileMenu" aria-label="قائمة أقسام الموقع">
     <a href="#view-home" data-view-link="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>الرئيسية</a>
     <a href="#view-products" data-view-link="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>منتجات</a>
-    <a href="#view-stores" data-view-link="stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9.5 20v-5.5h5V20"/></svg>المتاجر<span class="cnt">1</span></a>
+    <a href="#view-stores" data-view-link="stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9.5 20v-5.5h5V20"/></svg>المتاجر</a>
     <a href="#view-how" data-view-link="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9 13 2 2 4-4"/></svg>كيف يعمل</a>
     <a href="#view-join" data-view-link="join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M17.5 14.2a6.5 6.5 0 0 1 4 5.8"/></svg>انضم إلينا</a>
     <a href="#view-contact" data-view-link="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>تواصل معنا</a>
@@ -547,18 +940,35 @@ html:not(.js) #storeNav{display:none}
 <main class="wrap">
   <!-- ===== الرئيسية ===== -->
   <div class="view active" id="view-home">
-    <div class="pagehero"><div class="panel">
+    <section class="hero-model">
       <div>
-        <span class="kicker">من قلب دنقلا، ليك إنت</span>
-        <h1>سوقك أقرب<br><span>لباب بيتك.</span></h1>
-        <p class="lead">كل الحاجات البتحتاجها من سوق دنقلا، في مكان واحد. اختار طلبك ونحن نأكد ليك التوفر والسعر ورسوم التوصيل قبل التنفيذ، ونوصلو لحد عندك، والدفع عند الاستلام.</p>
-        <div class="herobtns">
-          <a class="btn btn-orange" href="#view-products" data-view-link="products">ابدأ التسوق</a>
-          <a class="btn btn-ghost" href="#view-how" data-view-link="how">كيف ببو ماركت بيشتغل؟</a>
+        <span class="chip-model"><span></span>من قلب دنقلا، ليك إنت</span>
+        <h1>سوقك أقرب<br><em>لباب بيتك.</em></h1>
+        <p class="lead">كل الحاجات البتحتاجها من سوق دنقلا، في مكان واحد. اختار طلبك ونحن نأكد ليك التفاصيل ونوصلو لحد عندك.</p>
+        <div class="herobtns hero-buttons">
+          <a class="btn btn-orange" href="#view-products" data-view-link="products">ابدأ التسوّق <span aria-hidden="true">←</span></a>
+          <a class="btn btn-ghost" href="#view-how" data-view-link="how"><span class="play" aria-hidden="true">▶</span> كيف ببو ماركت بيشتغل؟</a>
+        </div>
+        <div class="hero-perks">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg> توصيل داخل دنقلا</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg> الدفع عند الاستلام</span>
         </div>
       </div>
-      <img class="heroimg" src="img/fb9b99b05356.jpeg" alt="سلة بقالة مليانة بمنتجات السوق">
-    </div></div>
+      <div class="hero-visual">
+        <div class="hero-image">
+          <img src="img/fb9b99b05356.jpeg" alt="سلة من منتجات السوق">
+          <div class="image-label"><span class="bagic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></span><div><strong>من سوقنا لي بيتك</strong><small>بكل سهولة وراحة</small></div><span class="spark" aria-hidden="true">✦</span></div>
+        </div>
+        <div class="floating"><span aria-hidden="true">✦</span><div><strong>أهلاً بيك في ببو!</strong><small>كل طلب، باهتمام.</small></div></div>
+        <span class="star" aria-hidden="true">✳</span>
+      </div>
+    </section>
+    <section class="trust" aria-label="مزايا ببو ماركت">
+      <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h12v11h-12z"/><path d="M14.5 10h4l3 3.5V17h-7"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg></span><div><strong>توصيل داخل دنقلا</strong><small>لحد باب بيتك</small></div></div>
+      <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span><div><strong>الدفع عند الاستلام</strong><small>ما بتدفع مقدّماً</small></div></div>
+      <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg></span><div><strong>طلبك واضح</strong><small>نأكد السعر والتوفر أولاً</small></div></div>
+      <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span><div><strong>قريبين منك</strong><small>تواصل مباشر عبر واتساب</small></div></div>
+    </section>
     <section class="installcard" id="installCard" aria-label="تثبيت تطبيق ببو ماركت">
       <img class="appicon" src="icons/icon-192.png" alt="أيقونة تطبيق ببو ماركت" width="84" height="84">
       <div class="txt">
@@ -579,156 +989,115 @@ html:not(.js) #storeNav{display:none}
       </div>
     </section>
     <noscript><style>#installCard{display:none}</style></noscript>
-    <div class="featgrid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h12v11h-12z"/><path d="M14.5 10h4l3 3.5V17h-7"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg></div><h3>توصيل داخل دنقلا</h3><p>لحد باب بيتك، من سوق مدينتك ذاتو.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></div><h3>الدفع عند الاستلام</h3><p>ما بتدفع مقدماً؛ تدفع نقداً لما يوصلك طلبك.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg></div><h3>طلبك واضح</h3><p>نأكد السعر والتوفر ورسوم التوصيل أولاً، قبل ما نشتري أي حاجة.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h3>قريبين منك</h3><p>تواصل مباشر عبر واتساب، نرد عليك ونرتب طلبك معاك.</p></div>
-    </div>
-    <section class="block" aria-label="أقسام التسوق">
-      <div class="secbar"><h2>اتسوّق على كيفك</h2><span class="sub">كل البتحتاجو في مكان واحد — اختار القسم، وخلي الباقي علينا</span></div>
+    <section class="section-model" aria-label="أقسام التسوق">
+      <div class="heading">
+        <div><span class="eyebrow">كل البتحتاجو في مكان</span><h2>اتسوّق على كيفك <em>✳</em></h2><p>اختار القسم، وخلي الباقي علينا.</p></div>
+        <a class="link" href="#view-products" data-view-link="products">كل المنتجات <span aria-hidden="true">←</span></a>
+      </div>
       <div class="catcards">
-        <button class="catcard c-grocery" type="button" data-gocat="بقالة"><span class="tagline">لبيتك ومطبخك</span><h3>بقالة</h3><span class="go">اكتشف المنتجات ←</span><img src="img/fd3236adb818.jpeg" alt="" loading="lazy"></button>
-        <button class="catcard c-care" type="button" data-gocat="عناية شخصية"><span class="tagline">دلع نفسك</span><h3>عناية شخصية</h3><span class="go">اكتشف المنتجات ←</span><img src="img/befddd5877b5.jpeg" alt="" loading="lazy"></button>
-        <button class="catcard c-drinks" type="button" data-gocat="مشروبات"><span class="tagline">مزاجك اليومي</span><h3>مشروبات</h3><span class="go">اكتشف المنتجات ←</span><img src="img/0d1be3e15e13.jpeg" alt="" loading="lazy"></button>
-        <button class="catcard c-clothes" type="button" data-gocat="ملبوسات"><span class="tagline">ستايلك عليك</span><h3>ملبوسات</h3><span class="go">اكتشف المنتجات ←</span><img src="img/anim-hoodie-ai-orange.jpg" alt="" loading="lazy"></button>
+        <button class="catcard c-grocery" type="button" data-gocat="بقالة"><span class="txt"><span class="tagline">لبيتك ومطبخك</span><h3>بقالة</h3><span class="go">اكتشف المنتجات ←</span></span><img src="img/0cb2817c688f.jpeg" alt="" loading="lazy"></button>
+        <button class="catcard c-care" type="button" data-gocat="عناية شخصية"><span class="txt"><span class="tagline">دلع نفسك</span><h3>عناية شخصية</h3><span class="go">اكتشف المنتجات ←</span></span><img src="img/befddd5877b5.jpeg" alt="" loading="lazy"></button>
+        <button class="catcard c-drinks" type="button" data-gocat="مشروبات"><span class="txt"><span class="tagline">مزاجك اليومي</span><h3>مشروبات</h3><span class="go">اكتشف المنتجات ←</span></span><img src="img/0d1be3e15e13.jpeg" alt="" loading="lazy"></button>
+        <button class="catcard c-clothes" type="button" data-gocat="ملبوسات"><span class="txt"><span class="tagline">ستايلك عليك</span><h3>ملبوسات</h3><span class="go">اكتشف المنتجات ←</span></span><img src="img/anim-hoodie-ai-orange.jpg" alt="" loading="lazy"></button>
       </div>
     </section>
-    <section class="block">
-      <div class="secbar"><h2>اطلب في 3 خطوات بسيطة</h2><span class="sub">من وصف المنتج لحد باب بيتك</span></div>
-      <div class="bigsteps">
-        <div class="bigstep"><div class="num">1</div><h3>صف المنتج أو أرفق صورته</h3><p>حدّد ما تحتاجه والكمية، ويمكنك اختيار متجر مفضّل.</p></div>
-        <div class="bigstep"><div class="num">2</div><h3>سجّل تفاصيل التوصيل</h3><p>أضف اسمك ورقمك والعنوان، ثم سجّل الطلب للمراجعة.</p></div>
-        <div class="bigstep"><div class="num">3</div><h3>أكّد الطلب معنا</h3><p>أرسل رسالة واتساب؛ نؤكد التوفر والمبلغ والوقت المناسب للتوصيل.</p></div>
+    <section class="section-model" aria-label="اختيارات ببو">
+      <div class="heading">
+        <div><span class="eyebrow">مختارة ليك بعناية</span><h2>اختيارات ببو <em>✳</em></h2><p>حاجات من السوق ممكن تعجبك.</p></div>
+        <a class="link" href="#view-products" data-view-link="products">شوف الكل <span aria-hidden="true">←</span></a>
       </div>
-      <div class="morewrap"><a class="btn btn-navy" href="#view-how" data-view-link="how">شوف كيف يعمل بالتفصيل</a></div>
+      <div class="grid" id="hotGrid"></div>
+    </section>
+    <section class="steps-section" aria-label="خطوات الطلب">
+      <div class="heading">
+        <div><span class="eyebrow">بسيطة وساهلة</span><h2>طلبك في ٣ خطوات</h2></div>
+        <a class="link" href="#view-how" data-view-link="how">كيف نعمل؟ <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="steps-model">
+        <div><b>01</b><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></span><h3>اختار من السوق</h3><p>تصفّح الأقسام وأضف الحاجات البتحتاجها للسلة.</p></div>
+        <div><b>02</b><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span><h3>أكد معانا</h3><p>أرسل طلبك في واتساب ونراجع التوفر والسعر والتوصيل.</p></div>
+        <div><b>03</b><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><h3>استلم وادفع</h3><p>بعد الاتفاق، طلبك بيوصلك والدفع عند الاستلام.</p></div>
+      </div>
+    </section>
+    <section class="custom" aria-label="طلب خاص">
+      <div>
+        <span class="eyebrow">ما لقيت طلبك؟</span>
+        <h2>السوق كبير، ونحن بنساعدك.</h2>
+        <p>اكتب لينا محتاج شنو، أو أرسل صورة المنتج في واتساب ونسأل عنو.</p>
+        <div class="custom-input">
+          <input id="homeDescribeText" type="text" placeholder="مثلاً: داير قهوة بنوع معين…">
+          <button id="homeDescribeBtn" type="button">أرسل طلبك <span aria-hidden="true">←</span></button>
+        </div>
+        <button class="photobtn" id="homePhotoBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>اطلب بالصورة واتساب</button>
+        <small>الصورة ترفق يدوياً بعد فتح واتساب.</small>
+      </div>
+      <div class="custom-art" aria-hidden="true">✳<span>من السوق<br>لباب بيتك</span></div>
     </section>
   </div>
 
   <!-- ===== المنتجات ===== -->
-  <div class="view" id="view-products">
-
-  <div class="hero">
-    <div class="herogrid">
-      <div class="heromain" id="heroMain">
-        <div class="heroslide active">
-          <div>
-            <span class="kicker">اختيارات ببو</span>
-            <h1>منتجات ببو ماركت<br><span>بصورها الحقيقية</span></h1>
-            <p>بقالة وعناية شخصية ومشروبات وملبوسات متحركة من سوق دنقلا. اختر منتجاتك، ونأكد ليك التوفر والسعر النهائي في واتساب قبل ما نشتري، والدفع عند الاستلام.</p>
-            <div class="herobtns">
-              <button class="btn btn-orange" type="button" data-gocat="الكل">تسوّق كل المنتجات</button>
-              <span class="heroprice">السعر يُؤكَّد في واتساب<small>قبل تنفيذ الطلب، من غير مفاجآت</small></span>
-            </div>
-          </div>
-          <img class="heroimg" src="img/0cb2817c688f.jpeg" alt="قرع كرسبي — شرائح قرع مقلي">
-        </div>
-        <div class="heroslide">
-          <div>
-            <span class="kicker">عناية شخصية</span>
-            <h2>غسولات وكريمات<br><span>لعنايتك اليومية</span></h2>
-            <p>نيتروجينا وجونسون وكارسيل وغيرها، بصور المنتجات نفسها. أضفها لسلتك ونأكد السعر والتوفر قبل الشراء.</p>
-            <div class="herobtns">
-              <button class="btn btn-orange" type="button" data-gocat="عناية شخصية">تسوّق العناية الشخصية</button>
-            </div>
-          </div>
-          <img class="heroimg" src="img/befddd5877b5.jpeg" alt="غسول نيتروجينا فيزيبلي كلير">
-        </div>
-        <div class="heroslide">
-          <div>
-            <span class="kicker">بقالة ومشروبات</span>
-            <h2>زبادي ولبن وقهوة<br><span>وصلصات لبيتك</span></h2>
-            <p>جهينة وكليم وصوصات السعادة وقرع كرسبي، نجهّزها ليك من السوق ونوصّلها لباب بيتك داخل دنقلا.</p>
-            <div class="herobtns">
-              <button class="btn btn-orange" type="button" data-gocat="بقالة">تسوّق البقالة</button>
-            </div>
-          </div>
-          <img class="heroimg" src="img/31756c637ab0.jpeg" alt="زبادي جهينة طبيعي ولايت">
-        </div>
-        <div class="herodots" id="heroDots" aria-label="شرائح البانر"><button type="button" aria-label="الشريحة 1" class="active"></button><button type="button" aria-label="الشريحة 2"></button><button type="button" aria-label="الشريحة 3"></button></div>
-      </div>
-      <div class="heroside" id="heroSide"><div class="sidecard"><img src="img/31756c637ab0.jpeg" alt="زبادي جهينة — طبيعي ولايت" loading="lazy"><div><h3>زبادي جهينة — طبيعي ولايت</h3><span class="unit">علبة زبادي</span><br><span class="price">السعر يُؤكَّد في واتساب</span><br><button class="miniadd" type="button" data-add="juhayna">أضف إلى السلة</button></div></div><div class="sidecard"><img src="img/323823244c7c.jpeg" alt="لبن كليم قليل الدسم" loading="lazy"><div><h3>لبن كليم قليل الدسم</h3><span class="unit">علبة لبن بودرة</span><br><span class="price">السعر يُؤكَّد في واتساب</span><br><button class="miniadd" type="button" data-add="klim">أضف إلى السلة</button></div></div><div class="sidecard"><img src="img/befddd5877b5.jpeg" alt="غسول نيتروجينا فيزيبلي كلير" loading="lazy"><div><h3>غسول نيتروجينا فيزيبلي كلير</h3><span class="unit">غسول وجه يومي</span><br><span class="price">السعر يُؤكَّد في واتساب</span><br><button class="miniadd" type="button" data-add="neut-orange">أضف إلى السلة</button></div></div></div>
+  <div class="view catalog-page" id="view-products">
+    <nav class="crumb" aria-label="مسار التنقل"><a href="#view-home" data-view-link="home">الرئيسية</a><span aria-hidden="true">‹</span><span>المنتجات</span></nav>
+    <div class="catalog-head">
+      <div><span class="eyebrow">سوق دنقلا بين إيديك</span><h1>كل الحاجات البتحبها <em>✳</em></h1><p>تسوّق من أقسامنا، والتوفر والأسعار النهائية بنأكدها معاك قبل الشراء.</p></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
     </div>
-    <div class="strip4" id="strip4"><div class="sidecard"><img src="img/fd3236adb818.jpeg" alt="صلصات وصوصات السعادة" loading="lazy"><div><h3>صلصات وصوصات السعادة</h3><span class="unit">صلصة طماطم، كاتشب، خردل…</span><br><span class="price">السعر يُؤكَّد في واتساب</span><br><button class="miniadd" type="button" data-add="alsaada">أضف إلى السلة</button></div></div><div class="sidecard"><img src="img/0d1be3e15e13.jpeg" alt="بن قهوة" loading="lazy"><div><h3>بن قهوة</h3><span class="unit">كيس بن</span><br><span class="price">السعر يُؤكَّد في واتساب</span><br><button class="miniadd" type="button" data-add="coffee">أضف إلى السلة</button></div></div><div class="sidecard"><img src="img/a84d2378b1e4.jpeg" alt="ماسك كارسيل كولاجين للشعر" loading="lazy"><div><h3>ماسك كارسيل كولاجين للشعر</h3><span class="unit">عبوة 500 مل</span><br><span class="price">السعر يُؤكَّد في واتساب</span><br><button class="miniadd" type="button" data-add="karseell">أضف إلى السلة</button></div></div><div class="sidecard"><img src="img/9a02c058065c.jpeg" alt="غسول جسم جونسون فيتا ريتش" loading="lazy"><div><h3>غسول جسم جونسون فيتا ريتش</h3><span class="unit">عبوة 250 مل</span><br><span class="price">السعر يُؤكَّد في واتساب</span><br><button class="miniadd" type="button" data-add="johnson">أضف إلى السلة</button></div></div></div>
-  </div>
-
-  <section class="block" id="hot">
-    <div class="secbar">
-      <h2>
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 1.5s.8 3-1.2 5.6C10.6 9.3 9 10.6 9 13a3.2 3.2 0 0 0 6.4 0c0-1-.4-1.9-1-2.8 2.3 1.2 3.6 3.3 3.6 5.8a6 6 0 0 1-12 0c0-4.6 3.4-6.7 5.2-9.4 1.2-1.8 2-3.6 2.3-5.1Z"/></svg>
-        اختيارات ببو
-      </h2>
-      <span class="sub">حاجات من السوق ممكن تعجبك — السعر يُؤكَّد في واتساب قبل التنفيذ</span>
+    <div class="controls">
+      <form class="searchbox" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="بتفتش على شنو؟ ابحث عن منتج..." aria-label="ابحث عن منتج">
+        <button type="submit">بحث</button>
+      </form>
+      <label class="sort">ترتيب
+        <select id="sortSelect" aria-label="ترتيب المنتجات">
+          <option value="picked">المختارة أولاً</option>
+          <option value="name">الاسم</option>
+          <option value="price">السعر الأقل</option>
+        </select>
+      </label>
     </div>
-    <div class="grid" id="hotGrid"><article class="card"><span class="badge hot">اختيار ببو</span><button class="fav" type="button" data-fav="pumpkin" aria-label="أضف قرع كرسبي — شرائح قرع مقلي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/0cb2817c688f.jpeg" alt="قرع كرسبي — شرائح قرع مقلي" loading="lazy"><span class="cat">بقالة</span><h3>قرع كرسبي — شرائح قرع مقلي</h3><span class="unit">علبة 200 غرام</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="pumpkin">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="juhayna" aria-label="أضف زبادي جهينة — طبيعي ولايت للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/31756c637ab0.jpeg" alt="زبادي جهينة — طبيعي ولايت" loading="lazy"><span class="cat">بقالة</span><h3>زبادي جهينة — طبيعي ولايت</h3><span class="unit">علبة زبادي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="juhayna">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="alsaada" aria-label="أضف صلصات وصوصات السعادة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/fd3236adb818.jpeg" alt="صلصات وصوصات السعادة" loading="lazy"><span class="cat">بقالة</span><h3>صلصات وصوصات السعادة</h3><span class="unit">صلصة طماطم، كاتشب، خردل…</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="alsaada">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="klim" aria-label="أضف لبن كليم قليل الدسم للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/323823244c7c.jpeg" alt="لبن كليم قليل الدسم" loading="lazy"><span class="cat">مشروبات</span><h3>لبن كليم قليل الدسم</h3><span class="unit">علبة لبن بودرة</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="klim">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="coffee" aria-label="أضف بن قهوة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/0d1be3e15e13.jpeg" alt="بن قهوة" loading="lazy"><span class="cat">مشروبات</span><h3>بن قهوة</h3><span class="unit">كيس بن</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="coffee">أضف إلى السلة</button></div></article><article class="card"><span class="badge hot">اختيار ببو</span><button class="fav" type="button" data-fav="neut-orange" aria-label="أضف غسول نيتروجينا فيزيبلي كلير للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/befddd5877b5.jpeg" alt="غسول نيتروجينا فيزيبلي كلير" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول نيتروجينا فيزيبلي كلير</h3><span class="unit">غسول وجه يومي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="neut-orange">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="neut-green" aria-label="أضف غسول نيتروجينا بور آند شاين للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/6a24b7a7ff7f.jpeg" alt="غسول نيتروجينا بور آند شاين" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول نيتروجينا بور آند شاين</h3><span class="unit">غسول ومقشر يومي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="neut-green">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="johnson" aria-label="أضف غسول جسم جونسون فيتا ريتش للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/9a02c058065c.jpeg" alt="غسول جسم جونسون فيتا ريتش" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول جسم جونسون فيتا ريتش</h3><span class="unit">عبوة 250 مل</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="johnson">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="karseell" aria-label="أضف ماسك كارسيل كولاجين للشعر للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/a84d2378b1e4.jpeg" alt="ماسك كارسيل كولاجين للشعر" loading="lazy"><span class="cat">عناية شخصية</span><h3>ماسك كارسيل كولاجين للشعر</h3><span class="unit">عبوة 500 مل</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="karseell">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="retinol" aria-label="أضف كريم عين ريتينول للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/37e939175ae6.jpeg" alt="كريم عين ريتينول" loading="lazy"><span class="cat">عناية شخصية</span><h3>كريم عين ريتينول</h3><span class="unit">عبوة 20 غرام</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="retinol">أضف إلى السلة</button></div></article></div>
-  </section>
-
-  <div class="duo">
-    <button class="duobanner navy-a" type="button" data-gocat="بقالة">
-      <img src="img/fd3236adb818.jpeg" alt="">
-      <span class="shade"></span>
-      <span class="txt">
-        <h3>قسم البقالة</h3>
-        <p>قرع كرسبي، زبادي جهينة، وصلصات وصوصات السعادة.</p>
-        <span class="go">تسوّق الآن</span>
-      </span>
-    </button>
-    <button class="duobanner navy-b" type="button" data-gocat="عناية شخصية">
-      <img src="img/6a24b7a7ff7f.jpeg" alt="">
-      <span class="shade"></span>
-      <span class="txt">
-        <h3>قسم العناية الشخصية</h3>
-        <p>غسولات وكريمات وماسك شعر، ونأكد التوفر والسعر قبل الشراء.</p>
-        <span class="go">تسوّق الآن</span>
-      </span>
-    </button>
-  </div>
-
-  <section class="block" id="catalog">
-    <div class="secbar navy">
-      <h2>كل المنتجات</h2>
-      <span class="sub" id="catalogCount">14 منتج</span>
-    </div>
-    <div class="chips" id="chips"><button class="chip active" type="button" data-cat="الكل">الكل</button><button class="chip" type="button" data-cat="بقالة">بقالة</button><button class="chip" type="button" data-cat="عناية شخصية">عناية شخصية</button><button class="chip" type="button" data-cat="مشروبات">مشروبات</button><button class="chip" type="button" data-cat="ملبوسات">ملبوسات</button></div>
-    
-    <div class="animshow" id="animShow">
-      <div class="animhead"><h3>ملبوسات متحركة</h3><span class="tag">جديد في ببو ماركت</span></div>
-      <div class="anigrid" id="animGrid"></div>
-    </div>
+  <section id="catalog" aria-label="كل المنتجات">
+    <div class="chips" id="chips"></div>
+    <div class="results"><strong>المنتجات</strong><span id="catalogCount">14 منتج</span></div>
     <div class="grid" id="catalogGrid"><article class="card"><span class="badge hot">اختيار ببو</span><button class="fav" type="button" data-fav="pumpkin" aria-label="أضف قرع كرسبي — شرائح قرع مقلي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/0cb2817c688f.jpeg" alt="قرع كرسبي — شرائح قرع مقلي" loading="lazy"><span class="cat">بقالة</span><h3>قرع كرسبي — شرائح قرع مقلي</h3><span class="unit">علبة 200 غرام</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="pumpkin">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="juhayna" aria-label="أضف زبادي جهينة — طبيعي ولايت للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/31756c637ab0.jpeg" alt="زبادي جهينة — طبيعي ولايت" loading="lazy"><span class="cat">بقالة</span><h3>زبادي جهينة — طبيعي ولايت</h3><span class="unit">علبة زبادي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="juhayna">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="alsaada" aria-label="أضف صلصات وصوصات السعادة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/fd3236adb818.jpeg" alt="صلصات وصوصات السعادة" loading="lazy"><span class="cat">بقالة</span><h3>صلصات وصوصات السعادة</h3><span class="unit">صلصة طماطم، كاتشب، خردل…</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="alsaada">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="klim" aria-label="أضف لبن كليم قليل الدسم للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/323823244c7c.jpeg" alt="لبن كليم قليل الدسم" loading="lazy"><span class="cat">مشروبات</span><h3>لبن كليم قليل الدسم</h3><span class="unit">علبة لبن بودرة</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="klim">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="coffee" aria-label="أضف بن قهوة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/0d1be3e15e13.jpeg" alt="بن قهوة" loading="lazy"><span class="cat">مشروبات</span><h3>بن قهوة</h3><span class="unit">كيس بن</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="coffee">أضف إلى السلة</button></div></article><article class="card"><span class="badge hot">اختيار ببو</span><button class="fav" type="button" data-fav="neut-orange" aria-label="أضف غسول نيتروجينا فيزيبلي كلير للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/befddd5877b5.jpeg" alt="غسول نيتروجينا فيزيبلي كلير" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول نيتروجينا فيزيبلي كلير</h3><span class="unit">غسول وجه يومي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="neut-orange">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="neut-green" aria-label="أضف غسول نيتروجينا بور آند شاين للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/6a24b7a7ff7f.jpeg" alt="غسول نيتروجينا بور آند شاين" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول نيتروجينا بور آند شاين</h3><span class="unit">غسول ومقشر يومي</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="neut-green">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="johnson" aria-label="أضف غسول جسم جونسون فيتا ريتش للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/9a02c058065c.jpeg" alt="غسول جسم جونسون فيتا ريتش" loading="lazy"><span class="cat">عناية شخصية</span><h3>غسول جسم جونسون فيتا ريتش</h3><span class="unit">عبوة 250 مل</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="johnson">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="karseell" aria-label="أضف ماسك كارسيل كولاجين للشعر للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/a84d2378b1e4.jpeg" alt="ماسك كارسيل كولاجين للشعر" loading="lazy"><span class="cat">عناية شخصية</span><h3>ماسك كارسيل كولاجين للشعر</h3><span class="unit">عبوة 500 مل</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="karseell">أضف إلى السلة</button></div></article><article class="card"><button class="fav" type="button" data-fav="retinol" aria-label="أضف كريم عين ريتينول للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/37e939175ae6.jpeg" alt="كريم عين ريتينول" loading="lazy"><span class="cat">عناية شخصية</span><h3>كريم عين ريتينول</h3><span class="unit">عبوة 20 غرام</span><div class="pricerow"><span class="price">السعر يُؤكَّد في واتساب</span><span class="pdate">التوفر والسعر النهائي يُؤكَّدان قبل الشراء</span><button class="addbtn" type="button" data-add="retinol">أضف إلى السلة</button></div></article></div>
     <div class="morewrap"><button class="morebtn" id="moreBtn" type="button">عرض المزيد</button></div>
   </section>
 
-  <section class="block" id="orderSteps">
-    <div class="howgrid">
-      <div class="howcard">
-        <h2>كيف تطلب من ببو ماركت؟</h2>
-        <div class="steps">
-          <div class="step"><div class="num">1</div><h3>اختر منتجاتك</h3><p>أضفها للسلة، أو أوصف طلبك، أو أرسل صورته</p></div>
-          <div class="step"><div class="num">2</div><h3>أرسل واتساب</h3><p>طلبك بيصلنا جاهزاً مع حيّك ومنتجاتك</p></div>
-          <div class="step"><div class="num">3</div><h3>نأكد السعر</h3><p>نتأكد من التوفر والسعر النهائي قبل الشراء</p></div>
-          <div class="step"><div class="num">4</div><h3>استلم وادفع</h3><p>التوصيل لبابك والدفع عند الاستلام</p></div>
-        </div>
-      </div>
-      <div class="howcard describe">
-        <h2>ما لقيت طلبك؟ أوصفو أو صوّرو لينا</h2>
+  <section class="custom" id="orderSteps" aria-label="طلب خاص">
+      <div>
+        <span class="eyebrow">ما لقيت طلبك؟</span>
+        <h2>السوق كبير، ونحن بنساعدك.</h2>
         <p>اكتب أي حاجة محتاجها من السوق، أو أرسل صورة المنتج ذاتو، حتى لو ما موجود في الصفحة، ونرد عليك بالتوفر والسعر.</p>
-        <textarea id="describeText" placeholder="مثال: عايز علبة صلصة، وغسول وجه، وكيس بن… (اختياري لو حترسل صورة)"></textarea>
-        <div class="btnrow">
-          <button class="btn btn-wa" id="describeBtn" type="button">أرسل بالوصف واتساب</button>
-          <button class="btn btn-photo" id="photoBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>اطلب بالصورة واتساب</button>
+        <div class="custom-input">
+          <textarea id="describeText" rows="1" placeholder="مثال: عايز علبة صلصة، وغسول وجه، وكيس بن…"></textarea>
+          <button id="describeBtn" type="button">أرسل بالوصف واتساب <span aria-hidden="true">←</span></button>
         </div>
-        <p class="hint">طلب الصورة: اضغط الزر، حيفتح واتساب برسالة جاهزة، أرفق صورة المنتج من علامة المشبك أو الكاميرا وأرسلها مع الرسالة.</p>
+        <button class="photobtn" id="photoBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>اطلب بالصورة واتساب</button>
+        <small>طلب الصورة: اضغط الزر، حيفتح واتساب برسالة جاهزة، أرفق صورة المنتج من علامة المشبك أو الكاميرا وأرسلها مع الرسالة.</small>
       </div>
-    </div>
+      <div class="custom-art" aria-hidden="true">✳<span>من السوق<br>لباب بيتك</span></div>
   </section>
 
   </div><!-- /view-products -->
 
+  <!-- ===== المفضلة ===== -->
+  <div class="view catalog-page" id="view-favorites">
+    <nav class="crumb" aria-label="مسار التنقل"><a href="#view-home" data-view-link="home">الرئيسية</a><span aria-hidden="true">‹</span><span>المفضلة</span></nav>
+    <div class="catalog-head">
+      <div><span class="eyebrow">اختياراتك خلال الجلسة</span><h1>مفضّلتك <em>✳</em></h1><p>كل المنتجات العجبتك في مكان واحد.</p></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <div class="grid" id="favGrid"></div>
+  </div>
+
   <!-- ===== المتاجر ===== -->
-  <div class="view" id="view-stores">
-    <section class="block">
-      <div class="secbar"><h2>المتاجر المتاحة</h2><span class="sub">نؤكد توفر المنتجات والسعر النهائي معك قبل تنفيذ الطلب</span></div>
+  <div class="view catalog-page" id="view-stores">
+    <nav class="crumb" aria-label="مسار التنقل"><a href="#view-home" data-view-link="home">الرئيسية</a><span aria-hidden="true">‹</span><span>المتاجر</span></nav>
+    <div class="catalog-head">
+      <div><span class="eyebrow">من سوق دنقلا</span><h1>متاجر قريبة منك <em>✳</em></h1><p>تسوّق من المتاجر المحلية، ونحن نساعدك في تأكيد الطلب.</p></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <section aria-label="المتاجر المتاحة">
       <div class="storecard">
         <img class="storeimg" src="img/301e08c41c70.jpeg" alt="ملابس رياضية من مارادونا للملبوسات">
         <div class="storeinfo">
@@ -737,36 +1106,33 @@ html:not(.js) #storeNav{display:none}
           <p>ملابس رياضية رجالية — حي الرملة، جوار برج سوداني، دنقلا.</p>
           <p>الأسعار المعروضة هي أسعار المتجر، ونؤكد معك التوفر والمقاس ورسوم التوصيل في واتساب قبل تنفيذ الطلب، والدفع عند الاستلام.</p>
           <div class="herobtns">
-            <a class="btn btn-orange" href="https://wa.me/249991974489?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D8%A8%D9%88%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%85%D9%86%20%D9%85%D8%A7%D8%B1%D8%A7%D8%AF%D9%88%D9%86%D8%A7%20%D9%84%D9%84%D9%85%D9%84%D8%A8%D9%88%D8%B3%D8%A7%D8%AA." target="_blank" rel="noopener">اسألنا واتساب عن منتج</a>
+            <a class="btn btn-orange" href="https://wa.me/249991974489?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A8%D8%A8%D9%88%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%85%D9%86%20%D9%85%D8%A7%D8%B1%D8%A7%D8%AF%D9%88%D9%86%D8%A7%20%D9%84%D9%84%D9%85%D9%84%D8%A8%D9%88%D8%B3%D8%A7%D8%AA." target="_blank" rel="noopener">اسأل عن المتجر ↗</a>
             <a class="btn btn-ghost" href="#view-join" data-view-link="join">عندك محل؟ سجّلو معنا</a>
           </div>
         </div>
       </div>
-      <div class="secbar navy"><h2>منتجات مارادونا للملبوسات</h2><span class="sub" id="storeCount">13 منتج بأسعار المتجر</span></div>
+      <div class="results"><strong>منتجات مارادونا</strong><span id="storeCount">13 منتج بأسعار المتجر</span></div>
       <div class="grid" id="storeGrid"><article class="card"><button class="fav" type="button" data-fav="maradona-1" aria-label="أضف قميص ريال مدريد للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/1ddf688aa431.jpeg" alt="قميص ريال مدريد" loading="lazy"><span class="cat">ملبوسات</span><h3>قميص ريال مدريد</h3><span class="unit">أزرق — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-2" aria-label="أضف قميص سانتوس للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/dd7034f70846.jpeg" alt="قميص سانتوس" loading="lazy"><span class="cat">ملبوسات</span><h3>قميص سانتوس</h3><span class="unit">أبيض — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-3" aria-label="أضف قميص مزخرف أفريقي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/1f31d38e8825.jpeg" alt="قميص مزخرف أفريقي" loading="lazy"><span class="cat">ملبوسات</span><h3>قميص مزخرف أفريقي</h3><span class="unit">أبيض مزخرف — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-4" aria-label="أضف قميص نيجيريا للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/4cb4f88f0177.jpeg" alt="قميص نيجيريا" loading="lazy"><span class="cat">ملبوسات</span><h3>قميص نيجيريا</h3><span class="unit">أبيض وأخضر — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-5" aria-label="أضف قميص ريال مدريد كلاسيكي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/e1406e2307ea.jpeg" alt="قميص ريال مدريد كلاسيكي" loading="lazy"><span class="cat">ملبوسات</span><h3>قميص ريال مدريد كلاسيكي</h3><span class="unit">أبيض — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-6" aria-label="أضف قميص البرازيل رقم 9 للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/6b74f710daae.jpeg" alt="قميص البرازيل رقم 9" loading="lazy"><span class="cat">ملبوسات</span><h3>قميص البرازيل رقم 9</h3><span class="unit">أصفر — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-7" aria-label="أضف بلوفر الأرجنتين للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/d18be0a4e53e.jpeg" alt="بلوفر الأرجنتين" loading="lazy"><span class="cat">ملبوسات</span><h3>بلوفر الأرجنتين</h3><span class="unit">بيج وسماوي — مارادونا للملبوسات</span><div class="pricerow"><span class="price">55,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-8" aria-label="أضف بلوفر ألمانيا للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/144cf32fed92.jpeg" alt="بلوفر ألمانيا" loading="lazy"><span class="cat">ملبوسات</span><h3>بلوفر ألمانيا</h3><span class="unit">أبيض وأسود — مارادونا للملبوسات</span><div class="pricerow"><span class="price">55,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-9" aria-label="أضف ترينق أديداس للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/ead7f9e0724e.jpeg" alt="ترينق أديداس" loading="lazy"><span class="cat">ملبوسات</span><h3>ترينق أديداس</h3><span class="unit">رمادي وألوان أخرى — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-10" aria-label="أضف ترينق نايكي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/373c7771e7ca.jpeg" alt="ترينق نايكي" loading="lazy"><span class="cat">ملبوسات</span><h3>ترينق نايكي</h3><span class="unit">أزرق وألوان أخرى — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-11" aria-label="أضف شرابات نص للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/820c8aa8ec63.jpeg" alt="شرابات نص" loading="lazy"><span class="cat">ملبوسات</span><h3>شرابات نص</h3><span class="unit">ألوان متعددة — مارادونا للملبوسات</span><div class="pricerow"><span class="price">15,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-12" aria-label="أضف شبشب رياضي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/36f7a49107bb.jpeg" alt="شبشب رياضي" loading="lazy"><span class="cat">ملبوسات</span><h3>شبشب رياضي</h3><span class="unit">كحلي — مارادونا للملبوسات</span><div class="pricerow"><span class="price">45,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article><article class="card"><button class="fav" type="button" data-fav="maradona-13" aria-label="أضف شنطة تمارين تشيلسي للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"></path></svg></button><img class="pimg" src="img/f55f43bf8b23.jpeg" alt="شنطة تمارين تشيلسي" loading="lazy"><span class="cat">ملبوسات</span><h3>شنطة تمارين تشيلسي</h3><span class="unit">أسود وذهبي — مارادونا للملبوسات</span><div class="pricerow"><span class="price">35,000 جنيه</span><span class="pdate">نؤكد التوفر والمقاس قبل تنفيذ الطلب</span><button class="addbtn" type="button" disabled="">المتجر مغلق حالياً</button></div></article></div>
     </section>
   </div>
 
-  <!-- ===== كيف يعمل ===== -->
-  <div class="view" id="view-how">
-    <section class="block">
-      <div class="secbar"><h2>اطلب في 3 خطوات بسيطة</h2><span class="sub">كيف يعمل ببو ماركت؟</span></div>
-      <div class="bigsteps">
-        <div class="bigstep"><div class="num">1</div><h3>صف المنتج أو أرفق صورته</h3><p>حدّد ما تحتاجه والكمية، ويمكنك اختيار متجر مفضّل. أو اختر من قسم «منتجات» وأضف للسلة مباشرة.</p></div>
-        <div class="bigstep"><div class="num">2</div><h3>سجّل تفاصيل التوصيل</h3><p>أضف اسمك ورقمك والعنوان، ثم سجّل الطلب للمراجعة. في السلة تكفي كتابة حيّك داخل دنقلا.</p></div>
-        <div class="bigstep"><div class="num">3</div><h3>أكّد الطلب معنا</h3><p>أرسل رسالة واتساب؛ نؤكد التوفر والمبلغ والوقت المناسب للتوصيل قبل التنفيذ، والدفع عند الاستلام.</p></div>
-      </div>
-      <div class="loccard">
-        <div><h3>جاهز تطلب؟</h3><p>ابدأ من المنتجات، أو أوصف طلبك أو أرسل صورته ونجهّزو ليك من السوق.</p></div>
-        <a class="btn btn-orange" href="#view-products" data-view-link="products">ابدأ الطلب</a>
-      </div>
-    </section>
+  <!-- ===== كيف نعمل ===== -->
+  <div class="view info-page" id="view-how">
+    <nav class="crumb" aria-label="مسار التنقل"><a href="#view-home" data-view-link="home">الرئيسية</a><span aria-hidden="true">‹</span><span>كيف نعمل؟</span></nav>
+    <div class="intro"><span class="eyebrow">من السوق لباب بيتك</span><h1>الطلب ساهل مع ببو <em>✳</em></h1><p>من أول اختيار لحد ما تستلم، بنكون معاك خطوة بخطوة.</p></div>
+    <div class="steps-model large">
+      <div><b>01</b><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></span><h3>اختار أو أوصف</h3><p>تصفّح المنتجات وأضفها للسلة، أو أوصف لينا طلبك في واتساب وأرفق صورتو هناك.</p></div>
+      <div><b>02</b><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span><h3>أرسل وأكّد</h3><p>أرسل الرسالة. نأكد التوفر والأسعار ورسوم التوصيل معاك قبل التنفيذ.</p></div>
+      <div><b>03</b><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><h3>استلم طلبك</h3><p>بعد موافقتك نرتّب التوصيل داخل دنقلا، والدفع نقداً عند الاستلام.</p></div>
+    </div>
+    <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3Z"/><path d="m9 11.8 2.2 2.2L15.5 9.5"/></svg><div><strong>وضوح وراحة بال</strong><p>ما بنشتري أي حاجة قبل ما نأكد معاك السعر والتوفر ورسوم التوصيل.</p></div><a class="btn btn-orange" href="#view-products" data-view-link="products">ابدأ التسوق</a></div>
   </div>
 
   <!-- ===== انضم إلينا ===== -->
-  <div class="view" id="view-join">
-    <section class="block">
-      <div class="secbar"><h2>نكبر مع أهل دنقلا</h2><span class="sub">تعاون مع ببو ماركت كصاحب متجر أو مندوب توصيل</span></div>
+  <div class="view info-page" id="view-join">
+    <nav class="crumb" aria-label="مسار التنقل"><a href="#view-home" data-view-link="home">الرئيسية</a><span aria-hidden="true">‹</span><span>انضم لينا</span></nav>
+    <div class="intro"><span class="eyebrow">نكبر مع أهل دنقلا</span><h1>خلينا ننجح سوا <em>✳</em></h1><p>عندك محل أو بتشتغل في التوصيل؟ يسعدنا نتعرف عليك.</p></div>
+    <section aria-label="انضم لينا">
       <div class="joingrid">
         <div class="joincard">
           <h3>انضم كمندوب توصيل</h3>
@@ -796,9 +1162,10 @@ html:not(.js) #storeNav{display:none}
   </div>
 
   <!-- ===== تواصل معنا ===== -->
-  <div class="view" id="view-contact">
-    <section class="block">
-      <div class="secbar"><h2>تواصل معنا</h2><span class="sub">نحن هنا لخدمتك</span></div>
+  <div class="view info-page" id="view-contact">
+    <nav class="crumb" aria-label="مسار التنقل"><a href="#view-home" data-view-link="home">الرئيسية</a><span aria-hidden="true">‹</span><span>تواصل معنا</span></nav>
+    <div class="intro"><span class="eyebrow">قريبين منك</span><h1>نحن هنا عشانك <em>✳</em></h1><p>عندك سؤال عن منتج أو محتاج مساعدة؟ تواصل معانا.</p></div>
+    <section aria-label="تواصل معنا">
       <div class="contactgrid">
         <a class="contactcard" href="https://wa.me/249991974489" target="_blank" rel="noopener">
           <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></div>
@@ -826,32 +1193,32 @@ html:not(.js) #storeNav{display:none}
     <div class="footgrid">
       <div>
         <span class="footlogo"><img src="logo-navy-orange.png" alt="شعار ببو ماركت"></span>
-        <p>ببو ماركت خدمة تسوّق وتوصيل في دنقلا: نعرض بضائع شفناها في السوق، نأكد التوفر والسعر النهائي قبل تنفيذ الطلب، ونوصّل لباب بيتك والدفع عند الاستلام.</p>
+        <p>سوق دنقلا قريب منك. اختار طلبك، ونحن نأكد التفاصيل ونوصلو ليك.</p>
+        <a class="walink" href="https://wa.me/249991974489" target="_blank" rel="noopener">واتساب ↗</a>
+      </div>
+      <div>
+        <h3>اكتشف ببو</h3>
+        <ul>
+          <li><a href="#view-home" data-view-link="home">الرئيسية</a></li>
+          <li><a href="#view-products" data-view-link="products">المنتجات</a></li>
+          <li><a href="#view-stores" data-view-link="stores">المتاجر</a></li>
+          <li><a href="#view-how" data-view-link="how">كيف نعمل؟</a></li>
+        </ul>
       </div>
       <div>
         <h3>الأقسام</h3>
         <ul id="footCats"><li><button type="button" data-gocat="بقالة">بقالة</button></li><li><button type="button" data-gocat="عناية شخصية">عناية شخصية</button></li><li><button type="button" data-gocat="مشروبات">مشروبات</button></li><li><button type="button" data-gocat="ملبوسات">ملبوسات</button></li></ul>
       </div>
       <div>
-        <h3>روابط سريعة</h3>
-        <ul>
-          <li><a href="#hot">اختيارات ببو</a></li>
-          <li><a href="#catalog">كل المنتجات</a></li>
-          <li><a href="#orderSteps">كيف تطلب؟</a></li>
-          <li><a href="https://wa.me/249991974489" target="_blank" rel="noopener">تواصل واتساب</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>تواصل معنا</h3>
+        <h3>نحن قريبين منك</h3>
         <ul class="footcontact">
-          <li><span>📍</span><span>دنقلا، السودان — توصيل داخل المدينة</span></li>
-          <li><span>💬</span><span>واتساب: <b dir="ltr">+249 99 197 4489</b></span></li>
-          <li><span>💵</span><span>الدفع نقداً عند الاستلام</span></li>
-          <li><span>🧾</span><span>الأسعار ورسوم التوصيل تُؤكَّد في واتساب قبل الشراء</span></li>
+          <li>دنقلا، السودان<br><span dir="ltr">+249 99 197 4489</span></li>
+          <li><a href="#view-join" data-view-link="join">انضم لينا</a></li>
+          <li><a href="#view-contact" data-view-link="contact">تواصل معنا</a></li>
         </ul>
       </div>
     </div>
-    <div class="footbottom">© ببو ماركت — دنقلا. الأسعار والتوفر ورسوم التوصيل تُؤكَّد معك في واتساب قبل تنفيذ الطلب، والدفع عند الاستلام.</div>
+    <div class="footbottom"><span>© ببو ماركت · صنع بحب لأهل دنقلا</span><span>السعر والتوفر ورسوم التوصيل تُؤكّد قبل التنفيذ</span></div>
   </div>
 </footer>
 
@@ -868,6 +1235,7 @@ html:not(.js) #storeNav{display:none}
   </div>
   <div class="drawerbody" id="drawerBody"></div>
   <div class="drawerfoot">
+    <div class="delivery"><h3>تفاصيل التوصيل</h3><p>أكمل بياناتك عشان نرتب طلبك ونأكد معاك في واتساب.</p></div>
     <div class="drawerform">
       <div><label for="nameInput">الاسم</label>
       <input id="nameInput" type="text" placeholder="اسمك الكريم" autocomplete="name"></div>
@@ -894,7 +1262,7 @@ html:not(.js) #storeNav{display:none}
 
 <nav class="bottomnav" aria-label="تنقل سريع">
   <a href="#view-home" data-view-link="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>الرئيسية</a>
-  <a href="#view-products" data-view-link="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>المنتجات</a>
+  <a href="#view-products" data-view-link="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>تسوّق</a>
   <a href="#view-stores" data-view-link="stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6.5 4.6 3h14.8L21 6.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9.5 20v-5.5h5V20"/></svg>المتاجر</a>
   <button type="button" id="bottomFavBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>المفضلة<span class="bcount" id="bottomFavCount" hidden>0</span></button>
   <button type="button" id="bottomCartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>السلة<span class="bcount" id="bottomCartCount" hidden>0</span></button>

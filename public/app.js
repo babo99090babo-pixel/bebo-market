@@ -64,8 +64,9 @@ var cart = {};
 var favs = {};
 var activeCat = "الكل";
 var query = "";
-var shown = 10;
-var PAGE = 10;
+var shown = 14;
+var PAGE = 14;
+var sortMode = "picked";
 
 function $(id){ return document.getElementById(id); }
 function byId(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
@@ -98,31 +99,37 @@ function animStageHTML(p, big){
       + '<span class="bigword">' + esc(v.name) + '</span>' + pill
       + '<img class="shoeimg" src="' + v.img + '" alt="حذاء ' + esc(v.name) + '" loading="lazy"></div>';
   }
-  /* الصور مكدّسة وتتبدل بتلاشٍ ناعم زي بطاقة الجاكيتات بالضبط،
-     بلا صورة ثابتة في الخلفية وبلا قطعة منفصلة جنبها */
+  /* الصور مكدّسة وتتبدل بتلاشٍ ناعم، مع أسهم تنقل يدوي بين الألوان/الصور */
+  var arrows = big ? '' :
+      '<button class="animnav prev" type="button" data-anim-nav="' + p.id + '" data-dir="-1" aria-label="الصورة السابقة: ' + esc(p.name) + '">›</button>'
+    + '<button class="animnav next" type="button" data-anim-nav="' + p.id + '" data-dir="1" aria-label="الصورة التالية: ' + esc(p.name) + '">‹</button>';
   return '<div class="animstage jacketstage" data-open-anim="' + p.id + '" role="button" tabindex="0" aria-label="افتح العرض المتحرك: ' + esc(p.name) + ' — ' + esc(v.name) + '">'
     + p.variants.map(function(x,j){
         return '<img class="wornimg' + (j===i ? " active" : "") + '" src="' + x.img + '" alt="' + esc(p.name) + ' — ' + esc(x.name) + '" loading="' + (j===i ? "eager" : "lazy") + '" decoding="async">';
       }).join("")
-    + pill + '<span class="varname">' + esc(v.name) + '</span></div>';
+    + pill + arrows + '<span class="varname">' + esc(v.name) + '</span></div>';
+}
+function favBtnHTML(p){
+  return '<button class="fav' + (favs[p.id] ? " on" : "") + '" type="button" data-fav="' + p.id + '" aria-label="أضف ' + esc(p.name) + ' للمفضلة">'
+    + '<svg viewBox="0 0 24 24" fill="' + (favs[p.id] ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>';
+}
+function plusBtnHTML(p){
+  var inCart = cart[p.id] || 0;
+  if (p.store && !storeOpen) return '<button class="plus" type="button" disabled aria-label="المتجر مغلق حالياً">مغلق</button>';
+  return '<button class="plus' + (inCart ? " added" : "") + '" type="button" data-add="' + p.id + '" aria-label="أضف ' + esc(p.name) + ' إلى السلة' + (inCart ? " — في السلة " + inCart : "") + '">' + (inCart ? inCart : "+") + '</button>';
 }
 function animCardHTML(p){
-  var inCart = cart[p.id] || 0, i = animIdx(p);
+  var i = animIdx(p);
   return '<article class="card animcard" data-animcard="' + p.id + '">'
-    + '<span class="badge hot">' + esc(p.badge) + '</span>'
-    + '<button class="fav' + (favs[p.id] ? " on" : "") + '" type="button" data-fav="' + p.id + '" aria-label="أضف ' + esc(p.name) + ' للمفضلة">'
-    + '<svg viewBox="0 0 24 24" fill="' + (favs[p.id] ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button>'
-    + animStageHTML(p)
+    + '<div class="pic">' + (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') + favBtnHTML(p) + animStageHTML(p) + '</div>'
     + '<div class="animdots">' + p.variants.map(function(x,j){
         return '<button type="button" class="' + (j===i?"active":"") + '" data-anim="' + p.id + '" data-anim-i="' + j + '" aria-label="اختر ' + esc(x.name) + '"><img src="' + x.img + '" alt="" loading="lazy"></button>';
       }).join("") + '</div>'
-    
-    + '<span class="cat">' + esc(p.cat) + '</span><h3>' + esc(p.name) + '</h3>'
+    + '<div class="product-copy"><span class="cat">' + esc(p.cat) + '</span>'
+    + '<h3 class="product-name">' + esc(p.name) + '</h3>'
     + '<span class="unit">' + esc(p.variants[i].name) + ' — ' + esc(p.unit) + '</span>'
-    + '<div class="pricerow"><span class="price">' + money(p.price) + '</span>'
-    + '<span class="pdate">التوفر والمقاس والسعر النهائي يُؤكَّدون قبل الشراء</span>'
-    + '<button class="addbtn' + (inCart ? " added" : "") + '" type="button" data-add="' + p.id + '">'
-    + (inCart ? "في السلة (" + inCart + ") — أضف واحداً آخر" : "أضف إلى السلة") + '</button></div></article>';
+    + '<div class="product-foot"><div><b class="price">' + money(p.price) + '</b>'
+    + '<small>يُؤكَّد قبل الشراء</small></div>' + plusBtnHTML(p) + '</div></div></article>';
 }
 function renderAnimShow(){
   var box = $("animShow"), grid = $("animGrid");
@@ -174,13 +181,31 @@ function openAnimModal(id){
   if (closeBtn) closeBtn.focus();
 }
 function closeAnimModal(){
-  if (!animModalId) return;
-  animModalId = null;
+  if (!animModalId && !productModalId) return;
+  animModalId = null; productModalId = null;
   clearInterval(animModalTimer);
   $("animModal").hidden = true;
   document.body.style.overflow = "";
-  renderAnimShow();
-  if (activeCat === "ملبوسات" || query) renderCatalog();
+  renderHot(); renderCatalog(); renderFavs();
+}
+var productModalId = null;
+function openProductModal(id){
+  var p = byId(id); if (!p) return;
+  productModalId = id;
+  var inCart = cart[p.id] || 0;
+  $("animModalBox").innerHTML =
+      '<div class="animmodal-head"><div><span class="eyebrow">' + esc(p.cat) + '</span><h3>' + esc(p.name) + '</h3>'
+    + '<span class="unit">' + esc(p.unit) + '</span></div>'
+    + '<button class="animmodal-close" type="button" data-close-anim aria-label="إغلاق">✕</button></div>'
+    + '<img class="modalprod-img" src="' + p.img + '" alt="' + esc(p.name) + '">'
+    + '<div class="animmodal-foot"><span class="price">' + money(p.price) + '</span>'
+    + (p.store && !storeOpen
+        ? '<button class="addbtn" type="button" disabled>المتجر مغلق حالياً</button>'
+        : '<button class="addbtn' + (inCart ? " added" : "") + '" type="button" data-add="' + p.id + '">'
+          + (inCart ? "في السلة (" + inCart + ") — أضف واحداً آخر" : "أضف إلى السلة") + '</button>')
+    + '</div>';
+  $("animModal").hidden = false;
+  document.body.style.overflow = "hidden";
 }
 function stepAnimModal(dir){
   var p = byId(animModalId);
@@ -208,29 +233,20 @@ setInterval(function(){
     animState[p.id] = (animIdx(p) + 1) % p.variants.length;
     changed = true;
   });
-  if (changed){ renderAnimShow(); if (activeCat === "ملبوسات" || query) renderCatalog(); }
+  if (changed){ renderHot(); renderCatalog(); renderFavs(); }
 }, 3000);
 
 function cardHTML(p){
   if (p.anim) return animCardHTML(p);
-  var inCart = cart[p.id] || 0;
   return '<article class="card">'
-    + (p.badge ? '<span class="badge' + " hot" + '">' + esc(p.badge) + '</span>' : '')
-    + '<button class="fav' + (favs[p.id] ? " on" : "") + '" type="button" data-fav="' + p.id + '" aria-label="أضف ' + esc(p.name) + ' للمفضلة">'
-    +   '<svg viewBox="0 0 24 24" fill="' + (favs[p.id] ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.2"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>'
-    + '</button>'
-    + '<img class="pimg" src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">'
-    + '<span class="cat">' + esc(p.cat) + '</span>'
-    + '<h3>' + esc(p.name) + '</h3>'
+    + '<div class="pic">' + (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') + favBtnHTML(p)
+    + '<img class="pimg" src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy" data-open-product="' + p.id + '" role="button" tabindex="0" aria-label="عرض ' + esc(p.name) + '"></div>'
+    + '<div class="product-copy"><span class="cat">' + esc(p.cat) + '</span>'
+    + '<h3 class="product-name">' + esc(p.name) + '</h3>'
     + '<span class="unit">' + esc(p.unit) + '</span>'
-    + '<div class="pricerow">'
-    +   '<span class="price">' + money(p.price) + '</span>'
-    +   '<span class="pdate">' + (p.store ? "نؤكد التوفر والمقاس قبل تنفيذ الطلب" : "التوفر والسعر النهائي يُؤكَّدان قبل الشراء") + '</span>'
-    +   (p.store && !storeOpen
-        ? '<button class="addbtn" type="button" disabled>المتجر مغلق حالياً</button>'
-        : '<button class="addbtn' + (inCart ? " added" : "") + '" type="button" data-add="' + p.id + '">'
-          + (inCart ? "في السلة (" + inCart + ") — أضف واحداً آخر" : "أضف إلى السلة") + '</button>')
-    + '</div></article>';
+    + '<div class="product-foot"><div><b class="price">' + (p.price == null ? "السعر بالتأكيد" : money(p.price)) + '</b>'
+    + '<small>' + (p.price == null ? "يُؤكَّد قبل الشراء" : "يُؤكَّد قبل التنفيذ") + '</small></div>'
+    + plusBtnHTML(p) + '</div></div></article>';
 }
 function sideHTML(p){
   return '<div class="sidecard"><img src="' + p.img + '" alt="' + esc(p.name) + '" loading="lazy">'
@@ -240,16 +256,31 @@ function sideHTML(p){
 }
 
 function renderHot(){
-  $("hotGrid").innerHTML = PRODUCTS.filter(function(p){ return p.hot; }).map(cardHTML).join("");
+  var g = $("hotGrid"); if (!g) return;
+  g.innerHTML = ["pumpkin","juhayna","neut-green","anim-hoodie"].map(function(id){ return cardHTML(byId(id)); }).join("");
+}
+function renderFavs(){
+  var g = $("favGrid"); if (!g) return;
+  var items = PRODUCTS.filter(function(p){ return favs[p.id]; });
+  g.innerHTML = items.length ? items.map(cardHTML).join("")
+    : '<div class="emptygrid">المفضلة فاضية لسه — اضغط القلب على أي منتج يعجبك.</div>';
 }
 function filtered(){
-  return PRODUCTS.filter(function(p){
+  var list = PRODUCTS.filter(function(p){
     /* منتجات المتاجر تظهر في قسم المتاجر بس، ما في قسم المنتجات */
     if (p.store) return false;
     if (activeCat !== "الكل" && p.cat !== activeCat) return false;
     if (query && (p.name + " " + p.cat + " " + p.unit).indexOf(query) === -1) return false;
     return true;
   });
+  if (sortMode === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name, "ar"); });
+  else if (sortMode === "price") list.sort(function(a,b){
+    if (a.price == null && b.price == null) return 0;
+    if (a.price == null) return 1;
+    if (b.price == null) return -1;
+    return a.price - b.price;
+  });
+  return list;
 }
 function renderCatalog(){
   renderAnimShow();
@@ -263,6 +294,7 @@ function renderCatalog(){
   for (var i=0;i<chips.length;i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-cat") === activeCat);
 }
 function renderSide(){
+  if (!$("heroSide") || !$("strip4")) return;
   $("heroSide").innerHTML = ["juhayna","klim","neut-orange"].map(function(id){ return sideHTML(byId(id)); }).join("");
   $("strip4").innerHTML = ["alsaada","coffee","karseell","johnson"].map(function(id){ return sideHTML(byId(id)); }).join("");
 }
@@ -317,7 +349,7 @@ function renderStore(){
   pill.textContent = storeOpen ? "مفتوح الآن" : "مغلق حالياً";
   pill.className = "statuspill " + (storeOpen ? "open" : "closed");
 }
-function refresh(){ renderHot(); renderCatalog(); renderStore(); renderCart(); }
+function refresh(){ renderHot(); renderCatalog(); renderStore(); renderFavs(); renderCart(); }
 /* تحديث حالة المتجر من كتالوج Firestore الحي؛ عند تعذر الاتصال تبقى الحالة المعروضة كما هي */
 (function(){
   if (!window.fetch) return;
@@ -358,6 +390,18 @@ function goCat(cat){
 }
 
 document.addEventListener("click", function(e){
+  var nav = e.target.closest && e.target.closest("[data-anim-nav]");
+  if (nav){
+    e.stopPropagation();
+    var np = byId(nav.getAttribute("data-anim-nav"));
+    if (np){
+      animState[np.id] = (animIdx(np) + (parseInt(nav.getAttribute("data-dir"),10) || 1) + np.variants.length) % np.variants.length;
+      renderHot(); renderCatalog(); renderFavs();
+    }
+    return;
+  }
+  var op = e.target.closest && e.target.closest("[data-open-product]");
+  if (op){ openProductModal(op.getAttribute("data-open-product")); return; }
   /* داخل العرض الكامل: ألواح الهودي تختار الصنف ولا تعيد الفتح */
   if (animModalId && e.target.closest("#animModalBox [data-anim]")){
     var mp = byId(animModalId);
@@ -377,8 +421,8 @@ document.addEventListener("click", function(e){
     if (dp){ animState[dp.id] = parseInt(t.getAttribute("data-anim-dot"),10) || 0; renderAnimModal(); startAnimModalTimer(); }
   }
   else if (t.hasAttribute("data-open-anim")) openAnimModal(t.getAttribute("data-open-anim"));
-  else if (t.hasAttribute("data-anim")){ animState[t.getAttribute("data-anim")] = parseInt(t.getAttribute("data-anim-i"),10) || 0; renderAnimShow(); if (activeCat === "ملبوسات" || query) renderCatalog(); }
-  else if (t.hasAttribute("data-add")){ addToCart(t.getAttribute("data-add")); if (animModalId) renderAnimModal(); }
+  else if (t.hasAttribute("data-anim")){ animState[t.getAttribute("data-anim")] = parseInt(t.getAttribute("data-anim-i"),10) || 0; renderHot(); renderCatalog(); renderFavs(); }
+  else if (t.hasAttribute("data-add")){ addToCart(t.getAttribute("data-add")); if (animModalId) renderAnimModal(); else if (productModalId) openProductModal(productModalId); }
   else if (t.hasAttribute("data-fav")){
     var id = t.getAttribute("data-fav");
     if (favs[id]) delete favs[id]; else { favs[id] = true; toast("اتضافت «" + byId(id).name + "» للمفضلة"); }
@@ -410,9 +454,14 @@ document.addEventListener("keydown", function(e){
     e.preventDefault(); openAnimModal(e.target.getAttribute("data-open-anim"));
   }
 });
-$("favBtn").addEventListener("click", function(){
-  var n = Object.keys(favs).length;
-  toast(n ? "عندك " + n + " منتج في المفضلة" : "المفضلة فاضية — اضغط القلب على أي منتج");
+$("favBtn").addEventListener("click", function(){ showView("favorites"); });
+if ($("searchIconBtn")) $("searchIconBtn").addEventListener("click", function(){
+  showView("products", false);
+  document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){ $("searchInput").focus(); }, 350);
+});
+if ($("sortSelect")) $("sortSelect").addEventListener("change", function(){
+  sortMode = this.value; shown = PAGE; renderCatalog();
 });
 $("moreBtn").addEventListener("click", function(){ shown += PAGE; renderCatalog(); });
 
@@ -473,6 +522,22 @@ $("describeBtn").addEventListener("click", function(){
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
 });
 
+function sendDescribe(txt){
+  if (!txt){ toast("اكتب طلبك أولاً، أو اطلب بالصورة"); return false; }
+  var msg = "السلام عليكم ببو ماركت، عايز أطلب الحاجات دي من السوق:\n" + txt + "\nمنتظر تأكيد التوفر والسعر، شكراً.";
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  return true;
+}
+function sendPhoto(txt){
+  var msg = "السلام عليكم ببو ماركت، عايز أطلب المنتج الفي الصورة الحأرفقها ليكم هسي." + (txt ? "\n" + txt : "") + "\nمنتظر تأكيد التوفر والسعر، شكراً.";
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+if ($("homeDescribeBtn")) $("homeDescribeBtn").addEventListener("click", function(){
+  if (!sendDescribe($("homeDescribeText").value.trim())) $("homeDescribeText").focus();
+});
+if ($("homePhotoBtn")) $("homePhotoBtn").addEventListener("click", function(){
+  sendPhoto($("homeDescribeText").value.trim());
+});
 $("photoBtn").addEventListener("click", function(){
   var txt = $("describeText").value.trim();
   var msg = "السلام عليكم ببو ماركت، عايز أطلب المنتج الفي الصورة الحأرفقها ليكم هسي." + (txt ? "\n" + txt : "") + "\nمنتظر تأكيد التوفر والسعر، شكراً.";
@@ -514,7 +579,7 @@ $("photoBtn").addEventListener("click", function(){
 
 
 /* ===== التنقل بين أقسام الموقع ===== */
-var VIEWS = ["home","products","stores","how","join","contact"];
+var VIEWS = ["home","products","stores","how","join","contact","favorites"];
 var currentView = "home";
 function showView(name, scroll){
   if (VIEWS.indexOf(name) === -1) name = "home";
@@ -526,6 +591,7 @@ function showView(name, scroll){
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
+  var bf = $("bottomFavBtn"); if (bf) bf.classList.toggle("active", name === "favorites");
   $("mobileMenu").classList.remove("open");
   $("burgerBtn").setAttribute("aria-expanded","false");
   if (scroll !== false) window.scrollTo({top:0, behavior:"smooth"});
