@@ -453,8 +453,14 @@ $("orderBtn").addEventListener("click", function(){
 
 $("describeBtn").addEventListener("click", function(){
   var txt = $("describeText").value.trim();
-  if (!txt){ toast("اكتب طلبك أولاً"); $("describeText").focus(); return; }
+  if (!txt){ toast("اكتب طلبك أولاً، أو اطلب بالصورة"); $("describeText").focus(); return; }
   var msg = "السلام عليكم ببو ماركت، عايز أطلب الحاجات دي من السوق:\n" + txt + "\nمنتظر تأكيد التوفر والسعر، شكراً.";
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+});
+
+$("photoBtn").addEventListener("click", function(){
+  var txt = $("describeText").value.trim();
+  var msg = "السلام عليكم ببو ماركت، عايز أطلب المنتج الفي الصورة الحأرفقها ليكم هسي." + (txt ? "\n" + txt : "") + "\nمنتظر تأكيد التوفر والسعر، شكراً.";
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
 });
 

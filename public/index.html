@@ -148,6 +148,13 @@ section.block{padding:30px 0 6px}
 .describe p{color:#C9D2E6;font-weight:600;margin:0 0 14px}
 .btn-wa{background:var(--orange);color:#fff;width:100%;justify-content:center;margin-top:14px}
 .btn-wa:hover{background:var(--orange-dark)}
+.describe .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.describe .btnrow .btn{margin-top:0;padding:13px 10px;font-size:.97rem}
+.btn-photo{background:#EEEAEB;color:var(--navy);width:100%;justify-content:center}
+.btn-photo:hover{background:#fff}
+.btn-photo svg{width:20px;height:20px;flex:none}
+.describe .hint{font-size:.86rem;color:#C9D2E6;font-weight:600;margin:10px 0 0;line-height:1.7}
+@media (max-width:680px){.describe .btnrow{grid-template-columns:1fr}}
 footer{background:var(--navy);color:#C9D2E6;margin-top:44px}
 .footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding:46px 0 34px}
 .footlogo{background:#EEEAEB;border-radius:14px;padding:12px 18px;display:inline-block;margin-bottom:16px}
@@ -650,17 +657,21 @@ html:not(.js) #storeNav{display:none}
       <div class="howcard">
         <h2>كيف تطلب من ببو ماركت؟</h2>
         <div class="steps">
-          <div class="step"><div class="num">1</div><h3>اختر منتجاتك</h3><p>أضفها للسلة أو أوصف طلبك بكلماتك</p></div>
+          <div class="step"><div class="num">1</div><h3>اختر منتجاتك</h3><p>أضفها للسلة، أو أوصف طلبك، أو أرسل صورته</p></div>
           <div class="step"><div class="num">2</div><h3>أرسل واتساب</h3><p>طلبك بيصلنا جاهزاً مع حيّك ومنتجاتك</p></div>
           <div class="step"><div class="num">3</div><h3>نأكد السعر</h3><p>نتأكد من التوفر والسعر النهائي قبل الشراء</p></div>
           <div class="step"><div class="num">4</div><h3>استلم وادفع</h3><p>التوصيل لبابك والدفع عند الاستلام</p></div>
         </div>
       </div>
       <div class="howcard describe">
-        <h2>ما لقيت طلبك؟ أوصفو لينا</h2>
-        <p>اكتب أي حاجة محتاجها من السوق، حتى لو ما موجودة في الصفحة، ونرد عليك بالتوفر والسعر.</p>
-        <textarea id="describeText" placeholder="مثال: عايز علبة صلصة، وغسول وجه، وكيس بن…"></textarea>
-        <button class="btn btn-wa" id="describeBtn" type="button">أرسل طلبك واتساب</button>
+        <h2>ما لقيت طلبك؟ أوصفو أو صوّرو لينا</h2>
+        <p>اكتب أي حاجة محتاجها من السوق، أو أرسل صورة المنتج ذاتو، حتى لو ما موجود في الصفحة، ونرد عليك بالتوفر والسعر.</p>
+        <textarea id="describeText" placeholder="مثال: عايز علبة صلصة، وغسول وجه، وكيس بن… (اختياري لو حترسل صورة)"></textarea>
+        <div class="btnrow">
+          <button class="btn btn-wa" id="describeBtn" type="button">أرسل بالوصف واتساب</button>
+          <button class="btn btn-photo" id="photoBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>اطلب بالصورة واتساب</button>
+        </div>
+        <p class="hint">طلب الصورة: اضغط الزر، حيفتح واتساب برسالة جاهزة، أرفق صورة المنتج من علامة المشبك أو الكاميرا وأرسلها مع الرسالة.</p>
       </div>
     </div>
   </section>
@@ -699,7 +710,7 @@ html:not(.js) #storeNav{display:none}
         <div class="bigstep"><div class="num">3</div><h3>أكّد الطلب معنا</h3><p>أرسل رسالة واتساب؛ نؤكد التوفر والمبلغ والوقت المناسب للتوصيل قبل التنفيذ، والدفع عند الاستلام.</p></div>
       </div>
       <div class="loccard">
-        <div><h3>جاهز تطلب؟</h3><p>ابدأ من المنتجات، أو أوصف طلبك بكلماتك ونجهّزو ليك من السوق.</p></div>
+        <div><h3>جاهز تطلب؟</h3><p>ابدأ من المنتجات، أو أوصف طلبك أو أرسل صورته ونجهّزو ليك من السوق.</p></div>
         <a class="btn btn-orange" href="#view-products" data-view-link="products">ابدأ الطلب</a>
       </div>
     </section>
